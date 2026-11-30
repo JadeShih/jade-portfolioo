@@ -56,7 +56,7 @@
     var sc=document.querySelector(p[0]);if(!sc)return;
     var items=[].slice.call(sc.querySelectorAll(':scope>'+p[1]));if(items.length<2)return;
     var pg=document.createElement('div');pg.className='pager';pg.setAttribute('aria-hidden','true');
-    items.forEach(function(){pg.appendChild(document.createElement('i'))});
+    items.forEach(function(){pg.appendChild(document.createElement('span'))});
     sc.parentNode.insertBefore(pg,sc.nextSibling);
     var dots=[].slice.call(pg.children),cur=-1,raf=0;
     function upd(){raf=0;

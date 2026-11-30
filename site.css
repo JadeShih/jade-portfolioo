@@ -1703,7 +1703,7 @@ article.kl-prop.is-final:hover{border-color:var(--kl-ac)!important}
 @media (max-width:640px){.ob-mc{--w:17cqw;--step:12cqw;--lift:8cqw;--arc:1.1cqw;left:-3cqw}}
 @media (prefers-reduced-motion:reduce){.ob-mc__card{transition:opacity 1ms}}
 /* 首頁精選作品：捲動疊卡（draft 試作） */
-.deck{--cw:min(50vw,720px);position:relative;width:100vw;margin-left:calc(50% - 50vw);height:calc(100svh + (var(--n) - 1) * 33svh)} /* 每張卡捲約 1/3 個螢幕就換下一張（原本 55svh，4 件作品要捲 3 個多螢幕） */
+.deck{--cw:min(50vw,720px);position:relative;width:100vw;margin-left:calc(50% - 50vw);height:calc(100svh + (var(--n) - 1) * 25svh)} /* 每張卡捲約 1/4 個螢幕就換下一張（原本 55svh → 33svh → 25svh，6 件作品＋資料夾約 2.5 個螢幕） */
 .deck__stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
 .deck__track{position:relative;display:grid;width:var(--cw);margin:0;padding:0;list-style:none;translate:0 24px}
 .deck__item{grid-area:1/1;transform-origin:50% 60%;will-change:transform;--a:1}
@@ -2517,16 +2517,22 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
 }
 @media (max-width:760px){.page-home .ind-grid{align-items:flex-start}} /* 品牌卡依內容高度，不被 24 個品牌那張撐成等高 */
 @media (max-width:760px){.page-home #brands>.wrap{padding-bottom:var(--jade-sys-spacing-8)}} /* 手機：品牌卡下方到 Playground 的淺色留白從約 108px 縮到約 44px */
-/* 手機：橫向滑動列（經歷、精選作品、合作品牌）下方的位置圓點；目前那張的圓點拉長，顏色跟著區段文字色（淺底墨色、藍底白色） */
+/* 手機：橫向滑動列（經歷、精選作品、合作品牌）下方的位置圓點；目前那張的圓點拉長，顏色跟著區段文字色（淺底墨色、藍底白色）
+   圓角固定 4px（高度的一半）、不做寬度動畫：iPhone Safari 對 9999px 圓角＋寬度動畫會畫成方塊 */
 .pager{display:none}
 @media (max-width:760px){
-  .pager{display:flex;justify-content:center;gap:6px;margin-top:var(--jade-sys-spacing-3)}
-  .pager i{width:8px;height:8px;border-radius:var(--jade-sys-shape-corner-full);background:currentColor;opacity:.25;transition:width .25s var(--ease),opacity .25s var(--ease)}
-  .pager i.is-on{width:24px;opacity:1}
+  .pager{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:var(--jade-sys-spacing-3)}
+  .pager span{display:block;flex:none;width:8px;height:8px;border-radius:4px;background:currentColor;opacity:.25}
+  .pager span.is-on{width:22px;opacity:1}
 }
 /* 手機：區段插圖統一最高約 160px，About 照片縮小一點，整頁變短 */
 @media (max-width:760px){
-  .page-home .brands-art{width:min(214px,60%)}
+  .page-home .brands-art{width:min(300px,85%)}
   .page-home .pg-art{width:min(253px,100%)}
   .page-home .about__media{width:min(100%,280px)}
+}
+/* 手機：About 照片上的兩個貼紙縮小、往角落推，不要擋到臉（用 scale 屬性，不影響浮動動畫的 transform） */
+@media (max-width:760px){
+  .about__hi{scale:.66;transform-origin:100% 0;top:-2%;right:-22px}
+  .about__tag{scale:.78;transform-origin:0 100%;bottom:5%;left:-14px}
 }
