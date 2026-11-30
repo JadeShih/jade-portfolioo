@@ -405,7 +405,8 @@ html,body{overflow-x:clip}
 .foot__col a:hover,.foot__mail:hover{color:var(--jade-sys-color-secondary)}
 .foot__head{margin:0 0 4px;font:600 12px/1 var(--font-plain);letter-spacing:.14em;text-transform:uppercase;color:var(--jade-sys-color-secondary)}
 .foot__base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:var(--jade-sys-spacing-12);padding-top:var(--jade-sys-spacing-6);border-top:1px solid color-mix(in srgb,var(--jade-sys-color-on-surface-contrast) 20%,transparent);font:500 13px/1.5 var(--font-plain);opacity:.75}
-@media (max-width:760px){.foot__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.foot__brand{grid-column:1 / -1}}
+@media (max-width:760px){.foot__grid{grid-template-columns:auto minmax(0,1fr);column-gap:var(--jade-sys-spacing-12)}.foot__brand{grid-column:1 / -1}} /* 手機：Explore 欄只佔連結需要的寬度，右邊 Contact 欄放得下整個 Email，不會貼到螢幕邊 */
+@media (max-width:359px){.foot__grid{grid-template-columns:minmax(0,1fr)}} /* 320 寬的小手機：兩欄放不下 Email，Contact 改到 Explore 下面 */
 
 /* ===== About 頁 ===== */
 /* 開場宣言 */
