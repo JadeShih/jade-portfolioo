@@ -70,18 +70,19 @@ a.jade-primary-button,a.jade-secondary-button{text-decoration:none}
 .hero .jade-sticker__shape{filter:drop-shadow(0 10px 10px var(--kc-shadow))}
 .hero .jade-sticker__shape>.cut{fill:var(--kc);stroke:var(--kc);stroke-width:15px}
 .hero .jade-sticker[data-shape="pill"]{box-shadow:0 0 0 6px var(--kc),0 12px 20px -6px var(--kc-shadow)}
-/* 貼紙按鈕 */
-.hero .jade-primary-button,.work-more .jade-primary-button,.ab-next .jade-primary-button,.quest__more .jade-primary-button,.ct-submit .jade-primary-button,.hero .jade-secondary-button,.ab-next .jade-secondary-button{
+/* 貼紙按鈕：全站內文裡的主要／次要按鈕都加白色模切邊＋陰影（導覽列的文字按鈕除外），滑鼠移上去微微傾斜 */
+main .jade-primary-button,main .jade-secondary-button:not(.jade-secondary-button--text-only){
   --jade-comp-secondary-button-outline-color:transparent;
   overflow:visible;box-shadow:var(--kc-ring);
   transition:transform 200ms var(--ease),box-shadow 200ms var(--ease)}
-.hero .jade-primary-button::before,.work-more .jade-primary-button::before,.ab-next .jade-primary-button::before,.quest__more .jade-primary-button::before,.ct-submit .jade-primary-button::before,.hero .jade-secondary-button::before,.ab-next .jade-secondary-button::before{border-radius:inherit}
-.hero .jade-primary-button:hover,.work-more .jade-primary-button:hover,.ab-next .jade-primary-button:hover,.quest__more .jade-primary-button:hover{transform:rotate(-2deg) translateY(-2px)}
-.hero .jade-secondary-button:hover,.ab-next .jade-secondary-button:hover{transform:rotate(2deg) translateY(-2px)}
-.hero .jade-primary-button:active,.work-more .jade-primary-button:active,.ab-next .jade-primary-button:active,.quest__more .jade-primary-button:active,.ct-submit .jade-primary-button:active,.hero .jade-secondary-button:active,.ab-next .jade-secondary-button:active{transform:translateY(1px);box-shadow:0 0 0 2.5px var(--jade-sys-color-outline),0 0 0 8px var(--kc),0 4px 8px -4px var(--kc-shadow)}
-.hero .jade-primary-button:focus-visible,.work-more .jade-primary-button:focus-visible,.ab-next .jade-primary-button:focus-visible,.quest__more .jade-primary-button:focus-visible,.ct-submit .jade-primary-button:focus-visible,.hero .jade-secondary-button:focus-visible,.ab-next .jade-secondary-button:focus-visible{outline-offset:11px}
+main .jade-primary-button::before,main .jade-secondary-button:not(.jade-secondary-button--text-only)::before{border-radius:inherit}
+main .jade-primary-button:hover:not(:disabled){transform:rotate(-2deg) translateY(-2px)}
+main .jade-secondary-button:not(.jade-secondary-button--text-only):hover{transform:rotate(2deg) translateY(-2px)}
+main .jade-primary-button:active,main .jade-secondary-button:not(.jade-secondary-button--text-only):active{transform:translateY(1px);box-shadow:0 0 0 2.5px var(--jade-sys-color-outline),0 0 0 8px var(--kc),0 4px 8px -4px var(--kc-shadow)}
+main .jade-primary-button:focus-visible,main .jade-secondary-button:not(.jade-secondary-button--text-only):focus-visible{outline-offset:11px}
 .hero__actions{gap:var(--jade-sys-spacing-6)}
-@media (prefers-reduced-motion:reduce){.hero .jade-primary-button:hover,.work-more .jade-primary-button:hover,.ab-next .jade-primary-button:hover,.quest__more .jade-primary-button:hover,.ct-submit .jade-primary-button:hover,.hero .jade-secondary-button:hover,.ab-next .jade-secondary-button:hover{transform:none}}
+
+@media (prefers-reduced-motion:reduce){main .jade-primary-button:hover,main .jade-secondary-button:not(.jade-secondary-button--text-only):hover{transform:none}}
 
 /* ── 首頁 hero 分鏡（桌機）：①只有貼紙疊在中間由小變大 → ②疊好就散開（site.js 加 .is-scattered），副標在上、標題兩行置中出現 ── */
 .page-home .hero__sub{margin:0 0 var(--jade-sys-spacing-4)}
@@ -2562,3 +2563,4 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
 .ct-field input,.ct-field select,.ct-field textarea{border:2px solid var(--jade-sys-color-outline)}
 .ct-field input:hover,.ct-field select:hover,.ct-field textarea:hover{border-color:var(--jade-sys-color-primary)}
 .ct-field[hidden]{display:none}
+main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊，間距要大於 16px 才不會疊在一起 */
