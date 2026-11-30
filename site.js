@@ -49,6 +49,26 @@
   function place(){if(mq.matches){if(nav.parentNode!==frame)frame.appendChild(nav)}else if(nav.parentNode!==home)home.insertBefore(nav,next)}
   place();if(mq.addEventListener)mq.addEventListener('change',place);
 })();
+/* 首頁手機：橫向滑動列下方加位置圓點，滑動時標出目前那張（只在 ≤760px 顯示，圓點只是提示、不能點） */
+(function(){
+  var list=[['.page-home .timeline','li'],['.page-home .deck__track','.deck__item'],['.page-home .ind-grid','.ind']];
+  list.forEach(function(p){
+    var sc=document.querySelector(p[0]);if(!sc)return;
+    var items=[].slice.call(sc.querySelectorAll(':scope>'+p[1]));if(items.length<2)return;
+    var pg=document.createElement('div');pg.className='pager';pg.setAttribute('aria-hidden','true');
+    items.forEach(function(){pg.appendChild(document.createElement('i'))});
+    sc.parentNode.insertBefore(pg,sc.nextSibling);
+    var dots=[].slice.call(pg.children),cur=-1,raf=0;
+    function upd(){raf=0;
+      var r=sc.getBoundingClientRect(),pad=parseFloat(getComputedStyle(sc).paddingLeft)||0,best=0,bd=1e9;
+      if(sc.scrollLeft>=sc.scrollWidth-sc.clientWidth-2)best=items.length-1;
+      else items.forEach(function(it,i){var d=Math.abs(it.getBoundingClientRect().left-r.left-pad);if(d<bd){bd=d;best=i}});
+      if(best!==cur){if(cur>=0)dots[cur].classList.remove('is-on');dots[best].classList.add('is-on');cur=best}
+    }
+    sc.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
+    window.addEventListener('resize',upd);upd();
+  });
+})();
 /* 首頁合作品牌跑馬燈：觸控時手指按住品牌列就暫停、放開（或開始滑動）就繼續 */
 (function(){
   [].forEach.call(document.querySelectorAll('.ind .marquee'),function(m){

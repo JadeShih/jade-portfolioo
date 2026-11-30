@@ -2517,3 +2517,16 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
 }
 @media (max-width:760px){.page-home .ind-grid{align-items:flex-start}} /* 品牌卡依內容高度，不被 24 個品牌那張撐成等高 */
 @media (max-width:760px){.page-home #brands>.wrap{padding-bottom:var(--jade-sys-spacing-8)}} /* 手機：品牌卡下方到 Playground 的淺色留白從約 108px 縮到約 44px */
+/* 手機：橫向滑動列（經歷、精選作品、合作品牌）下方的位置圓點；目前那張的圓點拉長，顏色跟著區段文字色（淺底墨色、藍底白色） */
+.pager{display:none}
+@media (max-width:760px){
+  .pager{display:flex;justify-content:center;gap:6px;margin-top:var(--jade-sys-spacing-3)}
+  .pager i{width:8px;height:8px;border-radius:var(--jade-sys-shape-corner-full);background:currentColor;opacity:.25;transition:width .25s var(--ease),opacity .25s var(--ease)}
+  .pager i.is-on{width:24px;opacity:1}
+}
+/* 手機：區段插圖統一最高約 160px，About 照片縮小一點，整頁變短 */
+@media (max-width:760px){
+  .page-home .brands-art{width:min(214px,60%)}
+  .page-home .pg-art{width:min(253px,100%)}
+  .page-home .about__media{width:min(100%,280px)}
+}
