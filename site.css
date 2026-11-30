@@ -121,8 +121,11 @@ a.jade-primary-button,a.jade-secondary-button{text-decoration:none}
 .sticker:hover .sticker__float,.sticker:focus-visible .sticker__float{animation-play-state:paused}
 .sticker__tilt{display:block;rotate:var(--r,0deg);border-radius:24px;transition:rotate .28s var(--ease),scale .28s var(--ease),translate .28s var(--ease);
   animation:sticker-pop .5s cubic-bezier(.2,.9,.3,1.15) calc(.15s + var(--i,0) * 30ms) both}
+/* 白色模切邊：每個方向先偏 1px 再偏 2px，疊起來是連續的 3px 白邊（只偏 3px 會在像素圖的細凹口留下裂縫） */
 .sticker img{display:block;width:100%;height:auto;user-select:none;
-  filter:drop-shadow(3px 0 0 var(--kc)) drop-shadow(-3px 0 0 var(--kc)) drop-shadow(0 3px 0 var(--kc)) drop-shadow(0 -3px 0 var(--kc)) drop-shadow(0 12px 12px var(--kc-shadow))}
+  filter:drop-shadow(1px 0 0 var(--kc)) drop-shadow(-1px 0 0 var(--kc)) drop-shadow(2px 0 0 var(--kc)) drop-shadow(-2px 0 0 var(--kc))
+         drop-shadow(0 1px 0 var(--kc)) drop-shadow(0 -1px 0 var(--kc)) drop-shadow(0 2px 0 var(--kc)) drop-shadow(0 -2px 0 var(--kc))
+         drop-shadow(0 12px 12px var(--kc-shadow))}
 .sticker:hover,.sticker:focus-visible{z-index:10}
 .sticker:hover .sticker__tilt,.sticker:focus-visible .sticker__tilt{rotate:0deg;scale:1.06;translate:0 -4px}
 .sticker:active .sticker__tilt{rotate:0deg;scale:.97;translate:0 1px}

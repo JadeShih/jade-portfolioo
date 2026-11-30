@@ -15,7 +15,7 @@ for f in pages:
     title=html.unescape(re.search(r'<title>(.*?)</title>',s).group(1))
     desc=html.unescape(re.search(r'<meta name="description" content="([^"]*)"',s).group(1))
     key=os.path.basename(f)[:-5]
-    img=card.get(key,'public/og/og-home-v2.jpg')
+    img=card.get(key,'public/og/og-home-v3.jpg')
     url=BASE+('' if f=='index.html' else f)
     e=lambda x:html.escape(x,quote=True)
     block=f'''<!-- share:start -->
