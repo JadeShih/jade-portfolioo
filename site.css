@@ -408,6 +408,9 @@ html,body{overflow-x:clip}
 .road__head{display:flex;flex-direction:column;gap:4px}
 .road__role{font:900 clamp(20px,2vw,26px)/1.3 "Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface)}
 .road__org{font:500 15px/1.5 var(--font-plain),"Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface-variant)}
+/* 手機：年資與公司行同字級；關掉 iOS 對這行的自動放大，兩行才會真的一樣大 */
+.road__item summary{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:760px){.road__dur,.road__org{font-size:15px}}
 .road__toggle{position:relative;width:40px;height:40px;border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-sys-color-surface-contrast);transition:transform 220ms var(--ease)}
 .road__toggle::before,.road__toggle::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.5px;margin:-1.25px 0 0 -7px;border-radius:2px;background:var(--jade-sys-color-secondary)}
 .road__toggle::after{transform:rotate(90deg);transition:transform 220ms var(--ease)}
