@@ -227,7 +227,7 @@
   function layout(){
     var vis=cards.filter(function(c){return !c.hidden}),clip=curK==='all'&&!expanded&&mob.matches&&vis.length>LIMIT;
     vis.forEach(function(c,i){c.classList.toggle('is-extra',clip&&i>=LIMIT)});
-    if(more){more.hidden=!clip;if(clip)more.querySelector('span').textContent='看更多作品（還有 '+(vis.length-LIMIT)+' 件）'}
+    if(more){more.hidden=!clip;if(clip)more.querySelector('span').textContent='看全部 '+vis.length+' 件作品'}
     if(cta&&grid){var cols=getComputedStyle(grid).gridTemplateColumns.split(' ').length,shown=clip?LIMIT:vis.length,rem=shown%cols;cta.style.gridColumn=cols>1&&rem?'span '+(cols-rem):'1 / -1'}
   }
   if(more)more.addEventListener('click',function(){expanded=true;var first=cards.filter(function(c){return c.classList.contains('is-extra')})[0];layout();if(first)first.focus({preventScroll:true})});
