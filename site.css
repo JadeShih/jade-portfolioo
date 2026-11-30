@@ -231,6 +231,30 @@ html,body{overflow-x:clip}
 .tl__role{margin:0;font:900 22px/1.3 "Noto Sans TC",var(--font-plain),sans-serif;letter-spacing:.02em}
 .tl__org{margin:6px 0 0;font:500 16px/1.6 var(--font-plain),"Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface-variant)}
 .tl__note{margin:var(--jade-sys-spacing-4) 0 0;max-width:calc(66cqw - 192px);font:400 16px/1.8 var(--font-plain),"Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface-variant)}
+/* 桌機：經歷卡一排 2 張（原本整排寬、文字只用到左半邊），卡內改成年份在上、內容在下；同一排的卡片等高 */
+@media (min-width:901px){
+  .timeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .timeline>li{display:flex}
+  .timeline .tl{flex:1;grid-template-columns:minmax(0,1fr);gap:var(--jade-sys-spacing-4);padding:var(--jade-sys-spacing-8) var(--jade-sys-spacing-12)}
+  .timeline .tl__note{max-width:none}
+}
+/* 手機：經歷描述與品牌清單先收起來（按鈕在 HTML，site.js 負責展開／收合；沒有 JS 時全部照常顯示） */
+.tl__more,.ind__more{display:none}
+@media (max-width:760px){
+  .js .tl__more,.js .ind__more{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:2px solid var(--jade-sys-color-outline);border-radius:var(--jade-sys-shape-corner-full);background:transparent;color:var(--jade-sys-color-on-surface);font:600 14px/1 var(--font-plain),"Noto Sans TC",sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .js .tl__more{margin-top:var(--jade-sys-spacing-4)}
+  /* 品牌的「看全部」放在卡片右上角、取代「N 個品牌」，不另外佔一行 */
+  .ind{position:relative}
+  .js .ind__count{display:none}
+  .js .ind__more{position:absolute;top:calc(var(--jade-sys-spacing-6) - 11px);right:calc(var(--jade-sys-spacing-6) - 12px);gap:6px;min-height:44px;padding:0 12px;border:0;color:var(--jade-sys-color-primary);font-size:13px;letter-spacing:.04em}
+  .js .ind__more::after{font-size:16px}
+  .tl__more::after,.ind__more::after{content:"+";font-size:18px;line-height:1}
+  .tl__more[aria-expanded="true"]::after,.ind__more[aria-expanded="true"]::after{content:"−"}
+  .tl__more:focus-visible,.ind__more:focus-visible{outline:3px solid var(--jade-sys-color-focus-ring);outline-offset:3px}
+  .js .tl:not(.is-open) .tl__note{display:none}
+  .js .ind:not(.is-open) .marquee__track li:nth-child(n+6){display:none}
+  .js .ind:not(.is-open) .marquee__track li:nth-child(5)::after{content:none}
+}
 .edu{margin:var(--jade-sys-spacing-6) 0 0;font:500 15px/1.7 var(--font-plain);color:var(--jade-sys-color-on-surface-variant)}
 
 

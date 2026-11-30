@@ -49,6 +49,17 @@
   function place(){if(mq.matches){if(nav.parentNode!==frame)frame.appendChild(nav)}else if(nav.parentNode!==home)home.insertBefore(nav,next)}
   place();if(mq.addEventListener)mq.addEventListener('change',place);
 })();
+/* 首頁手機：經歷描述、品牌清單的展開／收合（按鈕只在手機顯示） */
+(function(){
+  [].forEach.call(document.querySelectorAll('.tl__more,.ind__more'),function(b){
+    var box=b.closest('.tl,.ind'),label=b.textContent,aria=b.getAttribute('aria-label');if(!box)return;
+    b.addEventListener('click',function(){
+      var o=!box.classList.contains('is-open');box.classList.toggle('is-open',o);
+      b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'收合':label;
+      if(aria)b.setAttribute('aria-label',o?'收合品牌清單':aria);
+    });
+  });
+})();
 /* 「點貼紙探索」提示：滑鼠碰到或鍵盤移到任一張貼紙，就把提示收起來 */
 (function(){
   var n=document.getElementById('stickerNav');if(!n)return;
