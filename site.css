@@ -2516,3 +2516,4 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
   .page-home .timeline .tl{flex:1}
 }
 @media (max-width:760px){.page-home .ind-grid{align-items:flex-start}} /* 品牌卡依內容高度，不被 24 個品牌那張撐成等高 */
+@media (max-width:760px){.page-home #brands>.wrap{padding-bottom:var(--jade-sys-spacing-8)}} /* 手機：品牌卡下方到 Playground 的淺色留白從約 108px 縮到約 44px */
