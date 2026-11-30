@@ -41,55 +41,33 @@
   document.querySelectorAll('.sec__title').forEach(function(h){h.addEventListener('animationend',function(){h.classList.remove('is-arriving')})});
 })();
 
-/* 第一屏一定看得到完整的 Hero 框（含按鈕與下緣虛線）：字型載入後量實際位置，太低就把大標題縮小 */
+/* 第一屏一定看得到完整的 Hero 框：字型載入後量實際位置，太低就把大標題縮小 */
 (function(){
   var t=document.querySelector('.hero__title'),a=document.getElementById('heroFrame');
   if(!t||!a)return;
   function absBottom(el){var y=el.offsetHeight;while(el){y+=el.offsetTop;el=el.offsetParent}return y}
-  var box=document.querySelector('.badges'),
-      badges=box?[].slice.call(box.querySelectorAll('.badge')):[],
-      btns=[].slice.call(document.querySelectorAll('.hero__actions a'));
-  /* 以實際幾何檢查：含旋轉後的外框、上下漂浮的幅度；位置以頁面座標計算 */
-  function geo(el){
-    var f=a.getBoundingClientRect(),x=f.left+window.scrollX,y=f.top+window.scrollY,
-        w=el.offsetWidth,h=el.offsetHeight,cx=x+el.offsetLeft+w/2,cy=y+el.offsetTop+h/2,
-        deg=parseFloat(getComputedStyle(el).getPropertyValue('--r'))||0,rad=Math.abs(deg)*Math.PI/180,
-        hw=(w*Math.cos(rad)+h*Math.sin(rad))/2,hh=(w*Math.sin(rad)+h*Math.cos(rad))/2+6;
-    return {l:cx-hw,t:cy-hh,r:cx+hw,b:cy+hh};
-  }
-  function btnGeo(el){var r=el.getBoundingClientRect();return {l:r.left+window.scrollX,t:r.top+window.scrollY-24,r:r.right+window.scrollX,b:r.bottom+window.scrollY}}
-  function hit(p,q,m){return p.l<q.r+m&&q.l<p.r+m&&p.t<q.b+m&&q.t<p.b+m}
-  function problems(){
-    var R=badges.map(geo),B=btns.map(btnGeo),W=document.documentElement.clientWidth,H=window.innerHeight,i,j;
-    for(i=0;i<R.length;i++){
-      if(R[i].l<4||R[i].r>W-4||R[i].t<4||R[i].b>H-4)return true;
-      for(j=i+1;j<R.length;j++)if(hit(R[i],R[j],12))return true;
-      for(j=0;j<B.length;j++)if(hit(R[i],B[j],16))return true;
-    }
-    return false;
-  }
-  /* 徽章不可互相重疊、不可蓋到按鈕、要完整在第一屏：有問題就一起縮小，直到解決 */
-  function separate(){
-    if(!box||getComputedStyle(box).position!=='absolute')return;
-    var w=badges[0].offsetWidth;
-    while(problems()&&w>120){w-=4;box.style.setProperty('--bw',w+'px')}
-  }
   function fit(){
     t.style.fontSize='';
-    if(box)box.style.removeProperty('--bw');
-    var fs=parseFloat(getComputedStyle(t).fontSize),
-        bottom=Math.max.apply(null,[absBottom(a)].concat([].map.call(document.querySelectorAll('.badges .badge'),absBottom))),
-        over=bottom+32-window.innerHeight;
+    var fs=parseFloat(getComputedStyle(t).fontSize),over=absBottom(a)+32-window.innerHeight;
     if(over>0){
       var perPx=t.offsetHeight/fs;
       t.style.fontSize=Math.max(52,Math.floor(fs-over/perPx))+'px';
     }
-    separate();
   }
   var raf;function q(){cancelAnimationFrame(raf);raf=requestAnimationFrame(fit)}
   fit();
   if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(q);if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',q)}
   window.addEventListener('load',q);window.addEventListener('resize',q);
+})();
+
+/* 首頁 hero 分鏡：貼紙先在中間由小變大疊好（約 0.77 秒），快長好時就接著散開，標題與副標同時出現（動態都在 CSS，這裡只負責換幕） */
+(function(){
+  var hero=document.querySelector('.page-home .hero');
+  if(!hero||!window.matchMedia)return;
+  var desk=matchMedia('(min-width:901px)'),calm=matchMedia('(prefers-reduced-motion: reduce)');
+  function scatter(){hero.classList.add('is-scattered')}
+  if(!desk.matches||calm.matches)scatter();else setTimeout(scatter,600);
+  if(desk.addEventListener)desk.addEventListener('change',scatter);
 })();
 
 /* 經歷、合作品牌、技能卡與 Playground 插圖：每次捲到畫面中段都跳出、離開時縮小消失；不支援或要求減少動態時直接顯示 */
@@ -810,6 +788,9 @@
     c.addEventListener('pointerup',function(){last=null;if(live()&&cleared()>.55)reveal()});
   });
   btn.addEventListener('click',function(){if(done)reset()});
+  /* 點區塊內空白處（選中的卡片與按鈕以外）或按 Esc，就把卡片收回，回到三張選一張 */
+  (fp.closest('.cs-sec')||fp).addEventListener('click',function(e){if(sel&&!e.target.closest('.fp__card.is-sel,.fp__btn'))reset()});
+  fp.addEventListener('keydown',function(e){if(e.key==='Escape'&&sel)reset()});
 })();
 /* 28 速寫本翻頁（結構在 tools/frag/28-sketchbook.html） */
 (function(){

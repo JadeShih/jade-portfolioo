@@ -33,7 +33,8 @@ a.jade-primary-button,a.jade-secondary-button{text-decoration:none}
 .frame__handle:nth-of-type(1){left:-7px;top:-7px}.frame__handle:nth-of-type(2){left:calc(50% - 6px);top:-7px}.frame__handle:nth-of-type(3){right:-7px;top:-7px}
 .frame__handle:nth-of-type(4){left:-7px;top:calc(50% - 6px)}.frame__handle:nth-of-type(5){right:-7px;top:calc(50% - 6px)}
 .frame__handle:nth-of-type(6){left:-7px;bottom:-7px}.frame__handle:nth-of-type(7){left:calc(50% - 6px);bottom:-7px}.frame__handle:nth-of-type(8){right:-7px;bottom:-7px}
-.frame__size{position:absolute;left:20%;top:-34px;padding:3px 8px;border-radius:6px;background:var(--jade-sys-color-secondary);color:var(--jade-sys-color-on-secondary);font:600 12px/16px var(--font-plain);letter-spacing:.04em;font-variant-numeric:tabular-nums;animation:fade .4s var(--ease) .6s both}
+/* 尺寸標籤：放在框寬 30% 處，避開左上角的貼紙（貼紙右緣約在畫面 24% 以內） */
+.frame__size{position:absolute;left:30%;top:-34px;padding:3px 8px;border-radius:6px;background:var(--jade-sys-color-secondary);color:var(--jade-sys-color-on-secondary);font:600 12px/16px var(--font-plain);letter-spacing:.04em;font-variant-numeric:tabular-nums;animation:fade .4s var(--ease) .6s both}
 
 /* 字級同時看視窗寬與高：矮螢幕自動縮小，確保第一屏看得到按鈕 */
 .hero__title{margin:0;font:400 clamp(52px,min(13vw,calc(37svh - 145px)),172px)/.96 var(--font-brand);letter-spacing:-.005em;text-transform:uppercase}
@@ -50,14 +51,6 @@ a.jade-primary-button,a.jade-secondary-button{text-decoration:none}
 .status span{display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-sys-color-primary-emphasis);color:var(--jade-sys-color-on-primary-emphasis);font:600 13px/16px var(--font-plain);letter-spacing:.14em;text-transform:uppercase}
 .status span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--jade-sys-color-secondary);animation:blink 2s ease-in-out infinite}
 
-/* 工具裝飾：鋼筆曲線、色票、文字工具 */
-.deco{position:absolute;bottom:var(--jade-sys-spacing-16);pointer-events:none;animation:fade .6s var(--ease) 1.1s both}
-.deco-pen{left:max(24px,4%);width:200px}
-.deco-pen svg{display:block;width:100%;overflow:visible}
-.deco-tools{right:max(24px,4%);display:flex;gap:12px;align-items:center}
-.swatches{display:flex;gap:8px;padding:8px;border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-sys-color-surface-contrast)}
-.swatches i{width:22px;height:22px;border-radius:50%;border:2px solid var(--jade-sys-color-on-surface-contrast)}
-.tool-t{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--jade-sys-color-surface-contrast);color:var(--jade-sys-color-secondary);font:400 24px/1 var(--font-brand)}
 
 /* 波浪接下一區 */
 .wave{position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:64px;color:var(--jade-sys-color-surface);pointer-events:none}
@@ -88,27 +81,54 @@ a.jade-primary-button,a.jade-secondary-button{text-decoration:none}
 .hero .jade-primary-button:active,.work-more .jade-primary-button:active,.quest__more .jade-primary-button:active,.ct-submit .jade-primary-button:active,.hero .jade-secondary-button:active{transform:translateY(1px);box-shadow:0 0 0 2.5px var(--jade-sys-color-outline),0 0 0 8px var(--kc),0 4px 8px -4px var(--kc-shadow)}
 .hero .jade-primary-button:focus-visible,.work-more .jade-primary-button:focus-visible,.quest__more .jade-primary-button:focus-visible,.ct-submit .jade-primary-button:focus-visible,.hero .jade-secondary-button:focus-visible{outline-offset:11px}
 .hero__actions{gap:var(--jade-sys-spacing-6)}
-@media (prefers-reduced-motion:reduce){.hero .jade-primary-button:hover,.work-more .jade-primary-button:hover,.quest__more .jade-primary-button:hover,.ct-submit .jade-primary-button:hover,.hero .jade-secondary-button:hover,.tl:hover,.tl:active{transform:none}.tl:hover .tl__go{transform:none}}
+@media (prefers-reduced-motion:reduce){.hero .jade-primary-button:hover,.work-more .jade-primary-button:hover,.quest__more .jade-primary-button:hover,.ct-submit .jade-primary-button:hover,.hero .jade-secondary-button:hover{transform:none}}
 
-/* ── 徽章貼紙（Jade 的 SVG）：點擊往下捲到對應簡介 ── */
-.badges{position:absolute;inset:0;pointer-events:none;z-index:2}
-.badge{position:absolute;display:block;width:var(--bw,clamp(200px,min(23vw,36svh),340px));pointer-events:auto;transform:rotate(var(--r,0deg));animation:pop .6s var(--ease) both;border-radius:24px;-webkit-tap-highlight-color:transparent}
-.badge__float{display:block;animation:float 5s ease-in-out infinite alternate}
-.badge img{display:block;width:100%;height:auto;user-select:none;
-  filter:drop-shadow(3px 0 0 var(--kc)) drop-shadow(-3px 0 0 var(--kc)) drop-shadow(0 3px 0 var(--kc)) drop-shadow(0 -3px 0 var(--kc)) drop-shadow(0 12px 12px var(--kc-shadow));
-  transition:transform 220ms var(--ease)}
-.badge:hover img{transform:translateY(-6px) rotate(-2deg) scale(1.04)}
-.badge:active img{transform:translateY(1px) scale(.98)}
-.badge:focus-visible{outline:3px solid var(--jade-sys-color-secondary);outline-offset:6px}
-/* 徽章寬度同時看視窗寬與高：矮螢幕縮小，右側兩張才不會疊在一起 */
-/* 往框外突出的距離：視窗越寬突出越多，最多 160px，且永遠留在畫面內 */
-.badges{--out:clamp(0px,calc((100vw - 1232px) / 2 - 36px),160px)}
-.b-exp{left:calc(-1 * var(--out));top:-64px;--r:-6deg;animation-delay:.7s}
-.b-ai{right:calc(-1 * var(--out));top:-108px;--r:5deg;animation-delay:.8s}
-.b-contact{right:calc(-1 * var(--out));top:34%;--r:6deg;animation-delay:.85s}
-.b-brands{left:calc(-1 * var(--out));bottom:12%;--r:5deg;animation-delay:.95s}
-.b-project{right:calc(-.5 * var(--out));bottom:2%;--r:-5deg;animation-delay:1s}
-.b-ai .badge__float{animation-delay:-1.2s}.b-contact .badge__float{animation-delay:-2.4s}.b-brands .badge__float{animation-delay:-3.1s}.b-project .badge__float{animation-delay:-.6s}
+/* ── 首頁 hero 分鏡（桌機）：①只有貼紙疊在中間由小變大 → ②疊好就散開（site.js 加 .is-scattered），副標在上、標題兩行置中出現 ── */
+.page-home .hero__sub{margin:0 0 var(--jade-sys-spacing-4)}
+.hero__pen,.hero__swatches{display:none}
+@media (min-width:901px){
+  .page-home .hero>.wrap{max-width:none;padding-inline:4.2vw}
+  .page-home .frame{width:100%;display:flex;flex-direction:column;align-items:center;
+    min-height:calc(100svh - var(--jade-comp-navigation-bar-container-height) - var(--jade-comp-navigation-bar-container-offset) - var(--jade-sys-spacing-12) - var(--jade-sys-spacing-16) - 56px)}
+  .page-home .hero__headline{margin-block:auto}
+  /* 字級同時看寬與高：「DESIGNER.」最寬約佔畫面 54%，左下、右下貼紙才碰不到字（下方中間的 50+ 可以壓到）；矮螢幕改由高度決定 */
+  .page-home .hero__title{position:relative;font-size:min(14.1vw,26svh);line-height:.88}
+  .page-home .hero__sub{margin-bottom:var(--jade-sys-spacing-6)}
+  /* 針筆在「I'M A」左下側；色票橫放在 A 的右下，底部對齊字底 */
+  .hero__pen,.hero__swatches{display:block;position:absolute;z-index:1;pointer-events:none;animation:fade .5s var(--ease) .45s both}
+  .hero__pen{width:.62em;left:calc(50% - 1.66em);top:.4em}
+  .hero__pen svg{display:block;width:100%;overflow:visible}
+  .hero__swatches{display:flex;gap:4px;left:calc(50% + .95em + 24px);top:calc(.86em - 22px);padding:4px;border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-sys-color-surface-contrast)}
+  .hero__swatches i{width:14px;height:14px;border-radius:50%;border:2px solid var(--jade-sys-color-on-surface-contrast)}
+}
+
+/* ── 首頁貼紙：散開後的位置 --cx/--cy、角度 --r 對照 Figma；疊放時改放在中間，角度換成 --sr（外層 rotate 補差，內層 --r 不動，hover 轉正才不受影響） ── */
+.stickers{--sw:clamp(150px,min(21vw,32svh),360px);position:absolute;inset:0;pointer-events:none}
+/* 首屏只裁左右（防橫向捲軸）；下排貼紙與陰影可以壓到下一區的波浪上，捲動時陰影才不會被切成直線 */
+.page-home .hero{overflow-x:clip;overflow-y:visible}
+.stickers__track{position:relative;height:100%}
+.sticker{position:absolute;left:var(--cx);top:var(--cy);z-index:var(--z,1);display:block;width:var(--sw);margin:calc(var(--sw) * -.3418) 0 0 calc(var(--sw) * -.5);pointer-events:auto;-webkit-tap-highlight-color:transparent;
+  --go:.9s cubic-bezier(.2,.9,.3,1.06) calc(var(--i,0) * 70ms);transition:left var(--go),top var(--go),rotate var(--go)}
+@media (min-width:901px) and (prefers-reduced-motion:no-preference){
+  .js .hero:not(.is-scattered) .sticker{left:calc(50% + var(--ox,0px));top:calc(50% + var(--oy,0px));rotate:calc(var(--sr,0deg) - var(--r,0deg))}
+  /* 第一幕不顯示副標與標題；散開時拿掉 animation:none，原本的 rise / up 動畫才開始播 */
+  .js .page-home .hero:not(.is-scattered) .hero__headline{visibility:hidden}
+  .js .page-home .hero:not(.is-scattered) .hero__sub,.js .page-home .hero:not(.is-scattered) .hero__title .ln>span,
+  .js .page-home .hero:not(.is-scattered) .hero__pen,.js .page-home .hero:not(.is-scattered) .hero__swatches{animation:none}
+}
+.sticker__float{display:block}
+.is-scattered .sticker__float{animation:float 5s ease-in-out var(--fd,0s) infinite alternate}
+.sticker:hover .sticker__float,.sticker:focus-visible .sticker__float{animation-play-state:paused}
+.sticker__tilt{display:block;rotate:var(--r,0deg);border-radius:24px;transition:rotate .28s var(--ease),scale .28s var(--ease),translate .28s var(--ease);
+  animation:sticker-pop .5s cubic-bezier(.2,.9,.3,1.15) calc(.15s + var(--i,0) * 30ms) both}
+.sticker img{display:block;width:100%;height:auto;user-select:none;
+  filter:drop-shadow(3px 0 0 var(--kc)) drop-shadow(-3px 0 0 var(--kc)) drop-shadow(0 3px 0 var(--kc)) drop-shadow(0 -3px 0 var(--kc)) drop-shadow(0 12px 12px var(--kc-shadow))}
+.sticker:hover,.sticker:focus-visible{z-index:10}
+.sticker:hover .sticker__tilt,.sticker:focus-visible .sticker__tilt{rotate:0deg;scale:1.06;translate:0 -4px}
+.sticker:active .sticker__tilt{rotate:0deg;scale:.97;translate:0 1px}
+.sticker:focus-visible{outline:none}
+.sticker:focus-visible .sticker__tilt{outline:3px solid var(--jade-sys-color-secondary);outline-offset:6px}
+@keyframes sticker-pop{from{opacity:0;transform:scale(.1)}}
 
 /* ── 整頁「YOU」游標 ── */
 .ycur{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;opacity:0;transition:opacity .15s;will-change:transform}
@@ -165,18 +185,12 @@ html,body{overflow-x:clip}
 
 /* 經歷時間軸：每張卡是按鈕外觀，滑過變萊姆綠（連結待 About 頁完成後啟用） */
 .timeline{display:grid;gap:var(--jade-sys-spacing-6);margin:0;padding:0;list-style:none}
-.tl{container-type:inline-size;display:grid;grid-template-columns:168px minmax(0,1fr) 48px;gap:var(--jade-sys-spacing-6);align-items:start;padding:var(--jade-sys-spacing-12) var(--jade-sys-spacing-12);border-radius:var(--jade-sys-shape-corner-large);background:var(--jade-ref-palette-neutral100);border:2px solid var(--jade-sys-color-outline);color:var(--jade-sys-color-on-surface);text-decoration:none;cursor:pointer;transition:background-color 220ms var(--ease),transform 220ms var(--ease),box-shadow 220ms var(--ease)}
+.tl{container-type:inline-size;display:grid;grid-template-columns:168px minmax(0,1fr);gap:var(--jade-sys-spacing-6);align-items:start;padding:var(--jade-sys-spacing-12) var(--jade-sys-spacing-12);border-radius:var(--jade-sys-shape-corner-large);background:var(--jade-ref-palette-neutral100);border:2px solid var(--jade-sys-color-outline);color:var(--jade-sys-color-on-surface)}
 .tl__when{font:400 32px/1 var(--font-brand);font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .tl__body{min-width:0}
 .tl__role{margin:0;font:900 22px/1.3 "Noto Sans TC",var(--font-plain),sans-serif;letter-spacing:.02em}
 .tl__org{margin:6px 0 0;font:500 16px/1.6 var(--font-plain),"Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface-variant)}
 .tl__note{margin:var(--jade-sys-spacing-4) 0 0;max-width:calc(66cqw - 192px);font:400 16px/1.8 var(--font-plain),"Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface-variant)}
-.tl__go{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-sys-color-surface-contrast);color:var(--jade-sys-color-secondary);transition:transform 220ms var(--ease)}
-.tl__go svg{width:20px;height:20px}
-.tl:hover,.tl:focus-visible{background:var(--jade-sys-color-secondary);color:var(--jade-sys-color-on-secondary);transform:translateY(-3px);box-shadow:0 6px 0 var(--jade-sys-color-outline)}
-.tl:hover .tl__org,.tl:hover .tl__note,.tl:focus-visible .tl__org,.tl:focus-visible .tl__note{color:var(--jade-sys-color-on-secondary)}
-.tl:hover .tl__go,.tl:focus-visible .tl__go{transform:rotate(45deg)}
-.tl:active{transform:translateY(0);box-shadow:0 2px 0 var(--jade-sys-color-outline)}
 .edu{margin:var(--jade-sys-spacing-6) 0 0;font:500 15px/1.7 var(--font-plain);color:var(--jade-sys-color-on-surface-variant)}
 
 
@@ -287,19 +301,17 @@ html,body{overflow-x:clip}
 .contact__copy:focus-visible,.contact__mail:focus-visible{outline:3px solid var(--jade-sys-color-secondary);outline-offset:3px}
 .foot{background:var(--jade-sys-color-surface-contrast);color:var(--jade-sys-color-on-surface-contrast)}
 
-/* 桌機：框內上方留空間，讓上方兩張徽章不壓到大標題 */
-@media (min-width:901px){.frame{padding-top:calc(var(--jade-sys-spacing-8) + 56px)}}
-@media (max-width:1100px) and (min-width:901px){
-  .badge{width:var(--bw,176px)}.b-exp{top:-48px}.b-ai{top:-56px}
-}
 @media (max-width:900px){
-  .badges{position:static;display:flex;align-self:stretch;min-width:0;gap:var(--jade-sys-spacing-4);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--jade-sys-spacing-4);margin:var(--jade-sys-spacing-8) calc(-1 * var(--jade-sys-spacing-4)) 0;padding:var(--jade-sys-spacing-4);pointer-events:auto;order:5;scrollbar-width:none}
-  .badges::-webkit-scrollbar{display:none}
-  .badge{position:static;flex:none;width:240px;scroll-snap-align:start;--r:0deg}
-  .badge__float{animation:none}
+  /* 手機、平板直式：貼紙改成框下方一排左右滑動 */
+  .stickers{position:static;pointer-events:auto;margin-top:var(--jade-sys-spacing-8);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(24px,env(safe-area-inset-left,0px));scrollbar-width:none}
+  .stickers::-webkit-scrollbar{display:none}
+  .stickers__track{display:flex;gap:var(--jade-sys-spacing-4);height:auto;width:max-content;padding:var(--jade-sys-spacing-4) max(24px,env(safe-area-inset-right,0px)) var(--jade-sys-spacing-4) max(24px,env(safe-area-inset-left,0px))}
+  .sticker{position:static;flex:none;width:220px;margin:0;scroll-snap-align:start;transition:none}
+  .sticker__float,.is-scattered .sticker__float{animation:none}
+  .sticker__tilt{rotate:0deg;animation:none}
   .frame{display:flex;flex-direction:column;align-items:center}
-  .tl{grid-template-columns:minmax(0,1fr) 40px;gap:12px;padding:var(--jade-sys-spacing-8) var(--jade-sys-spacing-6)}
-  .tl__when{grid-column:1;font-size:26px}.tl__go{grid-column:2;grid-row:1;width:40px;height:40px}.tl__body{grid-column:1 / -1}.tl__note{max-width:none}
+  .tl{grid-template-columns:minmax(0,1fr);gap:12px;padding:var(--jade-sys-spacing-8) var(--jade-sys-spacing-6)}
+  .tl__when{font-size:26px}.tl__note{max-width:none}
   .work-grid{grid-template-columns:1fr}
   .quest{grid-template-columns:1fr;padding:var(--jade-sys-spacing-8)}
 }
@@ -311,8 +323,6 @@ html,body{overflow-x:clip}
 @keyframes float{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
 @keyframes blink{50%{opacity:.35}}
 
-@media (max-width:1100px){.deco{display:none}}
-@media (max-height:760px) and (min-width:901px){.deco{display:none}}
 
 @media (max-width:760px){
   .jade-navigation-bar__links{display:none}.jade-navigation-bar{gap:var(--jade-sys-spacing-4)}
@@ -330,7 +340,9 @@ html,body{overflow-x:clip}
 /* 頁尾：大名字 + 簡介 + 連結欄（全站共用） */
 .foot{padding:var(--jade-sys-spacing-16) 0 var(--jade-sys-spacing-6)}
 .foot__grid{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:var(--jade-sys-spacing-12) var(--jade-sys-spacing-8);align-items:start}
-.foot__name{margin:0;font:400 clamp(48px,7vw,96px)/1 var(--font-brand);text-transform:uppercase;letter-spacing:.01em}
+.foot__name{display:block;width:fit-content;margin:0;font:400 clamp(48px,7vw,96px)/1 var(--font-brand);text-transform:uppercase;letter-spacing:.01em;color:inherit;text-decoration:none;transition:color 200ms var(--ease)}
+.foot__name:hover{color:var(--jade-sys-color-secondary)}
+.foot__name:focus-visible{outline:3px solid var(--jade-sys-color-secondary);outline-offset:6px}
 .foot__desc{max-width:28em;margin:var(--jade-sys-spacing-4) 0 0;font:500 15px/1.7 var(--font-plain),"Noto Sans TC",sans-serif;opacity:.8}
 .foot__mail{display:inline-block;margin-top:var(--jade-sys-spacing-4);font:600 18px/1.4 var(--font-plain);color:inherit;text-decoration:underline;text-decoration-color:var(--jade-sys-color-secondary);text-decoration-thickness:2px;text-underline-offset:4px}
 .foot__col{display:flex;flex-direction:column;gap:10px;font:500 15px/1.4 var(--font-plain)}
@@ -401,8 +413,6 @@ html,body{overflow-x:clip}
 @keyframes road-open{from{opacity:0;transform:translateY(-6px)}}
 .road__list{display:grid;gap:8px;margin:0;padding-left:1.2em;max-width:44em;font:400 16px/1.8 var(--font-plain),"Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface)}
 .road__list li::marker{content:"✦  ";color:var(--jade-sys-color-primary);font-size:12px}
-.road__tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.road__tags li{padding:4px 12px;border:1.5px solid var(--jade-sys-color-outline);border-radius:var(--jade-sys-shape-corner-full);font:600 13px/1.4 var(--font-plain),"Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface)}
 .road__links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0;font:600 15px/1.5 var(--font-plain),"Noto Sans TC",sans-serif}
 .road__links b{font:600 12px/1 var(--font-plain),"Noto Sans TC",sans-serif;letter-spacing:.1em;color:var(--jade-sys-color-on-surface-variant)}
 .road__links a{color:var(--jade-sys-color-primary);text-decoration:underline;text-underline-offset:3px}
@@ -1986,8 +1996,6 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
 @media (max-width:760px){
   /* 首頁：兩顆按鈕拉開 */
   .hero__actions{row-gap:20px}
-  /* 首頁貼紙順序：10 年經歷 → 50+ 合作品牌 → 400+ 專案 → AI practice → Open for work */
-  .badges .b-exp{order:1}.badges .b-brands{order:2}.badges .b-project{order:3}.badges .b-ai{order:4}.badges .b-contact{order:5}
   /* 案例封面星形貼紙：縮小（transform 被浮動動畫佔用，改用 scale 屬性） */
   .cs-hero__st{transform:none;scale:.46;transform-origin:0 0;left:-10px;top:-26px}
   /* 首頁精選作品：ALL WORKS 資料夾放大，移除下方按鈕 */
@@ -2379,7 +2387,6 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
 @keyframes wave-flow{to{-webkit-mask-position:calc(-1 * var(--ww)) 0;mask-position:calc(-1 * var(--ww)) 0}}
 /* 首屏底部的內容和裝飾離波浪頂端至少留 40px（電腦波浪 80px、手機 56px），波峰流過時也不會太擠 */
 .page-home .hero{padding-bottom:calc(var(--jade-sys-spacing-16) + 56px)}
-.page-home .deco{bottom:calc(var(--jade-sys-spacing-16) + 56px)}
 @media (max-width:760px){.flow-waves .wave{--ww:720px;--wh:56px;animation-duration:10s}}
 @media (max-width:760px){.page-home #playground>.wrap{padding-block:64px}}
 @media (max-width:760px){.page-home .hero{padding-bottom:calc(var(--jade-sys-spacing-16) + 32px)}}

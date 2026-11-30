@@ -22,7 +22,8 @@
 <meta name="description" content="Jade Shih，十年品牌平面與整合設計經驗，專長 Graphic × UI/UX × AI。">
 <link rel="stylesheet" href="jade-portfolio-ds/tokens.css?v=202611131750">
 <link rel="stylesheet" href="jade-portfolio-ds/components/bundle.css?v=202611131750">
-<link rel="stylesheet" href="site.css?v=202611281100">
+<link rel="stylesheet" href="site.css?v=202612010500">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page-home flow-waves">
 <a class="skip" href="#main">跳到主要內容</a>
@@ -41,45 +42,40 @@
       <span class="frame__handle" aria-hidden="true"></span><span class="frame__handle" aria-hidden="true"></span><span class="frame__handle" aria-hidden="true"></span><span class="frame__handle" aria-hidden="true"></span><span class="frame__handle" aria-hidden="true"></span><span class="frame__handle" aria-hidden="true"></span><span class="frame__handle" aria-hidden="true"></span><span class="frame__handle" aria-hidden="true"></span>
       <span class="frame__size" id="frameSize" aria-hidden="true">Size 1232 × 540</span>
 
-      <nav class="badges" aria-label="快速前往">
-        <a class="badge b-exp" href="#experience" aria-label="經歷：10 年資歷，查看經歷"><span class="badge__float"><img src="public/sticker-experience.png" width="237" height="162" alt="" draggable="false"></span></a>
-        <a class="badge b-ai" href="#playground" aria-label="AI practice：前往 Playground"><span class="badge__float"><img src="public/sticker-ai.svg" width="237" height="162" alt="" draggable="false"></span></a>
-        <a class="badge b-contact" href="#contact" aria-label="Open for work：前往聯絡"><span class="badge__float"><img src="public/sticker-contact.svg" width="237" height="162" alt="" draggable="false"></span></a>
-        <a class="badge b-brands" href="#brands" aria-label="50+ 合作品牌：查看合作品牌"><span class="badge__float"><img src="public/sticker-co-brands.svg" width="237" height="162" alt="" draggable="false"></span></a>
-        <a class="badge b-project" href="#work" aria-label="400+ 專案經歷：查看作品"><span class="badge__float"><img src="public/sticker-project.svg" width="237" height="162" alt="" draggable="false"></span></a>
-      </nav>
-
-      <h1 class="hero__title">
-        <span class="ln"><span>I design brands</span></span>
-        <span class="ln"><span>that people</span></span>
-        <span class="ln"><span><em>remember.</em></span></span>
-      </h1>
-      <p class="hero__sub">品牌平面設計 / 整合設計 / UI/UX</p>
-      <div class="hero__actions">
-        <a class="jade-primary-button" href="#work"><span>View my work</span><span class="jade-primary-button__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-        <a class="jade-secondary-button" href="contact.html"><span>Let's work together</span><span class="jade-secondary-button__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      <div class="hero__headline">
+        <p class="hero__sub">品牌平面設計 / 整合設計 / UI/UX</p>
+        <h1 class="hero__title">
+          <span class="ln"><span>I’m a</span></span>
+          <span class="ln"><span><em>designer.</em></span></span>
+          <!-- 舊版的針筆與色票裝飾：用 em 定位，跟著標題字級縮放 -->
+          <span class="hero__pen" aria-hidden="true">
+            <svg viewBox="0 0 200 110">
+              <path d="M10 96 C 60 30, 120 110, 170 40" fill="none" stroke="var(--jade-sys-color-on-surface)" stroke-width="3" stroke-linecap="round"/>
+              <line x1="170" y1="40" x2="150" y2="104" stroke="var(--jade-sys-color-tertiary)" stroke-width="2"/>
+              <line x1="10" y1="96" x2="32" y2="20" stroke="var(--jade-sys-color-tertiary)" stroke-width="2"/>
+              <circle cx="32" cy="20" r="6" fill="var(--jade-sys-color-tertiary)"/>
+              <circle cx="150" cy="104" r="6" fill="var(--jade-sys-color-tertiary)"/>
+              <rect x="4" y="90" width="12" height="12" fill="var(--jade-sys-color-secondary)" stroke="var(--jade-sys-color-outline)" stroke-width="2"/>
+              <rect x="164" y="34" width="12" height="12" fill="var(--jade-sys-color-on-surface)" stroke="var(--jade-sys-color-outline)" stroke-width="2"/>
+              <g transform="translate(176 -6) rotate(30)"><path d="M0 0 L12 22 L6 34 L-6 34 L-12 22 Z" fill="var(--jade-sys-color-on-surface)" stroke="var(--jade-sys-color-outline)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="0" cy="20" r="3" fill="var(--jade-sys-color-outline)"/><rect x="-7" y="34" width="14" height="8" rx="2" fill="var(--jade-sys-color-outline)"/></g>
+            </svg>
+          </span>
+          <span class="hero__swatches" aria-hidden="true"><i style="background:var(--jade-sys-color-secondary)"></i><i style="background:var(--jade-sys-color-tertiary)"></i><i style="background:var(--jade-sys-color-coral)"></i><i style="background:var(--jade-sys-color-yellow)"></i></span>
+        </h1>
       </div>
     </div>
-
-    <p class="status"><span>Graphic × UI/UX × AI</span></p>
   </div>
 
-  <div class="deco deco-pen" aria-hidden="true">
-    <svg viewBox="0 0 200 110">
-      <path d="M10 96 C 60 30, 120 110, 170 40" fill="none" stroke="var(--jade-sys-color-on-surface)" stroke-width="3" stroke-linecap="round"/>
-      <line x1="170" y1="40" x2="150" y2="104" stroke="var(--jade-sys-color-tertiary)" stroke-width="2"/>
-      <line x1="10" y1="96" x2="32" y2="20" stroke="var(--jade-sys-color-tertiary)" stroke-width="2"/>
-      <circle cx="32" cy="20" r="6" fill="var(--jade-sys-color-tertiary)"/>
-      <circle cx="150" cy="104" r="6" fill="var(--jade-sys-color-tertiary)"/>
-      <rect x="4" y="90" width="12" height="12" fill="var(--jade-sys-color-secondary)" stroke="var(--jade-sys-color-outline)" stroke-width="2"/>
-      <rect x="164" y="34" width="12" height="12" fill="var(--jade-sys-color-on-surface)" stroke="var(--jade-sys-color-outline)" stroke-width="2"/>
-      <g transform="translate(176 -6) rotate(30)"><path d="M0 0 L12 22 L6 34 L-6 34 L-12 22 Z" fill="var(--jade-sys-color-on-surface)" stroke="var(--jade-sys-color-outline)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="0" cy="20" r="3" fill="var(--jade-sys-color-outline)"/><rect x="-7" y="34" width="14" height="8" rx="2" fill="var(--jade-sys-color-outline)"/></g>
-    </svg>
-  </div>
-  <div class="deco deco-tools" aria-hidden="true">
-    <span class="swatches"><i style="background:var(--jade-sys-color-secondary)"></i><i style="background:var(--jade-sys-color-tertiary)"></i><i style="background:var(--jade-sys-color-coral)"></i><i style="background:var(--jade-sys-color-yellow)"></i></span>
-    <span class="tool-t">T</span>
-  </div>
+  <!-- 貼紙：先疊在畫面中間（--ox/--oy 位移、--sr 角度、--z 前後），疊好就散到框的四角與下方（--cx/--cy 中心位置、--r 角度） -->
+  <nav class="stickers" aria-label="快速前往">
+    <div class="stickers__track">
+      <a class="sticker" href="about.html" style="--i:3;--r:12deg;--cx:12%;--cy:21%;--fd:-.4s;--ox:-14px;--oy:10px;--sr:-7deg;--z:1" aria-label="10 年工作資歷：前往 About"><span class="sticker__float"><span class="sticker__tilt"><img src="public/sticker-experience.svg" width="237" height="162" alt="" draggable="false"></span></span></a>
+      <a class="sticker" href="works.html" style="--i:0;--r:-5deg;--cx:84.5%;--cy:22.5%;--fd:-2.1s;--ox:18px;--oy:14px;--sr:6deg;--z:1" aria-label="400+ 專案經歷：前往 Works"><span class="sticker__float"><span class="sticker__tilt"><img src="public/sticker-project.svg" width="237" height="162" alt="" draggable="false"></span></span></a>
+      <a class="sticker" href="playground.html" style="--i:4;--r:-11deg;--cx:11.8%;--cy:81%;--fd:-3.3s;--ox:6px;--oy:-22px;--sr:4deg;--z:2" aria-label="AI Quest：前往 Playground"><span class="sticker__float"><span class="sticker__tilt"><img src="public/sticker-ai.svg" width="237" height="162" alt="" draggable="false"></span></span></a>
+      <a class="sticker" href="works.html" style="--i:2;--r:9deg;--cx:50%;--cy:94%;--fd:-1.2s;--ox:0px;--oy:0px;--sr:8deg;--z:3" aria-label="50+ 合作品牌：前往 Works"><span class="sticker__float"><span class="sticker__tilt"><img src="public/sticker-co-brands.svg" width="237" height="162" alt="" draggable="false"></span></span></a>
+      <a class="sticker" href="contact.html" style="--i:1;--r:-11deg;--cx:87.6%;--cy:81%;--fd:-4s;--ox:-6px;--oy:18px;--sr:-3deg;--z:1" aria-label="Open for work：前往 Contact"><span class="sticker__float"><span class="sticker__tilt"><img src="public/sticker-contact.svg" width="237" height="162" alt="" draggable="false"></span></span></a>
+    </div>
+  </nav>
 </header>
 
 <section class="sec about" data-theme="light" id="about" aria-labelledby="t-about">
@@ -114,12 +110,11 @@
           <img class="exp-art__narrow" src="public/exp-narrow.svg" width="175" height="173" alt="" draggable="false">
         </div>
       </div>
-      <!-- 經歷卡：之後 About 頁完成，把每張的 data-href 改成 href 即可啟用連結 -->
       <ol class="timeline">
-        <li><a class="tl" href="about.html#exp-2024"><span class="tl__when">2024-2026</span><div class="tl__body"><p class="tl__role">平面視覺設計師</p><p class="tl__org">全曜財經有限公司 / 財金科技軟體</p><p class="tl__note">負責統籌 7 位股市財經創作者專屬 App 的視覺設計與活動素材製作，參與 App UI/UX 功能優化與迭代，並運用 GPT 建立廣告素材產製流程，提升設計效率與工作流程自動化。</p></div><span class="tl__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
-        <li><a class="tl" href="about.html#exp-2022"><span class="tl__when">2022-2024</span><div class="tl__body"><p class="tl__role">設計經理</p><p class="tl__org">愛他命創醫行銷有限公司 / 健康保健食品行銷</p><p class="tl__note">帶領 2 人設計團隊，負責 32 個品牌的視覺設計與專案管理，以醫療保健產業為主。主導記者會、醫學展會等大型活動視覺與展場設計，並統籌品牌提案、平面設計、影片及網站製作。</p></div><span class="tl__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
-        <li><a class="tl" href="about.html#exp-2018"><span class="tl__when">2018-2022</span><div class="tl__body"><p class="tl__role">創意設計</p><p class="tl__org">藝術形態整合應用 / 廣告設計公司</p><p class="tl__note">負責 18 個品牌的平面視覺設計，服務客戶包含 Panasonic、Brother、Shell、KIA 及野村投信等等，執行數位與實體設計專案，並協助培訓 3 位新進設計師。</p></div><span class="tl__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
-        <li><a class="tl" href="about.html#exp-2015"><span class="tl__when">2015-2017</span><div class="tl__body"><p class="tl__role">平面設計助理</p><p class="tl__org">宣巧社網版有限公司 / 廣告設計公司</p><p class="tl__note">執行 6 家金融與電信品牌的視覺設計專案，服務客戶包含大眾銀行、永豐銀行、富邦銀行及台灣大哥大等等。設計範疇涵蓋品牌文宣、戶外廣告、信用卡卡面及數位活動視覺。</p></div><span class="tl__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+        <li><div class="tl"><span class="tl__when">2024-2026</span><div class="tl__body"><p class="tl__role">平面視覺設計師</p><p class="tl__org">全曜財經有限公司 / 財金科技軟體</p><p class="tl__note">統籌 7 位股市財經創作者專屬 App 的視覺設計與行銷素材製作，參與 UI/UX 優化迭代，並導入 GPT 建立自動化廣告素材產製流程。</p></div></div></li>
+        <li><div class="tl"><span class="tl__when">2022-2024</span><div class="tl__body"><p class="tl__role">設計經理</p><p class="tl__org">愛他命創醫行銷有限公司 / 健康保健食品行銷</p><p class="tl__note">帶領 2 人設計團隊，統籌品牌的視覺設計與專案管理，以醫療保健產業為主，主導大型活動視覺、展場設計，並整合品牌提案、平面、影像及網站設計等跨領域專案。</p></div></div></li>
+        <li><div class="tl"><span class="tl__when">2018-2022</span><div class="tl__body"><p class="tl__role">創意設計</p><p class="tl__org">藝術形態整合應用 / 廣告設計公司</p><p class="tl__note">負責多個品牌的平面視覺設計，服務客戶涵蓋 Panasonic、Brother、KIA 及野村投信等，執行數位與實體設計專案。</p></div></div></li>
+        <li><div class="tl"><span class="tl__when">2015-2017</span><div class="tl__body"><p class="tl__role">平面設計助理</p><p class="tl__org">宣巧社網版有限公司 / 廣告設計公司</p><p class="tl__note">執行多個金融與電信品牌的視覺設計專案，服務客戶涵蓋大眾銀行、永豐銀行、富邦銀行及台灣大哥大等，設計範疇包含品牌文宣、戶外廣告、信用卡卡面及數位活動視覺。</p></div></div></li>
       </ol>
       <p class="edu">學歷：世新大學 數位多媒體設計學系（動畫組）・加拿大 ILSC 語言學校</p>
     </div>
@@ -248,7 +243,7 @@
   <div class="wave wave--flip" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0 40 C 240 0, 480 0, 720 28 S 1200 64, 1440 20 V64 H0 Z" fill="currentColor"/></svg></div>
   <div class="wrap foot__grid">
     <div class="foot__brand">
-      <p class="foot__name">Hello</p>
+      <a class="foot__name" href="#top">Hello</a>
       <p class="foot__desc">品牌平面設計 × 整合設計 × UI/UX，以十年經驗打造被記住的品牌視覺。</p>
       <a class="foot__mail" href="mailto:jiesmc1938@gmail.com">jiesmc1938@gmail.com</a>
     </div>
@@ -267,6 +262,6 @@
 <div class="ycur" id="ycur" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 3 L34 18 L20 21 L13 34 Z"/></svg><span class="ycur__tag">YOU</span></div>
 
 
-<script src="site.js?v=202611281000"></script>
+<script src="site.js?v=202612010500"></script>
 </body>
 </html>
