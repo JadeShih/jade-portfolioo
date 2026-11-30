@@ -118,7 +118,7 @@ a.jade-primary-button,a.jade-secondary-button{text-decoration:none}
   .js .page-home .hero:not(.is-scattered) .hero__sub,.js .page-home .hero:not(.is-scattered) .hero__title .ln>span,
   .js .page-home .hero:not(.is-scattered) .hero__pen,.js .page-home .hero:not(.is-scattered) .hero__swatches{animation:none}
 }
-.kc-defs{position:absolute;width:0;height:0;overflow:hidden}
+.sticker picture{display:block}
 /* ── 手機、平板直式：「I'M A」右側的針筆（壓過右邊虛線）、框下方左側的色票＋T（桌機隱藏這組工具） ── */
 .hero__tools{display:none}
 @media (max-width:900px){
@@ -325,12 +325,13 @@ html,body{overflow-x:clip}
 @media (max-width:900px){
   /* 手機、平板直式：貼紙由 site.js 移進虛線框，排在標題下方一排；整排撐滿螢幕寬、壓在左右虛線上，可左右滑動，每張角度（--mr）不同
      這一排要能左右滑，超出上下範圍的部分會被切掉：上下留大一點（40／64px）讓傾斜的角和陰影完整，再用負的下邊距扣回來，框底才不會空太多；
-     z-index 讓貼紙蓋過框邊的小方塊；白邊改用 SVG 濾鏡（#kissCut）整圈填實心，縮小後不會裂 */
+     z-index 讓貼紙蓋過框邊的小方塊；白邊已畫進手機專用圖（public/sticker-*-m.png，<picture> 在 ≤900px 換用），這裡只加陰影
+     （iPhone Safari 用 CSS 疊白邊會裂、用 SVG 濾鏡會把有遮罩的貼紙畫壞，所以改成預先畫好） */
   .stickers{position:relative;z-index:1;align-self:center;width:100vw;max-width:none;min-width:0;pointer-events:auto;margin:4px 0 -64px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
   .stickers::-webkit-scrollbar{display:none}
   .stickers__track{display:flex;align-items:center;gap:20px;height:auto;width:max-content;padding:40px var(--jade-sys-spacing-4) 64px 4px}
   .sticker{position:static;flex:none;width:clamp(140px,39vw,220px);margin:0;scroll-snap-align:center;transition:none}
-  .sticker img{filter:url(#kissCut) drop-shadow(0 10px 10px var(--kc-shadow))}
+  .sticker img{filter:drop-shadow(0 10px 10px var(--kc-shadow))}
   .sticker__float,.is-scattered .sticker__float{animation:none}
   .sticker__tilt{rotate:var(--mr,0deg);animation:none}
   .frame{display:flex;flex-direction:column;align-items:center}
