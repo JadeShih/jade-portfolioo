@@ -215,7 +215,10 @@ html,body{overflow-x:clip}
 .about__hi{position:absolute;right:-48px;top:14%;font-size:20px}
 .about__tag{position:absolute;left:-28px;bottom:16%}
 .about__title{margin:var(--jade-sys-spacing-4) 0 0;font:400 clamp(44px,5.6vw,84px)/1 var(--font-brand);text-transform:uppercase;text-wrap:balance}
-.about__text .sec__lead{max-width:30em}
+.about__text .sec__lead{max-width:30em;margin-top:var(--jade-sys-spacing-3)}
+/* 桌機：文字整塊在「照片右緣到版心右緣」這段空間裡左右置中（負的左邊距把欄距也算進去） */
+@media (min-width:901px){.about__text{justify-self:center;margin-left:calc(-1 * var(--jade-sys-spacing-16))}}/* About 大標改成跟其他區段一樣的「英文單字＋中文副標」，原本的標語移到內文第一行 */
+.about__motto{margin:var(--jade-sys-spacing-6) 0 0;font:400 clamp(22px,2.2vw,32px)/1.15 var(--font-brand);text-transform:uppercase;letter-spacing:.01em;color:var(--jade-sys-color-primary)}
 .about__more{margin-top:var(--jade-sys-spacing-8);cursor:pointer}
 #career>.wrap{padding-top:var(--jade-sys-spacing-12)}
 @media (max-width:900px){.about>.about__grid{grid-template-columns:1fr;gap:var(--jade-sys-spacing-12)}.about__media{width:min(100%,340px)}.about__hi{right:-16px}.about__tag{left:-8px}}
@@ -267,6 +270,21 @@ html,body{overflow-x:clip}
 .marquee__track li::after{content:"✦";margin:0 22px;color:var(--jade-sys-color-primary);font-size:15px}
 .ind:hover .marquee__track{animation-play-state:paused}
 @keyframes marquee{to{transform:translateX(-100%)}}
+/* 手機、平板與觸控裝置：沒有滑鼠可以暫停跑馬燈，改成靜態換行，一次看到全部品牌（跟「減少動態效果」同一種排法） */
+@media (max-width:900px),(hover:none){
+  .marquee{padding-inline:var(--jade-sys-spacing-6);border-radius:var(--jade-sys-shape-corner-medium)}
+  .marquee__view{-webkit-mask-image:none;mask-image:none}
+  .marquee__track{flex:1;flex-wrap:wrap;row-gap:6px;animation:none}
+  .marquee__track[aria-hidden]{display:none}
+}
+/* 手機：品牌名稱縮小、星號間距收窄，一行放得下 3–4 個，區塊不會拉太長 */
+@media (max-width:760px){
+  .marquee{padding:var(--jade-sys-spacing-3) var(--jade-sys-spacing-4)}
+  .marquee__track{row-gap:2px}
+  .marquee__track li{font-size:15px}
+  .marquee__track li::after{margin:0 8px;font-size:11px}
+  .marquee__track li:last-child::after{content:none}
+}
 @media (max-width:900px){.ind-grid{grid-template-columns:1fr;gap:var(--jade-sys-spacing-4)}.ind{padding:var(--jade-sys-spacing-6)}}
 @media (prefers-reduced-motion:reduce){
   .marquee{padding-inline:var(--jade-sys-spacing-6);border-radius:var(--jade-sys-shape-corner-medium)}
@@ -1688,7 +1706,7 @@ article.kl-prop.is-final:hover{border-color:var(--kl-ac)!important}
 @media (max-width:640px){.ob-mc{--w:17cqw;--step:12cqw;--lift:8cqw;--arc:1.1cqw;left:-3cqw}}
 @media (prefers-reduced-motion:reduce){.ob-mc__card{transition:opacity 1ms}}
 /* 首頁精選作品：捲動疊卡（draft 試作） */
-.deck{--cw:min(50vw,720px);position:relative;width:100vw;margin-left:calc(50% - 50vw);height:calc(100svh + (var(--n) - 1) * 55svh)}
+.deck{--cw:min(50vw,720px);position:relative;width:100vw;margin-left:calc(50% - 50vw);height:calc(100svh + (var(--n) - 1) * 33svh)} /* 每張卡捲約 1/3 個螢幕就換下一張（原本 55svh，4 件作品要捲 3 個多螢幕） */
 .deck__stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
 .deck__track{position:relative;display:grid;width:var(--cw);margin:0;padding:0;list-style:none;translate:0 24px}
 .deck__item{grid-area:1/1;transform-origin:50% 60%;will-change:transform;--a:1}
