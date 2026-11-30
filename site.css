@@ -595,6 +595,39 @@ html,body{overflow-x:clip}
 .wk-card .jade-project-card__label{flex:1}
 .wk-card.is-in{animation:wk-in 360ms var(--ease) both}
 @keyframes wk-in{from{opacity:0;transform:translateY(12px)}}
+/* 作品小卡：一排 3 張（平板 2 張、手機 1 張） */
+.wk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--jade-sys-spacing-6)}
+.wk-grid .jade-project-card{gap:var(--jade-sys-spacing-4);padding:var(--jade-sys-spacing-4) 12px var(--jade-sys-spacing-6);border-radius:var(--jade-sys-shape-corner-large)}
+.wk-grid .jade-project-card__head{gap:12px;padding:0 8px}
+.wk-grid .jade-project-card__index{font-size:28px}
+.wk-grid .jade-project-card__rule{display:none}
+.wk-grid .jade-project-card__label{font-size:15px;line-height:20px}
+.wk-grid .jade-project-card__icon{width:36px;height:36px}
+.wk-grid .jade-project-card__icon svg{width:16px;height:16px}
+.wk-grid .jade-project-card__media{border-radius:var(--jade-sys-shape-corner-medium)}
+.wk-grid .jade-project-card__body{padding:0 8px}
+.wk-grid .jade-project-card__title{font-size:clamp(19px,1.6vw,22px)}
+.wk-grid .jade-project-card__tags{margin-top:4px;font-size:14px;line-height:20px}
+@media (max-width:1100px){.wk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 客戶名只顯示一行，太長就用… */
+.wk-card .jade-project-card__label{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 圖片載入前：用卡片顏色的淡色當底，不再是一塊深灰 */
+.wk-card .jade-project-card__media{background:color-mix(in srgb,var(--tone,var(--jade-sys-color-surface)) 45%,var(--jade-ref-palette-neutral100))}
+/* 手機：編號縮小、拿掉分隔線、卡片內距縮小，讓圖片更大 */
+@media (max-width:760px){
+  .wk-grid{grid-template-columns:1fr;gap:var(--jade-sys-spacing-4)}
+  .wk-card.jade-project-card{gap:12px;padding:12px 10px 20px;border-radius:var(--jade-sys-shape-corner-large)}
+  .wk-card .jade-project-card__head{gap:10px;padding:0 6px}
+  .wk-card .jade-project-card__index{font-size:26px}
+  .wk-card .jade-project-card__rule{display:none}
+  .wk-card .jade-project-card__label{font-size:15px;line-height:20px}
+  .wk-card .jade-project-card__icon{width:36px;height:36px}
+  .wk-card .jade-project-card__icon svg{width:16px;height:16px}
+  .wk-card .jade-project-card__media{border-radius:var(--jade-sys-shape-corner-medium)}
+  .wk-card .jade-project-card__body{padding:0 6px}
+  .wk-card .jade-project-card__title{font-size:22px}
+  .wk-card .jade-project-card__tags{margin-top:4px;font-size:14px;line-height:20px}
+}
 .wk-cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--jade-sys-spacing-6);margin-top:var(--jade-sys-spacing-16)}
 .wk-cta__text{margin:0;font:900 clamp(20px,2vw,26px)/1.4 "Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface)}
 @media (max-width:1100px){.wk-hero__st{display:none}}

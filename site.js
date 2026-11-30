@@ -159,19 +159,47 @@
   });
 })();
 
-/* Works 頁：依類別篩選作品，並顯示數量 */
+/* Works 頁：依類別篩選作品，並顯示數量
+   - 看得到的卡片依序重新編號 01、02…（不會因為篩選出現跳號）
+   - 篩選結果寫進網址 ?cat=uiux，分享連結或重新整理都會停在同一個分類 */
 (function(){
   var bar=document.querySelector('.wk-filters');if(!bar)return;
   var cards=[].slice.call(document.querySelectorAll('.wk-card')),btns=[].slice.call(bar.querySelectorAll('.wk-filter')),out=document.getElementById('wkCount');
-  btns.forEach(function(b){var k=b.getAttribute('data-filter');b.querySelector('.wk-filter__n').textContent=k==='all'?cards.length:cards.filter(function(c){return c.getAttribute('data-cat')===k}).length});
-  function apply(k,label){
-    var n=0;
-    cards.forEach(function(c){var on=k==='all'||c.getAttribute('data-cat')===k;c.hidden=!on;c.classList.remove('is-in');if(on){n++;void c.offsetWidth;c.classList.add('is-in')}});
-    btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-filter')===k?'true':'false')});
-    out.textContent=(k==='all'?'全部作品':label)+'・共 '+n+' 件';
+  var alias={package:'integrated',event:'integrated',video:'integrated'}; // 舊分類網址
+  /* 卡片配色：照順序排，每張都跟前 3 張不同色 → 一排 3 張（上下左右）、2 張、1 張都不會跟相鄰的撞色；
+     六色平均使用；「全部」時前 4 件沿用首頁精選的顏色（HTML 已先寫好同樣結果，載入時不會閃色） */
+  var TONES=['lime','coral','cyan','yellow','pink','lavender'],SEED=['coral','cyan','lime','lavender'];
+  function paint(list,seed){
+    var out=[];
+    list.forEach(function(c,i){
+      var t;
+      if(seed&&i<SEED.length)t=SEED[i];
+      else{
+        var prev=out.slice(-3),cnt=function(x){return out.filter(function(y){return y===x}).length};
+        var ok=TONES.filter(function(x){return prev.indexOf(x)<0}),m=Math.min.apply(null,ok.map(cnt));
+        ok=ok.filter(function(x){return cnt(x)===m});
+        t=ok[(Math.imul(i+1,2654435761)>>>16)%ok.length];
+      }
+      out.push(t);c.setAttribute('data-tone',t);
+    });
   }
-  btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-filter'),b.firstChild.textContent)})});
-  apply('all');
+  btns.forEach(function(b){var k=b.getAttribute('data-filter');b.querySelector('.wk-filter__n').textContent=k==='all'?cards.length:cards.filter(function(c){return c.getAttribute('data-cat')===k}).length});
+  function apply(k,anim){
+    var b0=btns.filter(function(b){return b.getAttribute('data-filter')===k})[0];if(!b0){k='all';b0=btns[0]}
+    var all=k==='all',n=0;
+    paint(cards.filter(function(c){return all||c.getAttribute('data-cat')===k}),all);
+    cards.forEach(function(c){
+      var on=all||c.getAttribute('data-cat')===k;
+      c.hidden=!on;c.classList.remove('is-in');
+      if(on){n++;var i=c.querySelector('.jade-project-card__index');if(i)i.textContent=(n<10?'0':'')+n;if(anim){void c.offsetWidth;c.classList.add('is-in')}}
+    });
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b===b0?'true':'false')});
+    out.textContent=(all?'全部作品':b0.firstChild.textContent)+'・共 '+n+' 件';
+    try{var u=new URL(location.href);if(all)u.searchParams.delete('cat');else u.searchParams.set('cat',k);history.replaceState(history.state,'',u)}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-filter'),true)})});
+  var q='';try{q=new URL(location.href).searchParams.get('cat')||''}catch(e){}
+  apply(alias[q]||q||'all',true);
 })();
 
 /* 作品詳細頁：點擊照片放大檢視（可用左右鍵切換、Esc 關閉）
