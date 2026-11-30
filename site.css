@@ -2564,3 +2564,8 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
 .ct-field input:hover,.ct-field select:hover,.ct-field textarea:hover{border-color:var(--jade-sys-color-primary)}
 .ct-field[hidden]{display:none}
 main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊，間距要大於 16px 才不會疊在一起 */
+/* 作品頁：手機先顯示 12 張＋「看更多作品」按鈕；聯絡卡放進格線最後一排的空格（虛線框呼應首頁的 Figma 畫布） */
+.wk-card.is-extra{display:none!important}
+.wk-more-btn{grid-column:1 / -1;justify-self:center;margin-block:var(--jade-sys-spacing-4)}
+.wk-more-btn[hidden]{display:none}
+.wk-cta-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--jade-sys-spacing-6);min-height:220px;padding:var(--jade-sys-spacing-8);border:2.5px dashed var(--jade-sys-color-outline);border-radius:var(--jade-sys-shape-corner-large);text-align:center}

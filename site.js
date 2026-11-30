@@ -220,6 +220,18 @@
     });
   }
   btns.forEach(function(b){var k=b.getAttribute('data-filter');b.querySelector('.wk-filter__n').textContent=k==='all'?cards.length:cards.filter(function(c){return c.getAttribute('data-cat')===k}).length});
+  /* 手機看「全部」時先顯示前 12 張，其餘按「看更多作品」再展開（選分類時照常全部顯示）；
+     聯絡卡放在最後一排剩下的空格（一排 3 張時補滿 2 格、2 張時補 1 格，剛好排滿就自己一整排） */
+  var grid=document.getElementById('wkGrid'),more=document.getElementById('wkMore'),cta=document.getElementById('wkCta'),LIMIT=12,expanded=false,curK='all';
+  var mob=matchMedia('(max-width:760px)');
+  function layout(){
+    var vis=cards.filter(function(c){return !c.hidden}),clip=curK==='all'&&!expanded&&mob.matches&&vis.length>LIMIT;
+    vis.forEach(function(c,i){c.classList.toggle('is-extra',clip&&i>=LIMIT)});
+    if(more){more.hidden=!clip;if(clip)more.querySelector('span').textContent='看更多作品（還有 '+(vis.length-LIMIT)+' 件）'}
+    if(cta&&grid){var cols=getComputedStyle(grid).gridTemplateColumns.split(' ').length,shown=clip?LIMIT:vis.length,rem=shown%cols;cta.style.gridColumn=cols>1&&rem?'span '+(cols-rem):'1 / -1'}
+  }
+  if(more)more.addEventListener('click',function(){expanded=true;var first=cards.filter(function(c){return c.classList.contains('is-extra')})[0];layout();if(first)first.focus({preventScroll:true})});
+  if(mob.addEventListener)mob.addEventListener('change',layout);window.addEventListener('resize',layout);
   function apply(k,anim){
     var b0=btns.filter(function(b){return b.getAttribute('data-filter')===k})[0];if(!b0){k='all';b0=btns[0]}
     var all=k==='all',n=0;
@@ -231,6 +243,7 @@
     });
     btns.forEach(function(b){b.setAttribute('aria-pressed',b===b0?'true':'false')});
     out.textContent=(all?'全部作品':b0.firstChild.textContent)+'・共 '+n+' 件';
+    curK=k;layout();
     try{var u=new URL(location.href);if(all)u.searchParams.delete('cat');else u.searchParams.set('cat',k);history.replaceState(history.state,'',u)}catch(e){}
   }
   btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-filter'),true)})});
