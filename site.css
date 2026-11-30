@@ -277,21 +277,10 @@ html,body{overflow-x:clip}
 .marquee__track li::after{content:"✦";margin:0 22px;color:var(--jade-sys-color-primary);font-size:15px}
 .ind:hover .marquee__track{animation-play-state:paused}
 @keyframes marquee{to{transform:translateX(-100%)}}
-/* 手機、平板與觸控裝置：沒有滑鼠可以暫停跑馬燈，改成靜態換行，一次看到全部品牌（跟「減少動態效果」同一種排法） */
-@media (max-width:900px),(hover:none){
-  .marquee{padding-inline:var(--jade-sys-spacing-6);border-radius:var(--jade-sys-shape-corner-medium)}
-  .marquee__view{-webkit-mask-image:none;mask-image:none}
-  .marquee__track{flex:1;flex-wrap:wrap;row-gap:6px;animation:none}
-  .marquee__track[aria-hidden]{display:none}
-}
-/* 手機：品牌名稱縮小、星號間距收窄，一行放得下 3–4 個，區塊不會拉太長 */
-@media (max-width:760px){
-  .marquee{padding:var(--jade-sys-spacing-3) var(--jade-sys-spacing-4)}
-  .marquee__track{row-gap:2px}
-  .marquee__track li{font-size:15px}
-  .marquee__track li::after{margin:0 8px;font-size:11px}
-  .marquee__track li:last-child::after{content:none}
-}
+/* 手機、平板等觸控裝置：沒有滑鼠移上去可以暫停，改成手指按住品牌列就暫停、放開繼續（site.js 加 .is-held）
+   長按時不要選取文字或跳出系統選單 */
+.ind.is-held .marquee__track{animation-play-state:paused}
+.marquee{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @media (max-width:900px){.ind-grid{grid-template-columns:1fr;gap:var(--jade-sys-spacing-4)}.ind{padding:var(--jade-sys-spacing-6)}}
 @media (prefers-reduced-motion:reduce){
   .marquee{padding-inline:var(--jade-sys-spacing-6);border-radius:var(--jade-sys-shape-corner-medium)}
@@ -2526,13 +2515,3 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
   .page-home .timeline .tl{flex:1}
 }
 @media (max-width:760px){.page-home .ind-grid{align-items:flex-start}} /* 品牌卡依內容高度，不被 24 個品牌那張撐成等高 */
-/* 合作品牌「查看更多」：手機、平板與觸控裝置（品牌清單是靜態排列時）每類最多先顯示 6 個，其餘點按鈕展開
-   按鈕用設計系統的 Secondary button（白底、墨色外框、右側圓形圖示），撐滿卡片寬；展開後「＋」變「－」 */
-.ind__more{display:none}
-@media (max-width:900px),(hover:none){
-  .js .ind__more{display:flex;justify-content:space-between;width:100%;margin-top:var(--jade-sys-spacing-4);font-size:15px}
-  .js .ind:not(.is-open) .marquee__track li:nth-child(n+7){display:none}
-  .js .ind:not(.is-open) .marquee__track li:nth-child(6)::after{content:none}
-  .ind.is-open .ind__more-v{display:none}
-  .ind__more:hover .jade-secondary-button__icon{transform:none}
-}

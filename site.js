@@ -49,14 +49,15 @@
   function place(){if(mq.matches){if(nav.parentNode!==frame)frame.appendChild(nav)}else if(nav.parentNode!==home)home.insertBefore(nav,next)}
   place();if(mq.addEventListener)mq.addEventListener('change',place);
 })();
-/* 首頁合作品牌「查看更多」：展開／收合該產業的完整品牌清單（按鈕只在品牌清單是靜態排列時顯示） */
+/* 首頁合作品牌跑馬燈：觸控時手指按住品牌列就暫停、放開（或開始滑動）就繼續 */
 (function(){
-  [].forEach.call(document.querySelectorAll('.ind__more'),function(b){
-    var box=b.closest('.ind'),lab=b.querySelector('.ind__more-label');if(!box||!lab)return;
-    b.addEventListener('click',function(){
-      var o=!box.classList.contains('is-open');box.classList.toggle('is-open',o);
-      b.setAttribute('aria-expanded',o?'true':'false');lab.textContent=o?'收合':'查看更多';
-    });
+  [].forEach.call(document.querySelectorAll('.ind .marquee'),function(m){
+    var box=m.closest('.ind');
+    function on(e){if(e.pointerType!=='mouse')box.classList.add('is-held')}
+    function off(){box.classList.remove('is-held')}
+    m.addEventListener('pointerdown',on);
+    ['pointerup','pointercancel','pointerleave'].forEach(function(t){m.addEventListener(t,off)});
+    m.addEventListener('contextmenu',function(e){if(box.classList.contains('is-held'))e.preventDefault()});
   });
 })();
 /* 「點貼紙探索」提示：滑鼠碰到或鍵盤移到任一張貼紙，就把提示收起來 */
