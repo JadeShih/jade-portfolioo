@@ -967,7 +967,7 @@ html,body{overflow-x:clip}
 article.kl-prop{cursor:default}
 article.kl-prop:hover{transform:none;border-color:rgba(255,255,255,.08)!important}
 article.kl-prop.is-final:hover{border-color:var(--kl-ac)!important}
-.contact__cta{display:flex;justify-content:center;margin-top:var(--jade-sys-spacing-8)}
+
 
 /* 聊天室搜尋優化（問題→解法型詳細頁） */
 .cs-cards:empty{display:none}
@@ -2526,3 +2526,13 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
   .page-home .timeline .tl{flex:1}
 }
 @media (max-width:760px){.page-home .ind-grid{align-items:flex-start}} /* 品牌卡依內容高度，不被 24 個品牌那張撐成等高 */
+/* 合作品牌「查看更多」：手機、平板與觸控裝置（品牌清單是靜態排列時）每類最多先顯示 6 個，其餘點按鈕展開
+   按鈕用設計系統的 Secondary button（白底、墨色外框、右側圓形圖示），撐滿卡片寬；展開後「＋」變「－」 */
+.ind__more{display:none}
+@media (max-width:900px),(hover:none){
+  .js .ind__more{display:flex;justify-content:space-between;width:100%;margin-top:var(--jade-sys-spacing-4);font-size:15px}
+  .js .ind:not(.is-open) .marquee__track li:nth-child(n+7){display:none}
+  .js .ind:not(.is-open) .marquee__track li:nth-child(6)::after{content:none}
+  .ind.is-open .ind__more-v{display:none}
+  .ind__more:hover .jade-secondary-button__icon{transform:none}
+}

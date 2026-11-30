@@ -49,6 +49,16 @@
   function place(){if(mq.matches){if(nav.parentNode!==frame)frame.appendChild(nav)}else if(nav.parentNode!==home)home.insertBefore(nav,next)}
   place();if(mq.addEventListener)mq.addEventListener('change',place);
 })();
+/* 首頁合作品牌「查看更多」：展開／收合該產業的完整品牌清單（按鈕只在品牌清單是靜態排列時顯示） */
+(function(){
+  [].forEach.call(document.querySelectorAll('.ind__more'),function(b){
+    var box=b.closest('.ind'),lab=b.querySelector('.ind__more-label');if(!box||!lab)return;
+    b.addEventListener('click',function(){
+      var o=!box.classList.contains('is-open');box.classList.toggle('is-open',o);
+      b.setAttribute('aria-expanded',o?'true':'false');lab.textContent=o?'收合':'查看更多';
+    });
+  });
+})();
 /* 「點貼紙探索」提示：滑鼠碰到或鍵盤移到任一張貼紙，就把提示收起來 */
 (function(){
   var n=document.getElementById('stickerNav');if(!n)return;
