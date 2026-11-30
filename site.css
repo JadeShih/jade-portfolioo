@@ -238,23 +238,6 @@ html,body{overflow-x:clip}
   .timeline .tl{flex:1;grid-template-columns:minmax(0,1fr);gap:var(--jade-sys-spacing-4);padding:var(--jade-sys-spacing-8) var(--jade-sys-spacing-12)}
   .timeline .tl__note{max-width:none}
 }
-/* 手機：經歷描述與品牌清單先收起來（按鈕在 HTML，site.js 負責展開／收合；沒有 JS 時全部照常顯示） */
-.tl__more,.ind__more{display:none}
-@media (max-width:760px){
-  .js .tl__more,.js .ind__more{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:2px solid var(--jade-sys-color-outline);border-radius:var(--jade-sys-shape-corner-full);background:transparent;color:var(--jade-sys-color-on-surface);font:600 14px/1 var(--font-plain),"Noto Sans TC",sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .js .tl__more{margin-top:var(--jade-sys-spacing-4)}
-  /* 品牌的「看全部」放在卡片右上角、取代「N 個品牌」，不另外佔一行 */
-  .ind{position:relative}
-  .js .ind__count{display:none}
-  .js .ind__more{position:absolute;top:calc(var(--jade-sys-spacing-6) - 11px);right:calc(var(--jade-sys-spacing-6) - 12px);gap:6px;min-height:44px;padding:0 12px;border:0;color:var(--jade-sys-color-primary);font-size:13px;letter-spacing:.04em}
-  .js .ind__more::after{font-size:16px}
-  .tl__more::after,.ind__more::after{content:"+";font-size:18px;line-height:1}
-  .tl__more[aria-expanded="true"]::after,.ind__more[aria-expanded="true"]::after{content:"−"}
-  .tl__more:focus-visible,.ind__more:focus-visible{outline:3px solid var(--jade-sys-color-focus-ring);outline-offset:3px}
-  .js .tl:not(.is-open) .tl__note{display:none}
-  .js .ind:not(.is-open) .marquee__track li:nth-child(n+6){display:none}
-  .js .ind:not(.is-open) .marquee__track li:nth-child(5)::after{content:none}
-}
 .edu{margin:var(--jade-sys-spacing-6) 0 0;font:500 15px/1.7 var(--font-plain);color:var(--jade-sys-color-on-surface-variant)}
 
 
@@ -2534,3 +2517,12 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.fx{opacity:1;scale:1;transition:none}.is-fx>.deck__fx .fx{animation:none}}
 /* 其他頁的波浪錯開起點（頁尾和上一條不要一樣） */
 .flow-waves .foot>.wave{animation-delay:-5s}
+/* 手機：首頁的經歷卡、合作品牌產業卡改成一排左右滑動（每張約 84% 寬，右邊露出下一張的邊，提示可以滑） */
+@media (max-width:760px){
+  .page-home .timeline,.page-home .ind-grid{display:flex;align-items:stretch;gap:var(--jade-sys-spacing-4);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-24px;padding:4px 24px 12px;scroll-padding-inline:24px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .page-home .timeline::-webkit-scrollbar,.page-home .ind-grid::-webkit-scrollbar{display:none}
+  .page-home .timeline>li,.page-home .ind-grid>.ind{flex:0 0 84%;min-width:0;scroll-snap-align:start}
+  .page-home .timeline>li{display:flex}
+  .page-home .timeline .tl{flex:1}
+}
+@media (max-width:760px){.page-home .ind-grid{align-items:flex-start}} /* 品牌卡依內容高度，不被 24 個品牌那張撐成等高 */
