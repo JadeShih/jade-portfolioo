@@ -2551,3 +2551,14 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
   .pr__text{grid-column:2;margin-top:var(--jade-sys-spacing-2);font-size:14px}
   .ab-next{margin-top:var(--jade-sys-spacing-12)}
 }
+/* Contact 手機：「PROJECT INQUIRY」貼紙移到表單下面，讓表單早一點出現（左欄拆開，依 order 重新排序） */
+@media (max-width:760px){
+  .ct-main>.ct-grid{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+  .ct-info{display:contents}
+  .ct-form{order:1;align-self:stretch;margin-top:var(--jade-sys-spacing-12)}
+  .ct-status-art{order:2;align-self:center;width:min(100%,340px);margin-top:var(--jade-sys-spacing-12)}
+}
+/* Contact 表單欄位：外框改成設計系統的墨色 2px（原本淡紫 1.5px 對比只有 1.7:1，WCAG 要求欄位外框至少 3:1）；被隱藏的預算欄不佔位 */
+.ct-field input,.ct-field select,.ct-field textarea{border:2px solid var(--jade-sys-color-outline)}
+.ct-field input:hover,.ct-field select:hover,.ct-field textarea:hover{border-color:var(--jade-sys-color-primary)}
+.ct-field[hidden]{display:none}

@@ -165,6 +165,11 @@
   function check(r){var el=document.getElementById(r[0]),er=document.getElementById(r[1]),m=r[2](el.value.trim());er.textContent=m;el.classList.toggle('is-invalid',!!m);el.setAttribute('aria-invalid',m?'true':'false');if(m)el.setAttribute('aria-describedby',r[1]);return !m}
   rules.forEach(function(r){var el=document.getElementById(r[0]);el.addEventListener('input',function(){if(el.classList.contains('is-invalid'))check(r)})});
   function v(id){return document.getElementById(id).value.trim()}
+  /* 選「職缺邀約」時不需要預算：隱藏預算欄（寄出的信裡也寫「不適用」），選回其他類型再顯示 */
+  var ty=document.getElementById('f-type'),bud=document.getElementById('f-budget'),budBox=bud&&bud.closest('.ct-field');
+  function isJob(){return ty&&ty.value==='職缺邀約'}
+  function syncBudget(){if(!budBox)return;var j=isJob();budBox.hidden=j;bud.disabled=j}
+  if(ty){ty.addEventListener('change',syncBudget);syncBudget()}
   function busy(on){btn.disabled=on;btn.setAttribute('aria-busy',on?'true':'false');label.textContent=on?'送出中…':'送出需求'}
   function fail(){
     st.className='ct-status-msg is-error';
@@ -179,12 +184,12 @@
     busy(true);st.className='ct-status-msg';st.textContent='';
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({access_key:KEY,subject:'作品集合作需求｜'+v('f-type')+'｜'+v('f-name'),from_name:'Jade Shih 作品集',
-        replyto:v('f-email'),'名字':v('f-name'),'Email':v('f-email'),'公司 / 品牌':v('f-company')||'—','需求類型':v('f-type'),'預算範圍':v('f-budget'),'需求說明':v('f-msg')})})
+        replyto:v('f-email'),'名字':v('f-name'),'Email':v('f-email'),'公司 / 品牌':v('f-company')||'—','需求類型':v('f-type'),'預算範圍':isJob()?'不適用（職缺邀約）':v('f-budget'),'需求說明':v('f-msg')})})
     .then(function(r){return r.json().then(function(d){return r.ok&&d.success})})
     .then(function(sent){
       busy(false);
       if(!sent){fail();return}
-      f.reset();st.className='ct-status-msg is-done';st.textContent='已送出，謝謝您！我會盡快回覆到您留下的 Email。';
+      f.reset();syncBudget();st.className='ct-status-msg is-done';st.textContent='已送出，謝謝您！我會盡快回覆到您留下的 Email。';
     })
     .catch(function(){busy(false);fail()});
   });
