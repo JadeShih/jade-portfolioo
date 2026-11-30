@@ -119,6 +119,17 @@ a.jade-primary-button,a.jade-secondary-button{text-decoration:none}
   .js .page-home .hero:not(.is-scattered) .hero__pen,.js .page-home .hero:not(.is-scattered) .hero__swatches{animation:none}
 }
 .kc-defs{position:absolute;width:0;height:0;overflow:hidden}
+/* ── 手機、平板直式：「I'M A」右側的針筆（壓過右邊虛線）、框下方左側的色票＋T（桌機隱藏這組工具） ── */
+.hero__tools{display:none}
+@media (max-width:900px){
+  .page-home .hero__title{position:relative}
+  .page-home .hero__pen{display:block;position:absolute;z-index:1;pointer-events:none;width:.9em;left:calc(50% + .95em + 20px);top:.26em;animation:fade .5s var(--ease) .45s both}
+  .page-home .hero__pen svg{display:block;width:100%;overflow:visible}
+  .hero__tools{display:flex;align-items:center;gap:8px;margin-top:12px;animation:fade .5s var(--ease) .6s both}
+  .hero__tools-sw{display:flex;gap:4px;padding:4px;border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-sys-color-surface-contrast)}
+  .hero__tools-sw i{width:12px;height:12px;border-radius:50%;border:2px solid var(--jade-sys-color-on-surface-contrast)}
+  .hero__tools-t{display:grid;place-items:center;width:20px;height:24px;border-radius:5px;background:var(--jade-sys-color-surface-contrast);color:var(--jade-sys-color-secondary);font:400 14px/1 var(--font-brand)}
+}
 /* 手機進場：貼紙依序由小變大彈出（排列與滑動在下方 ≤900px 的區塊） */
 @media (max-width:900px) and (prefers-reduced-motion:no-preference){
   .page-home .sticker__tilt{animation:sticker-pop .5s cubic-bezier(.2,.9,.3,1.3) calc(.35s + var(--n,0) * 90ms) both}
@@ -317,7 +328,7 @@ html,body{overflow-x:clip}
      z-index 讓貼紙蓋過框邊的小方塊；白邊改用 SVG 濾鏡（#kissCut）整圈填實心，縮小後不會裂 */
   .stickers{position:relative;z-index:1;align-self:center;width:100vw;max-width:none;min-width:0;pointer-events:auto;margin:4px 0 -64px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
   .stickers::-webkit-scrollbar{display:none}
-  .stickers__track{display:flex;align-items:center;gap:var(--jade-sys-spacing-2);height:auto;width:max-content;padding:40px var(--jade-sys-spacing-4) 64px 4px}
+  .stickers__track{display:flex;align-items:center;gap:20px;height:auto;width:max-content;padding:40px var(--jade-sys-spacing-4) 64px 4px}
   .sticker{position:static;flex:none;width:clamp(140px,39vw,220px);margin:0;scroll-snap-align:center;transition:none}
   .sticker img{filter:url(#kissCut) drop-shadow(0 10px 10px var(--kc-shadow))}
   .sticker__float,.is-scattered .sticker__float{animation:none}
