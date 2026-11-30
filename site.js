@@ -511,16 +511,26 @@
     var r=deck.getBoundingClientRect();top0=r.top+scrollY;span=Math.max(1,deck.offsetHeight-innerHeight);paint();
   }
   function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+  /* 捲動 → 卡片位置是等速對應（不停頓）；畫面上的位置每一格追上目標的 22%，滑鼠滾輪一格一格跳的時候也會變成連續滑動 */
+  var shown=-1,target=0,loop=0;
   function paint(){
     ticking=false;if(mq.matches)return;
-    var p=clamp((scrollY-top0)/span,0,1)*(N-1);
+    target=clamp((scrollY-top0)/span,0,1)*(N-1);
+    if(shown<0||Math.abs(target-shown)>2)shown=target; // 一次跳很遠（例如從導覽列跳過來）就直接到位
+    if(!loop)loop=requestAnimationFrame(step);
+  }
+  function step(){
+    loop=0;shown+=(target-shown)*.22;if(Math.abs(target-shown)<.002)shown=target;
+    render(shown);if(shown!==target)loop=requestAnimationFrame(step);
+  }
+  function render(p){
     items.forEach(function(it,i){
       var d=i-p,x,s,r,o=1,z;
       if(d>=0){var a=Math.min(d,1);x=a*(cw*.96+32)+Math.max(0,d-1)*cw*.9;s=1-.08*a;r=2*a;if(d>2)o=0;if(i===N-1)x+=(1-a)*mid} // 最後一張滑進來時逐漸移到正中央
       else{var t=-d;x=-t*cw*.35;s=1-.12*Math.min(t,1.5);r=-2*Math.min(t,1);o=Math.max(0,1-t*1.1)} // 看過的卡片往左縮小、淡出（卡片靠左對齊，左邊沒有空間疊放）
       z=100-Math.round(Math.abs(d)*10);
       it.style.transform='translate3d('+x.toFixed(1)+'px,0,0) scale('+s.toFixed(3)+') rotate('+r.toFixed(2)+'deg)';
-      it.style.zIndex=z;it.style.opacity=o;it.style.setProperty('--a',clamp(1-Math.abs(d)*1.6,0,1).toFixed(2));
+      it.style.zIndex=z;it.style.opacity=o;it.style.setProperty('--a',clamp(1-Math.max(0,Math.abs(d)-.22)*2.6,0,1).toFixed(2)); // 前面那張在前後約 1/5 張的範圍內文字都是完全清楚
     });
     var n=Math.round(p);if(n!==last&&cur){last=n;cur.textContent=String(n+1).padStart(2,'0')}
     pop(p>N-1.1);
