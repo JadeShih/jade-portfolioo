@@ -116,6 +116,16 @@ a.jade-primary-button,a.jade-secondary-button{text-decoration:none}
   .js .page-home .hero:not(.is-scattered) .hero__sub,.js .page-home .hero:not(.is-scattered) .hero__title .ln>span,
   .js .page-home .hero:not(.is-scattered) .hero__pen,.js .page-home .hero:not(.is-scattered) .hero__swatches{animation:none}
 }
+/* 手機、平板直式分鏡：貼紙先在虛線框中央由小變大疊好（--dx/--dy 由 site.js 算），散開時從左到右「發牌」回到下方那一排；標題同時出現 */
+@media (max-width:900px) and (prefers-reduced-motion:no-preference){
+  .js .hero:not(.is-scattered) .sticker{translate:var(--dx,0px) var(--dy,0px);rotate:var(--sr,0deg)}
+  .js .hero .sticker{transition:translate .8s cubic-bezier(.2,.9,.3,1.06) calc(var(--n,0) * 90ms),rotate .8s cubic-bezier(.2,.9,.3,1.06) calc(var(--n,0) * 90ms)}
+  .js .hero .sticker__tilt{animation:sticker-pop .5s cubic-bezier(.2,.9,.3,1.15) calc(.15s + var(--i,0) * 30ms) both}
+  /* 發牌結束前（.is-dealt 之前）只裁左右：疊在框中央、飛回那一排的途中不會被那一排的上下邊切掉 */
+  .js .hero:not(.is-dealt) .stickers{overflow:visible;clip-path:inset(-200vh 0 -200vh 0)}
+  .js .page-home .hero:not(.is-scattered) .hero__headline{visibility:hidden}
+  .js .page-home .hero:not(.is-scattered) .hero__sub,.js .page-home .hero:not(.is-scattered) .hero__title .ln>span{animation:none}
+}
 .sticker__float{display:block}
 .is-scattered .sticker__float{animation:float 5s ease-in-out var(--fd,0s) infinite alternate}
 .sticker:hover .sticker__float,.sticker:focus-visible .sticker__float{animation-play-state:paused}

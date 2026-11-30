@@ -70,13 +70,25 @@
   window.addEventListener('load',q);window.addEventListener('resize',q);
 })();
 
-/* 首頁 hero 分鏡：貼紙先在中間由小變大疊好（約 0.77 秒），停約 0.25 秒再散開，標題與副標同時出現（動態都在 CSS，這裡只負責換幕） */
+/* 首頁 hero 分鏡：貼紙先在中間由小變大疊好（約 0.77 秒），停約 0.25 秒再散開，標題與副標同時出現（動態都在 CSS，這裡只負責換幕）
+   桌機散到四周；手機、平板直式是從框中央「發牌」回到下方那一排，疊放位置要先量出每張離框中心多遠 */
 (function(){
   var hero=document.querySelector('.page-home .hero');
   if(!hero||!window.matchMedia)return;
   var desk=matchMedia('(min-width:901px)'),calm=matchMedia('(prefers-reduced-motion: reduce)');
-  function scatter(){hero.classList.add('is-scattered')}
-  if(!desk.matches||calm.matches)scatter();else setTimeout(scatter,1000);
+  function scatter(){if(hero.classList.contains('is-scattered'))return;hero.classList.add('is-scattered');setTimeout(function(){hero.classList.add('is-dealt')},1300)}
+  function stackAtCenter(){
+    var f=document.getElementById('heroFrame');if(!f)return;
+    var fr=f.getBoundingClientRect(),cx=fr.left+fr.width/2,cy=fr.top+fr.height/2;
+    [].forEach.call(hero.querySelectorAll('.stickers .sticker'),function(s,n){
+      var r=s.getBoundingClientRect();
+      s.style.setProperty('--n',n);
+      s.style.setProperty('--dx',Math.round(cx-(r.left+r.width/2))+'px');
+      s.style.setProperty('--dy',Math.round(cy-(r.top+r.height/2))+'px');
+    });
+  }
+  if(calm.matches){scatter();hero.classList.add('is-dealt')}
+  else{if(!desk.matches)stackAtCenter();setTimeout(scatter,1000)}
   if(desk.addEventListener)desk.addEventListener('change',scatter);
 })();
 
