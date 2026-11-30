@@ -120,37 +120,15 @@ a.jade-primary-button,a.jade-secondary-button{text-decoration:none}
 }
 /* ── 標題：桌機「I'm a / designer.」，手機「I design brands / that people / remember.」 ── */
 .hero__t--desk{display:contents}
-.hero__t--mob,.sticker-toggle{display:none}
-
-/* ── 手機、平板直式（≤900px）：貼紙平時收在綠色星星按鈕裡（.js 才啟用；沒有 JS 時維持一排左右滑動）
-   第一次進站：貼紙在框內錯落彈出（.is-intro.is-open），約 1.9 秒後依序縮回按鈕、標題出現（.is-ready）
-   之後按按鈕加 .is-open，貼紙從按鈕彈到 --mx/--my；點空白處收回。--bx/--by 是按鈕中心，由 site.js 量 ── */
+.hero__t--mob{display:none}
 @media (max-width:900px){
   .hero__t--desk{display:none}
   .hero__t--mob{display:block}
-  .js .page-home .frame{justify-content:center;min-height:calc(100svh - var(--jade-comp-navigation-bar-container-height) - var(--jade-comp-navigation-bar-container-offset) - var(--jade-sys-spacing-12) - var(--jade-sys-spacing-16) - 56px)}
-  .js .sticker-toggle{display:grid;place-items:center;width:64px;height:64px;margin-top:var(--jade-sys-spacing-8);padding:0;border:0;border-radius:50%;background:var(--jade-sys-color-secondary);color:var(--jade-ref-palette-neutral10);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .4s cubic-bezier(.2,.9,.3,1.4),rotate .35s var(--ease)}
-  .js .sticker-toggle svg{width:30px;height:30px;fill:currentColor}
-  .js .sticker-toggle:focus-visible{outline:3px solid var(--jade-sys-color-secondary);outline-offset:4px}
-  .js .hero:not(.is-ready) .sticker-toggle{scale:0}
-  .js .hero.is-ready:not(.is-open) .sticker-toggle{transition-delay:.3s}
-  .js .hero.is-open .sticker-toggle{rotate:45deg}
-  .js .page-home .stickers{--mw:min(60cqw,33cqh);position:absolute;inset:0;z-index:5;margin:0;overflow:visible;pointer-events:none;container-type:size}
-  .js .page-home .stickers__track{display:block;position:relative;width:auto;height:100%;padding:0}
-  .js .page-home .sticker{--e:cubic-bezier(.3,1.3,.5,1);--d:calc(var(--n,0) * 50ms);position:absolute;z-index:auto;width:var(--mw);margin:calc(var(--mw) * -.3418) 0 0 calc(var(--mw) * -.5);
-    left:var(--bx,50%);top:var(--by,85%);scale:0;rotate:0deg;pointer-events:none;visibility:hidden;
-    transition:left .5s var(--e) var(--d),top .5s var(--e) var(--d),scale .45s var(--ease) var(--d),rotate .5s var(--e) var(--d),visibility 0s linear calc(var(--d) + .5s)}
-  /* 收起時縮完才 visibility:hidden，鍵盤與螢幕閱讀器不會停在看不見的貼紙上；展開時立刻可見 */
-  .js .page-home .hero.is-open .sticker{left:var(--mx);top:var(--my);scale:1;rotate:var(--mr,0deg);pointer-events:auto;visibility:visible;
-    transition:left .5s var(--e) var(--d),top .5s var(--e) var(--d),scale .45s var(--ease) var(--d),rotate .5s var(--e) var(--d),visibility 0s linear 0s}
-  .js .page-home .hero.is-intro .sticker{transition:none}
-  .js .page-home .hero.is-intro .sticker__tilt{animation:sticker-pop .5s cubic-bezier(.2,.9,.3,1.3) calc(.2s + var(--n,0) * 120ms) both}
-  .js .page-home .hero__headline{transition:opacity .3s var(--ease)}
-  .js .page-home .hero.is-open .hero__headline{opacity:0}
-  .js .page-home .hero:not(.is-scattered) .hero__headline{visibility:hidden}
-  .js .page-home .hero:not(.is-scattered) .hero__sub,.js .page-home .hero:not(.is-scattered) .hero__title .ln>span{animation:none}
 }
-@media (max-width:900px) and (prefers-reduced-motion:reduce){.js .page-home .sticker,.js .sticker-toggle,.js .page-home .hero__headline{transition:none}}
+/* 手機進場：貼紙依序由小變大彈出（排列與滑動在下方 ≤900px 的區塊） */
+@media (max-width:900px) and (prefers-reduced-motion:no-preference){
+  .page-home .sticker__tilt{animation:sticker-pop .5s cubic-bezier(.2,.9,.3,1.3) calc(.35s + var(--n,0) * 90ms) both}
+}
 .sticker__float{display:block}
 .is-scattered .sticker__float{animation:float 5s ease-in-out var(--fd,0s) infinite alternate}
 .sticker:hover .sticker__float,.sticker:focus-visible .sticker__float{animation-play-state:paused}
@@ -340,13 +318,14 @@ html,body{overflow-x:clip}
 .foot{background:var(--jade-sys-color-surface-contrast);color:var(--jade-sys-color-on-surface-contrast)}
 
 @media (max-width:900px){
-  /* 手機、平板直式：貼紙由 site.js 移進虛線框，排在標題下方一排左右滑動；左右延伸到虛線為止（--fx = 框的左右內距） */
-  .stickers{--fx:var(--jade-sys-spacing-8);position:static;align-self:stretch;min-width:0;pointer-events:auto;margin:var(--jade-sys-spacing-6) calc(-1 * var(--fx)) 0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--fx);scrollbar-width:none}
+  /* 手機、平板直式：貼紙由 site.js 移進虛線框，排在標題下方一排；整排撐滿螢幕寬、壓在左右虛線上，可左右滑動，每張角度（--mr）不同
+     上下留白讓傾斜的角和陰影不被這一排的捲動範圍切掉；z-index 讓貼紙蓋過框邊的小方塊 */
+  .stickers{position:relative;z-index:1;align-self:center;width:100vw;max-width:none;min-width:0;pointer-events:auto;margin:var(--jade-sys-spacing-4) 0 0;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
   .stickers::-webkit-scrollbar{display:none}
-  .stickers__track{display:flex;gap:var(--jade-sys-spacing-3);height:auto;width:max-content;padding:var(--jade-sys-spacing-3) var(--fx) var(--jade-sys-spacing-4)}
-  .sticker{position:static;flex:none;width:200px;margin:0;scroll-snap-align:start;transition:none}
+  .stickers__track{display:flex;align-items:center;gap:var(--jade-sys-spacing-2);height:auto;width:max-content;padding:28px var(--jade-sys-spacing-4) 36px 4px}
+  .sticker{position:static;flex:none;width:clamp(140px,39vw,220px);margin:0;scroll-snap-align:center;transition:none}
   .sticker__float,.is-scattered .sticker__float{animation:none}
-  .sticker__tilt{rotate:0deg;animation:none}
+  .sticker__tilt{rotate:var(--mr,0deg);animation:none}
   .frame{display:flex;flex-direction:column;align-items:center}
   .tl{grid-template-columns:minmax(0,1fr);gap:12px;padding:var(--jade-sys-spacing-8) var(--jade-sys-spacing-6)}
   .tl__when{font-size:26px}.tl__note{max-width:none}
@@ -2086,9 +2065,8 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
   .ob-sheet__x svg{width:18px;height:18px}
   .ob-sheet__x:focus-visible{outline:3px solid var(--jade-sys-color-focus-ring);outline-offset:3px}
   html:has(.ob-sheet.is-on) .totop{opacity:0;visibility:hidden}
-  /* 首頁：英文標題以最長的「I DESIGN BRANDS」撐滿虛線框為準；貼紙列配合框的左右內距 */
+  /* 首頁：英文標題以最長的「I DESIGN BRANDS」撐滿虛線框為準 */
   .hero__title{font-size:min(calc((100vw - 84px) / 6.4),72px)}
-  .stickers{--fx:var(--jade-sys-spacing-4)}
   .hero__sub{margin-top:14px}
   /* 各頁頂部藍底：加首頁的淺色方格線 */
   .ab-hero,.wk-hero,.ct-hero,.cs-hero{--line:color-mix(in srgb,var(--jade-sys-color-on-surface) 9%,transparent);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-position:center top}
