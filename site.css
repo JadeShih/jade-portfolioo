@@ -2075,7 +2075,7 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
   html:has(.ob-sheet.is-on) .totop{opacity:0;visibility:hidden}
   /* 首頁：英文標題「I'M A / DESIGNER.」兩行，以「DESIGNER.」幾乎撐滿虛線框為準 */
   .hero__title{font-size:min(21vw,92px)}
-  .hero__sub{margin-top:14px}
+  .hero__sub{margin-top:14px;font-size:13px}
   /* 各頁頂部藍底：加首頁的淺色方格線 */
   .ab-hero,.wk-hero,.ct-hero,.cs-hero{--line:color-mix(in srgb,var(--jade-sys-color-on-surface) 9%,transparent);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-position:center top}
   /* 各頁頂部到波浪的距離縮短 */
