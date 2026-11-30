@@ -41,13 +41,23 @@
   document.querySelectorAll('.sec__title').forEach(function(h){h.addEventListener('animationend',function(){h.classList.remove('is-arriving')})});
 })();
 
-/* 第一屏一定看得到完整的 Hero 框：字型載入後量實際位置，太低就把大標題縮小 */
+/* 首頁貼紙：手機、平板直式（≤900px）移進虛線框、排在標題下方；變寬時放回原位（框外、相對整個首屏定位） */
+(function(){
+  var nav=document.querySelector('.page-home .stickers'),frame=document.getElementById('heroFrame');
+  if(!nav||!frame||!window.matchMedia)return;
+  var home=nav.parentNode,next=nav.nextSibling,mq=matchMedia('(max-width:900px)');
+  function place(){if(mq.matches){if(nav.parentNode!==frame)frame.appendChild(nav)}else if(nav.parentNode!==home)home.insertBefore(nav,next)}
+  place();if(mq.addEventListener)mq.addEventListener('change',place);
+})();
+/* 桌機第一屏一定看得到完整的 Hero 框：字型載入後量實際位置，太低就把大標題縮小（手機版可以捲動，不縮） */
 (function(){
   var t=document.querySelector('.hero__title'),a=document.getElementById('heroFrame');
-  if(!t||!a)return;
+  if(!t||!a||!window.matchMedia)return;
+  var wide=matchMedia('(min-width:901px)');
   function absBottom(el){var y=el.offsetHeight;while(el){y+=el.offsetTop;el=el.offsetParent}return y}
   function fit(){
     t.style.fontSize='';
+    if(!wide.matches)return;
     var fs=parseFloat(getComputedStyle(t).fontSize),over=absBottom(a)+32-window.innerHeight;
     if(over>0){
       var perPx=t.offsetHeight/fs;

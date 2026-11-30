@@ -302,11 +302,11 @@ html,body{overflow-x:clip}
 .foot{background:var(--jade-sys-color-surface-contrast);color:var(--jade-sys-color-on-surface-contrast)}
 
 @media (max-width:900px){
-  /* 手機、平板直式：貼紙改成框下方一排左右滑動 */
-  .stickers{position:static;pointer-events:auto;margin-top:var(--jade-sys-spacing-8);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(24px,env(safe-area-inset-left,0px));scrollbar-width:none}
+  /* 手機、平板直式：貼紙由 site.js 移進虛線框，排在標題下方一排左右滑動；左右延伸到虛線為止（--fx = 框的左右內距） */
+  .stickers{--fx:var(--jade-sys-spacing-8);position:static;align-self:stretch;min-width:0;pointer-events:auto;margin:var(--jade-sys-spacing-6) calc(-1 * var(--fx)) 0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--fx);scrollbar-width:none}
   .stickers::-webkit-scrollbar{display:none}
-  .stickers__track{display:flex;gap:var(--jade-sys-spacing-4);height:auto;width:max-content;padding:var(--jade-sys-spacing-4) max(24px,env(safe-area-inset-right,0px)) var(--jade-sys-spacing-4) max(24px,env(safe-area-inset-left,0px))}
-  .sticker{position:static;flex:none;width:220px;margin:0;scroll-snap-align:start;transition:none}
+  .stickers__track{display:flex;gap:var(--jade-sys-spacing-3);height:auto;width:max-content;padding:var(--jade-sys-spacing-3) var(--fx) var(--jade-sys-spacing-4)}
+  .sticker{position:static;flex:none;width:200px;margin:0;scroll-snap-align:start;transition:none}
   .sticker__float,.is-scattered .sticker__float{animation:none}
   .sticker__tilt{rotate:0deg;animation:none}
   .frame{display:flex;flex-direction:column;align-items:center}
@@ -2045,8 +2045,9 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
   .ob-sheet__x svg{width:18px;height:18px}
   .ob-sheet__x:focus-visible{outline:3px solid var(--jade-sys-color-focus-ring);outline-offset:3px}
   html:has(.ob-sheet.is-on) .totop{opacity:0;visibility:hidden}
-  /* 首頁：英文標題放大、和副標距離縮短 */
-  .hero__title{font-size:min(16.4vw,66px)}
+  /* 首頁：英文標題放大到「DESIGNER.」幾乎撐滿虛線框；貼紙列配合框的左右內距 */
+  .hero__title{font-size:min(21vw,92px)}
+  .stickers{--fx:var(--jade-sys-spacing-4)}
   .hero__sub{margin-top:14px}
   /* 各頁頂部藍底：加首頁的淺色方格線 */
   .ab-hero,.wk-hero,.ct-hero,.cs-hero{--line:color-mix(in srgb,var(--jade-sys-color-on-surface) 9%,transparent);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-position:center top}
