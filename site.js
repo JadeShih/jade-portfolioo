@@ -60,13 +60,13 @@
   window.addEventListener('load',q);window.addEventListener('resize',q);
 })();
 
-/* 首頁 hero 分鏡：貼紙先在中間由小變大疊好（約 0.77 秒），快長好時就接著散開，標題與副標同時出現（動態都在 CSS，這裡只負責換幕） */
+/* 首頁 hero 分鏡：貼紙先在中間由小變大疊好（約 0.77 秒），停約 0.25 秒再散開，標題與副標同時出現（動態都在 CSS，這裡只負責換幕） */
 (function(){
   var hero=document.querySelector('.page-home .hero');
   if(!hero||!window.matchMedia)return;
   var desk=matchMedia('(min-width:901px)'),calm=matchMedia('(prefers-reduced-motion: reduce)');
   function scatter(){hero.classList.add('is-scattered')}
-  if(!desk.matches||calm.matches)scatter();else setTimeout(scatter,600);
+  if(!desk.matches||calm.matches)scatter();else setTimeout(scatter,1000);
   if(desk.addEventListener)desk.addEventListener('change',scatter);
 })();
 
