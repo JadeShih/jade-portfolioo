@@ -278,9 +278,9 @@ html,body{overflow-x:clip}
 .marquee__track li::after{content:"✦";margin:0 22px;color:var(--jade-sys-color-primary);font-size:15px}
 .ind:hover .marquee__track{animation-play-state:paused}
 @keyframes marquee{to{transform:translateX(-100%)}}
-/* 手機、平板等觸控裝置：沒有滑鼠移上去可以暫停，改成手指按住品牌列就暫停、放開繼續（site.js 加 .is-held）
+/* 手機、平板等觸控裝置：沒有滑鼠移上去可以暫停，改成點一下品牌列暫停、再點一下繼續（site.js 切換 .is-paused）
    長按時不要選取文字或跳出系統選單 */
-.ind.is-held .marquee__track{animation-play-state:paused}
+.ind.is-paused .marquee__track{animation-play-state:paused}
 .marquee{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @media (max-width:900px){.ind-grid{grid-template-columns:1fr;gap:var(--jade-sys-spacing-4)}.ind{padding:var(--jade-sys-spacing-6)}}
 @media (prefers-reduced-motion:reduce){

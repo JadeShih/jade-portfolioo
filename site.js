@@ -69,15 +69,17 @@
     window.addEventListener('resize',upd);upd();
   });
 })();
-/* 首頁合作品牌跑馬燈：觸控時手指按住品牌列就暫停、放開（或開始滑動）就繼續 */
+/* 首頁合作品牌跑馬燈：觸控時點一下品牌列就暫停、再點一下繼續播放
+   （手指有移動、或開始左右滑卡片，就不算點擊；桌機滑鼠維持移上去暫停） */
 (function(){
   [].forEach.call(document.querySelectorAll('.ind .marquee'),function(m){
-    var box=m.closest('.ind');
-    function on(e){if(e.pointerType!=='mouse')box.classList.add('is-held')}
-    function off(){box.classList.remove('is-held')}
-    m.addEventListener('pointerdown',on);
-    ['pointerup','pointercancel','pointerleave'].forEach(function(t){m.addEventListener(t,off)});
-    m.addEventListener('contextmenu',function(e){if(box.classList.contains('is-held'))e.preventDefault()});
+    var box=m.closest('.ind'),sx=0,sy=0,t0=0,down=false;
+    m.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;down=true;sx=e.clientX;sy=e.clientY;t0=Date.now()});
+    m.addEventListener('pointerup',function(e){
+      if(!down)return;down=false;
+      if(Math.abs(e.clientX-sx)<10&&Math.abs(e.clientY-sy)<10&&Date.now()-t0<600)box.classList.toggle('is-paused');
+    });
+    m.addEventListener('pointercancel',function(){down=false});
   });
 })();
 /* 「點貼紙探索」提示：滑鼠碰到或鍵盤移到任一張貼紙，就把提示收起來 */
