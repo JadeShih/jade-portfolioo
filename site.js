@@ -70,27 +70,41 @@
   window.addEventListener('load',q);window.addEventListener('resize',q);
 })();
 
-/* 首頁 hero 分鏡：貼紙先在中間由小變大疊好（約 0.77 秒），停約 0.25 秒再散開，標題與副標同時出現（動態都在 CSS，這裡只負責換幕）
-   桌機散到四周；手機、平板直式是從框中央「發牌」回到下方那一排，疊放位置要先量出每張離虛線框中心多遠 */
+/* 首頁 hero 分鏡（動態都在 CSS，這裡只負責換幕）
+   桌機：貼紙先在中間由小變大疊好（約 0.77 秒），停約 0.25 秒散到四周，標題與副標同時出現
+   手機、平板直式：貼紙平時收在星星按鈕裡；同一次瀏覽第一次進首頁時先錯落彈出，約 1.9 秒後收回按鈕；之後按按鈕彈出，點空白處或 Esc 收回 */
 (function(){
   var hero=document.querySelector('.page-home .hero');
   if(!hero||!window.matchMedia)return;
-  var desk=matchMedia('(min-width:901px)'),calm=matchMedia('(prefers-reduced-motion: reduce)');
-  function scatter(){if(hero.classList.contains('is-scattered'))return;hero.classList.add('is-scattered');setTimeout(function(){hero.classList.add('is-dealt')},1300)}
-  /* 疊放點是虛線框的中心 */
-  function stackAtCenter(){
-    var f=document.getElementById('heroFrame');if(!f)return;
-    var fr=f.getBoundingClientRect(),cx=fr.left+fr.width/2,cy=fr.top+fr.height/2;
-    [].forEach.call(hero.querySelectorAll('.stickers .sticker'),function(s,n){
-      var r=s.getBoundingClientRect();
-      s.style.setProperty('--n',n);
-      s.style.setProperty('--dx',Math.round(cx-(r.left+r.width/2))+'px');
-      s.style.setProperty('--dy',Math.round(cy-(r.top+r.height/2))+'px');
-    });
+  var desk=matchMedia('(min-width:901px)'),calm=matchMedia('(prefers-reduced-motion: reduce)'),
+      btn=document.getElementById('stickerToggle'),nav=document.getElementById('stickerNav');
+  function scatter(){hero.classList.add('is-scattered')}
+  function ready(){hero.classList.add('is-ready');scatter()}
+  /* 按鈕中心相對貼紙層的位置：收起時貼紙縮回這一點（按鈕縮成 0 時外框中心仍在原位） */
+  function anchor(){
+    if(desk.matches||!btn||!nav)return;
+    var n=nav.getBoundingClientRect(),b=btn.getBoundingClientRect();
+    nav.style.setProperty('--bx',Math.round(b.left+b.width/2-n.left)+'px');
+    nav.style.setProperty('--by',Math.round(b.top+b.height/2-n.top)+'px');
   }
-  if(calm.matches){scatter();hero.classList.add('is-dealt')}
-  else{if(!desk.matches)stackAtCenter();setTimeout(scatter,1000)}
-  if(desk.addEventListener)desk.addEventListener('change',scatter);
+  function setOpen(o){
+    hero.classList.toggle('is-open',o);
+    if(btn){btn.setAttribute('aria-expanded',o?'true':'false');btn.setAttribute('aria-label',o?'收起快速前往貼紙':'展開快速前往貼紙')}
+  }
+  function intro(){return hero.classList.contains('is-intro')}
+  if(desk.matches){if(calm.matches)scatter();else setTimeout(scatter,1000)}
+  else{
+    anchor();
+    var seen=false;try{seen=sessionStorage.getItem('jade-stickers-intro')==='1';sessionStorage.setItem('jade-stickers-intro','1')}catch(_){}
+    if(seen||calm.matches)ready();
+    else{hero.classList.add('is-intro');setOpen(true);setTimeout(function(){hero.classList.remove('is-intro');setOpen(false);ready()},1900)}
+  }
+  if(btn)btn.addEventListener('click',function(){if(intro())return;anchor();setOpen(!hero.classList.contains('is-open'))});
+  hero.addEventListener('click',function(e){if(hero.classList.contains('is-open')&&!intro()&&!e.target.closest('.sticker,.sticker-toggle'))setOpen(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&hero.classList.contains('is-open')&&!intro()){setOpen(false);if(btn)btn.focus()}});
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(anchor,150)});
+  window.addEventListener('load',anchor);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(anchor);
+  if(desk.addEventListener)desk.addEventListener('change',function(){hero.classList.remove('is-intro');setOpen(false);ready();anchor()});
 })();
 
 /* 經歷、合作品牌、技能卡與 Playground 插圖：每次捲到畫面中段都跳出、離開時縮小消失；不支援或要求減少動態時直接顯示 */

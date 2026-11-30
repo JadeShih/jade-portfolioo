@@ -118,22 +118,39 @@ a.jade-primary-button,a.jade-secondary-button{text-decoration:none}
   .js .page-home .hero:not(.is-scattered) .hero__sub,.js .page-home .hero:not(.is-scattered) .hero__title .ln>span,
   .js .page-home .hero:not(.is-scattered) .hero__pen,.js .page-home .hero:not(.is-scattered) .hero__swatches{animation:none}
 }
-/* 手機、平板直式分鏡：貼紙先在虛線框中心由小變大疊好（--dx/--dy 由 site.js 算），散開時從左到右「發牌」回到下方那一排；標題同時出現
-   橫向（外層 .sticker）先快後慢、縱向（.sticker__float）先慢後快，走成拋物線；角度轉正時微微過頭，落地時輕壓回彈
-   滑動的 transition 只在 .is-scattered 才有：開場 site.js 寫入 --dx/--dy 時要直接到位，不能從那一排滑進中心 */
-@media (max-width:900px) and (prefers-reduced-motion:no-preference){
-  .js .hero:not(.is-scattered) .sticker{translate:var(--dx,0px) 0;rotate:var(--sr,0deg)}
-  .js .hero:not(.is-scattered) .sticker__float{translate:0 var(--dy,0px)}
-  .js .hero .sticker{--t:calc(var(--n,0) * 110ms);transition:none}
-  .js .hero.is-scattered .sticker{transition:translate .75s cubic-bezier(.2,.7,.3,1) var(--t),rotate .75s cubic-bezier(.3,1.6,.5,1) var(--t)}
-  .js .hero.is-scattered .sticker__float{transition:translate .75s cubic-bezier(.5,0,.85,.6) var(--t)}
-  .js .hero .sticker__tilt{animation:sticker-pop .5s cubic-bezier(.2,.9,.3,1.15) calc(.15s + var(--i,0) * 30ms) both}
-  .js .hero.is-scattered .sticker__tilt{animation:sticker-land .75s ease-out var(--t) both}
-  /* 發牌結束前（.is-dealt 之前）只裁左右：疊在框中央、飛回那一排的途中不會被那一排的上下邊切掉 */
-  .js .hero:not(.is-dealt) .stickers{overflow:visible;clip-path:inset(-200vh 0 -200vh 0)}
+/* ── 標題：桌機「I'm a / designer.」，手機「I design brands / that people / remember.」 ── */
+.hero__t--desk{display:contents}
+.hero__t--mob,.sticker-toggle{display:none}
+
+/* ── 手機、平板直式（≤900px）：貼紙平時收在綠色星星按鈕裡（.js 才啟用；沒有 JS 時維持一排左右滑動）
+   第一次進站：貼紙在框內錯落彈出（.is-intro.is-open），約 1.9 秒後依序縮回按鈕、標題出現（.is-ready）
+   之後按按鈕加 .is-open，貼紙從按鈕彈到 --mx/--my；點空白處收回。--bx/--by 是按鈕中心，由 site.js 量 ── */
+@media (max-width:900px){
+  .hero__t--desk{display:none}
+  .hero__t--mob{display:block}
+  .js .page-home .frame{justify-content:center;min-height:calc(100svh - var(--jade-comp-navigation-bar-container-height) - var(--jade-comp-navigation-bar-container-offset) - var(--jade-sys-spacing-12) - var(--jade-sys-spacing-16) - 56px)}
+  .js .sticker-toggle{display:grid;place-items:center;width:64px;height:64px;margin-top:var(--jade-sys-spacing-8);padding:0;border:0;border-radius:50%;background:var(--jade-sys-color-secondary);color:var(--jade-ref-palette-neutral10);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .4s cubic-bezier(.2,.9,.3,1.4),rotate .35s var(--ease)}
+  .js .sticker-toggle svg{width:30px;height:30px;fill:currentColor}
+  .js .sticker-toggle:focus-visible{outline:3px solid var(--jade-sys-color-secondary);outline-offset:4px}
+  .js .hero:not(.is-ready) .sticker-toggle{scale:0}
+  .js .hero.is-ready:not(.is-open) .sticker-toggle{transition-delay:.3s}
+  .js .hero.is-open .sticker-toggle{rotate:45deg}
+  .js .page-home .stickers{--mw:min(60cqw,33cqh);position:absolute;inset:0;z-index:5;margin:0;overflow:visible;pointer-events:none;container-type:size}
+  .js .page-home .stickers__track{display:block;position:relative;width:auto;height:100%;padding:0}
+  .js .page-home .sticker{--e:cubic-bezier(.3,1.3,.5,1);--d:calc(var(--n,0) * 50ms);position:absolute;z-index:auto;width:var(--mw);margin:calc(var(--mw) * -.3418) 0 0 calc(var(--mw) * -.5);
+    left:var(--bx,50%);top:var(--by,85%);scale:0;rotate:0deg;pointer-events:none;visibility:hidden;
+    transition:left .5s var(--e) var(--d),top .5s var(--e) var(--d),scale .45s var(--ease) var(--d),rotate .5s var(--e) var(--d),visibility 0s linear calc(var(--d) + .5s)}
+  /* 收起時縮完才 visibility:hidden，鍵盤與螢幕閱讀器不會停在看不見的貼紙上；展開時立刻可見 */
+  .js .page-home .hero.is-open .sticker{left:var(--mx);top:var(--my);scale:1;rotate:var(--mr,0deg);pointer-events:auto;visibility:visible;
+    transition:left .5s var(--e) var(--d),top .5s var(--e) var(--d),scale .45s var(--ease) var(--d),rotate .5s var(--e) var(--d),visibility 0s linear 0s}
+  .js .page-home .hero.is-intro .sticker{transition:none}
+  .js .page-home .hero.is-intro .sticker__tilt{animation:sticker-pop .5s cubic-bezier(.2,.9,.3,1.3) calc(.2s + var(--n,0) * 120ms) both}
+  .js .page-home .hero__headline{transition:opacity .3s var(--ease)}
+  .js .page-home .hero.is-open .hero__headline{opacity:0}
   .js .page-home .hero:not(.is-scattered) .hero__headline{visibility:hidden}
   .js .page-home .hero:not(.is-scattered) .hero__sub,.js .page-home .hero:not(.is-scattered) .hero__title .ln>span{animation:none}
 }
+@media (max-width:900px) and (prefers-reduced-motion:reduce){.js .page-home .sticker,.js .sticker-toggle,.js .page-home .hero__headline{transition:none}}
 .sticker__float{display:block}
 .is-scattered .sticker__float{animation:float 5s ease-in-out var(--fd,0s) infinite alternate}
 .sticker:hover .sticker__float,.sticker:focus-visible .sticker__float{animation-play-state:paused}
@@ -150,7 +167,6 @@ a.jade-primary-button,a.jade-secondary-button{text-decoration:none}
 .sticker:focus-visible{outline:none}
 .sticker:focus-visible .sticker__tilt{outline:3px solid var(--jade-sys-color-secondary);outline-offset:6px}
 @keyframes sticker-pop{from{opacity:0;transform:scale(.1)}}
-@keyframes sticker-land{0%,80%{transform:none}90%{transform:scale(1.06,.94)}100%{transform:none}}
 
 /* ── 整頁「YOU」游標 ── */
 .ycur{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;opacity:0;transition:opacity .15s;will-change:transform}
@@ -2070,8 +2086,8 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
   .ob-sheet__x svg{width:18px;height:18px}
   .ob-sheet__x:focus-visible{outline:3px solid var(--jade-sys-color-focus-ring);outline-offset:3px}
   html:has(.ob-sheet.is-on) .totop{opacity:0;visibility:hidden}
-  /* 首頁：英文標題放大到「DESIGNER.」幾乎撐滿虛線框；貼紙列配合框的左右內距 */
-  .hero__title{font-size:min(21vw,92px)}
+  /* 首頁：英文標題以最長的「I DESIGN BRANDS」撐滿虛線框為準；貼紙列配合框的左右內距 */
+  .hero__title{font-size:min(calc((100vw - 84px) / 6.4),72px)}
   .stickers{--fx:var(--jade-sys-spacing-4)}
   .hero__sub{margin-top:14px}
   /* 各頁頂部藍底：加首頁的淺色方格線 */

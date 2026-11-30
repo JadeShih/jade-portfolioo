@@ -22,7 +22,7 @@
 <meta name="description" content="Jade Shih，十年品牌平面與整合設計經驗，專長 Graphic × UI/UX × AI。">
 <link rel="stylesheet" href="jade-portfolio-ds/tokens.css?v=202611131750">
 <link rel="stylesheet" href="jade-portfolio-ds/components/bundle.css?v=202611131750">
-<link rel="stylesheet" href="site.css?v=202612011100">
+<link rel="stylesheet" href="site.css?v=202612011210">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page-home flow-waves">
@@ -45,6 +45,13 @@
       <div class="hero__headline">
         <p class="hero__sub">品牌平面設計 / 整合設計 / UI/UX</p>
         <h1 class="hero__title">
+          <!-- 桌機與手機各一組標題，依螢幕寬度只顯示其中一組（另一組 display:none，螢幕閱讀器也不會讀到） -->
+          <span class="hero__t hero__t--mob">
+            <span class="ln"><span>I design brands</span></span>
+            <span class="ln"><span>that people</span></span>
+            <span class="ln"><span><em>remember.</em></span></span>
+          </span>
+          <span class="hero__t hero__t--desk">
           <span class="ln ln--word"><span>I’m</span></span>
           <span class="ln ln--word"><span>a</span></span>
           <span class="ln"><span><em>designer.</em></span></span>
@@ -62,19 +69,23 @@
             </svg>
           </span>
           <span class="hero__swatches" aria-hidden="true"><i style="background:var(--jade-sys-color-secondary)"></i><i style="background:var(--jade-sys-color-tertiary)"></i><i style="background:var(--jade-sys-color-coral)"></i><i style="background:var(--jade-sys-color-yellow)"></i></span>
+          </span>
         </h1>
       </div>
+      <!-- 手機版：貼紙平時收在這顆星星按鈕裡，按下去彈出（桌機隱藏） -->
+      <button class="sticker-toggle" id="stickerToggle" type="button" aria-expanded="false" aria-controls="stickerNav" aria-label="展開快速前往貼紙"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c.6 5.6 2.4 8.4 11 11-8.6 2.6-10.4 5.4-11 11-.6-5.6-2.4-8.4-11-11 8.6-2.6 10.4-5.4 11-11z"/></svg></button>
     </div>
   </div>
 
-  <!-- 貼紙：先疊在畫面中間（--ox/--oy 位移、--sr 角度、--z 前後），疊好就散到框的四角與下方（--cx/--cy 中心位置、--r 角度） -->
-  <nav class="stickers" aria-label="快速前往">
+  <!-- 貼紙：桌機先疊在畫面中間（--ox/--oy 位移、--sr 角度、--z 前後），疊好就散到框的四角與下方（--cx/--cy 中心位置、--r 角度）
+       手機：彈出時的錯落位置 --mx/--my（虛線框內的百分比）、角度 --mr；--n 是彈出順序 -->
+  <nav class="stickers" id="stickerNav" aria-label="快速前往">
     <div class="stickers__track">
-      <a class="sticker" href="about.html" style="--i:3;--r:12deg;--cx:12%;--cy:21%;--fd:-.4s;--ox:-14px;--oy:10px;--sr:-7deg;--z:1" aria-label="10 年工作資歷：前往 About"><span class="sticker__float"><span class="sticker__tilt"><img src="public/sticker-experience.svg" width="237" height="162" alt="" draggable="false"></span></span></a>
-      <a class="sticker" href="works.html" style="--i:0;--r:-5deg;--cx:84.5%;--cy:22.5%;--fd:-2.1s;--ox:18px;--oy:14px;--sr:6deg;--z:1" aria-label="400+ 專案經歷：前往 Works"><span class="sticker__float"><span class="sticker__tilt"><img src="public/sticker-project.svg" width="237" height="162" alt="" draggable="false"></span></span></a>
-      <a class="sticker" href="works.html" style="--i:2;--r:9deg;--cx:50%;--cy:94%;--fd:-1.2s;--ox:0px;--oy:0px;--sr:8deg;--z:3" aria-label="50+ 合作品牌：前往 Works"><span class="sticker__float"><span class="sticker__tilt"><img src="public/sticker-co-brands.svg" width="237" height="162" alt="" draggable="false"></span></span></a>
-      <a class="sticker" href="playground.html" style="--i:4;--r:-11deg;--cx:11.8%;--cy:81%;--fd:-3.3s;--ox:6px;--oy:-22px;--sr:4deg;--z:2" aria-label="AI Quest：前往 Playground"><span class="sticker__float"><span class="sticker__tilt"><img src="public/sticker-ai.svg" width="237" height="162" alt="" draggable="false"></span></span></a>
-      <a class="sticker" href="contact.html" style="--i:1;--r:-11deg;--cx:87.6%;--cy:81%;--fd:-4s;--ox:-6px;--oy:18px;--sr:-3deg;--z:1" aria-label="Open for work：前往 Contact"><span class="sticker__float"><span class="sticker__tilt"><img src="public/sticker-contact.svg" width="237" height="162" alt="" draggable="false"></span></span></a>
+      <a class="sticker" href="about.html" style="--i:3;--r:12deg;--cx:12%;--cy:21%;--fd:-.4s;--ox:-14px;--oy:10px;--sr:-7deg;--z:1;--n:0;--mx:28%;--my:17%;--mr:8deg" aria-label="10 年工作資歷：前往 About"><span class="sticker__float"><span class="sticker__tilt"><img src="public/sticker-experience.svg" width="237" height="162" alt="" draggable="false"></span></span></a>
+      <a class="sticker" href="works.html" style="--i:0;--r:-5deg;--cx:84.5%;--cy:22.5%;--fd:-2.1s;--ox:18px;--oy:14px;--sr:6deg;--z:1;--n:1;--mx:72%;--my:36%;--mr:-10deg" aria-label="400+ 專案經歷：前往 Works"><span class="sticker__float"><span class="sticker__tilt"><img src="public/sticker-project.svg" width="237" height="162" alt="" draggable="false"></span></span></a>
+      <a class="sticker" href="works.html" style="--i:2;--r:9deg;--cx:50%;--cy:94%;--fd:-1.2s;--ox:0px;--oy:0px;--sr:8deg;--z:3;--n:2;--mx:31%;--my:54%;--mr:8deg" aria-label="50+ 合作品牌：前往 Works"><span class="sticker__float"><span class="sticker__tilt"><img src="public/sticker-co-brands.svg" width="237" height="162" alt="" draggable="false"></span></span></a>
+      <a class="sticker" href="playground.html" style="--i:4;--r:-11deg;--cx:11.8%;--cy:81%;--fd:-3.3s;--ox:6px;--oy:-22px;--sr:4deg;--z:2;--n:3;--mx:71%;--my:73%;--mr:-4deg" aria-label="AI Quest：前往 Playground"><span class="sticker__float"><span class="sticker__tilt"><img src="public/sticker-ai.svg" width="237" height="162" alt="" draggable="false"></span></span></a>
+      <a class="sticker" href="contact.html" style="--i:1;--r:-11deg;--cx:87.6%;--cy:81%;--fd:-4s;--ox:-6px;--oy:18px;--sr:-3deg;--z:1;--n:4;--mx:37%;--my:90%;--mr:11deg" aria-label="Open for work：前往 Contact"><span class="sticker__float"><span class="sticker__tilt"><img src="public/sticker-contact.svg" width="237" height="162" alt="" draggable="false"></span></span></a>
     </div>
   </nav>
 </header>
@@ -263,6 +274,6 @@
 <div class="ycur" id="ycur" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 3 L34 18 L20 21 L13 34 Z"/></svg><span class="ycur__tag">YOU</span></div>
 
 
-<script src="site.js?v=202612011100"></script>
+<script src="site.js?v=202612011200"></script>
 </body>
 </html>
