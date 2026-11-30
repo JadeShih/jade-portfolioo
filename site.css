@@ -86,6 +86,8 @@ a.jade-primary-button,a.jade-secondary-button{text-decoration:none}
 /* ── 首頁 hero 分鏡（桌機）：①只有貼紙疊在中間由小變大 → ②疊好就散開（site.js 加 .is-scattered），副標在上、標題兩行置中出現 ── */
 .page-home .hero__sub{margin:0 0 var(--jade-sys-spacing-4)}
 .hero__pen,.hero__swatches{display:none}
+/* 「I'M」「A」並排成一行，標題兩行：I'M A / DESIGNER.（桌機、手機都一樣） */
+.page-home .hero__title .ln--word{display:inline-block;vertical-align:top}
 @media (min-width:901px){
   .page-home .hero>.wrap{max-width:none;padding-inline:4.2vw}
   .page-home .frame{width:100%;display:flex;flex-direction:column;align-items:center;
@@ -93,8 +95,6 @@ a.jade-primary-button,a.jade-secondary-button{text-decoration:none}
   .page-home .hero__headline{margin-block:auto}
   /* 字級同時看寬與高：「DESIGNER.」最寬約佔畫面 54%，左下、右下貼紙才碰不到字（下方中間的 50+ 可以壓到）；矮螢幕改由高度決定 */
   .page-home .hero__title{position:relative;font-size:min(14.1vw,26svh);line-height:.88}
-  /* 桌機「I'M」「A」並排成一行；手機三個字各一行 */
-  .page-home .hero__title .ln--word{display:inline-block;vertical-align:top}
   .page-home .hero__sub{margin-bottom:var(--jade-sys-spacing-6)}
   /* 針筆在「I'M A」左下側；色票橫放在 A 的右下，底部對齊字底 */
   .hero__pen,.hero__swatches{display:block;position:absolute;z-index:1;pointer-events:none;animation:fade .5s var(--ease) .45s both}
@@ -118,13 +118,7 @@ a.jade-primary-button,a.jade-secondary-button{text-decoration:none}
   .js .page-home .hero:not(.is-scattered) .hero__sub,.js .page-home .hero:not(.is-scattered) .hero__title .ln>span,
   .js .page-home .hero:not(.is-scattered) .hero__pen,.js .page-home .hero:not(.is-scattered) .hero__swatches{animation:none}
 }
-/* ── 標題：桌機「I'm a / designer.」，手機「I design brands / that people / remember.」 ── */
-.hero__t--desk{display:contents}
-.hero__t--mob{display:none}
-@media (max-width:900px){
-  .hero__t--desk{display:none}
-  .hero__t--mob{display:block}
-}
+.kc-defs{position:absolute;width:0;height:0;overflow:hidden}
 /* 手機進場：貼紙依序由小變大彈出（排列與滑動在下方 ≤900px 的區塊） */
 @media (max-width:900px) and (prefers-reduced-motion:no-preference){
   .page-home .sticker__tilt{animation:sticker-pop .5s cubic-bezier(.2,.9,.3,1.3) calc(.35s + var(--n,0) * 90ms) both}
@@ -319,11 +313,13 @@ html,body{overflow-x:clip}
 
 @media (max-width:900px){
   /* 手機、平板直式：貼紙由 site.js 移進虛線框，排在標題下方一排；整排撐滿螢幕寬、壓在左右虛線上，可左右滑動，每張角度（--mr）不同
-     上下留白讓傾斜的角和陰影不被這一排的捲動範圍切掉；z-index 讓貼紙蓋過框邊的小方塊 */
-  .stickers{position:relative;z-index:1;align-self:center;width:100vw;max-width:none;min-width:0;pointer-events:auto;margin:var(--jade-sys-spacing-4) 0 0;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+     這一排要能左右滑，超出上下範圍的部分會被切掉：上下留大一點（40／64px）讓傾斜的角和陰影完整，再用負的下邊距扣回來，框底才不會空太多；
+     z-index 讓貼紙蓋過框邊的小方塊；白邊改用 SVG 濾鏡（#kissCut）整圈填實心，縮小後不會裂 */
+  .stickers{position:relative;z-index:1;align-self:center;width:100vw;max-width:none;min-width:0;pointer-events:auto;margin:4px 0 -64px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
   .stickers::-webkit-scrollbar{display:none}
-  .stickers__track{display:flex;align-items:center;gap:var(--jade-sys-spacing-2);height:auto;width:max-content;padding:28px var(--jade-sys-spacing-4) 36px 4px}
+  .stickers__track{display:flex;align-items:center;gap:var(--jade-sys-spacing-2);height:auto;width:max-content;padding:40px var(--jade-sys-spacing-4) 64px 4px}
   .sticker{position:static;flex:none;width:clamp(140px,39vw,220px);margin:0;scroll-snap-align:center;transition:none}
+  .sticker img{filter:url(#kissCut) drop-shadow(0 10px 10px var(--kc-shadow))}
   .sticker__float,.is-scattered .sticker__float{animation:none}
   .sticker__tilt{rotate:var(--mr,0deg);animation:none}
   .frame{display:flex;flex-direction:column;align-items:center}
@@ -2065,8 +2061,8 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
   .ob-sheet__x svg{width:18px;height:18px}
   .ob-sheet__x:focus-visible{outline:3px solid var(--jade-sys-color-focus-ring);outline-offset:3px}
   html:has(.ob-sheet.is-on) .totop{opacity:0;visibility:hidden}
-  /* 首頁：英文標題以最長的「I DESIGN BRANDS」撐滿虛線框為準 */
-  .hero__title{font-size:min(calc((100vw - 84px) / 6.4),72px)}
+  /* 首頁：英文標題「I'M A / DESIGNER.」兩行，以「DESIGNER.」幾乎撐滿虛線框為準 */
+  .hero__title{font-size:min(21vw,92px)}
   .hero__sub{margin-top:14px}
   /* 各頁頂部藍底：加首頁的淺色方格線 */
   .ab-hero,.wk-hero,.ct-hero,.cs-hero{--line:color-mix(in srgb,var(--jade-sys-color-on-surface) 9%,transparent);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-position:center top}
