@@ -49,6 +49,12 @@
   function place(){if(mq.matches){if(nav.parentNode!==frame)frame.appendChild(nav)}else if(nav.parentNode!==home)home.insertBefore(nav,next)}
   place();if(mq.addEventListener)mq.addEventListener('change',place);
 })();
+/* 「點貼紙探索」提示：滑鼠碰到或鍵盤移到任一張貼紙，就把提示收起來 */
+(function(){
+  var n=document.getElementById('stickerNav');if(!n)return;
+  function done(e){if(e.target.closest&&e.target.closest('.sticker'))n.classList.add('is-hinted')}
+  n.addEventListener('pointerover',done);n.addEventListener('focusin',done);
+})();
 /* 桌機第一屏一定看得到完整的 Hero 框：字型載入後量實際位置，太低就把大標題縮小（手機版可以捲動，不縮） */
 (function(){
   var t=document.querySelector('.hero__title'),a=document.getElementById('heroFrame');

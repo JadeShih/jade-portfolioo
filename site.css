@@ -129,6 +129,8 @@ a.jade-primary-button,a.jade-secondary-button{text-decoration:none}
   .hero__tools-sw{display:flex;gap:4px;padding:4px;border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-sys-color-surface-contrast)}
   .hero__tools-sw i{width:12px;height:12px;border-radius:50%;border:2px solid var(--jade-sys-color-on-surface-contrast)}
   .hero__tools-t{display:grid;place-items:center;width:20px;height:24px;border-radius:5px;background:var(--jade-sys-color-surface-contrast);color:var(--jade-sys-color-secondary);font:400 14px/1 var(--font-brand)}
+  /* 手機提示：告訴訪客上面那排貼紙可以滑、可以點 */
+  .hero__tools-hint{margin-left:auto;font:600 12px/16px var(--font-plain);letter-spacing:.04em;color:var(--jade-sys-color-on-surface)}
 }
 /* 手機進場：貼紙依序由小變大彈出（排列與滑動在下方 ≤900px 的區塊） */
 @media (max-width:900px) and (prefers-reduced-motion:no-preference){
@@ -150,6 +152,20 @@ a.jade-primary-button,a.jade-secondary-button{text-decoration:none}
 .sticker:focus-visible{outline:none}
 .sticker:focus-visible .sticker__tilt{outline:3px solid var(--jade-sys-color-secondary);outline-offset:6px}
 @keyframes sticker-pop{from{opacity:0;transform:scale(.1)}}
+/* 桌機「點貼紙探索」提示：協作者游標（同 YOU 游標造型、左右鏡像）指著右上「400+」貼紙的左下角；散開後才出現，碰過任一張貼紙就收起 */
+.sticker-hint{display:none}
+@media (min-width:901px){
+  .sticker-hint{display:block;position:absolute;left:calc(84.5% - var(--sw) * .4);top:calc(22.5% + var(--sw) * .24);z-index:4;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s var(--ease)}
+  .is-scattered .sticker-hint{opacity:1;transition-delay:1.4s}
+  .stickers.is-hinted .sticker-hint{opacity:0;transition-delay:0s}
+  .sticker-hint svg{position:absolute;left:-28px;top:-2px;width:32px;height:32px;overflow:visible;transform:scaleX(-1);filter:drop-shadow(0 6px 6px var(--kc-shadow))}
+  .sticker-hint path{fill:var(--jade-sys-color-secondary);stroke:var(--jade-sys-color-outline);stroke-width:2.5;stroke-linejoin:round;paint-order:stroke}
+  .sticker-hint__tag{position:absolute;right:18px;top:26px;padding:3px 12px;border:var(--jade-sys-stroke-width) solid var(--jade-sys-color-outline);border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-sys-color-secondary);color:var(--jade-sys-color-on-secondary);font:600 14px/18px var(--font-plain);letter-spacing:.06em;white-space:nowrap;box-shadow:0 0 0 4px var(--kc),0 8px 14px -6px var(--kc-shadow)}
+}
+@media (min-width:901px) and (prefers-reduced-motion:no-preference){
+  .is-scattered .sticker-hint{animation:hint-nudge 1.6s ease-in-out 1.4s infinite}
+}
+@keyframes hint-nudge{0%,100%{translate:0 0}50%{translate:-6px 6px}}
 
 /* ── 整頁「YOU」游標 ── */
 .ycur{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;opacity:0;transition:opacity .15s;will-change:transform}
