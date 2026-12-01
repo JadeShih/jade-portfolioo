@@ -953,3 +953,27 @@
   });
   draw(0);
 })();
+/* 作品頁大卡：輪播同一件作品的多張圖（每 3 秒淡入下一張，卡片一露出畫面就開始；滑鼠移上去、鍵盤聚焦、捲出畫面或切到別的分頁就暫停；
+   減少動態偏好或手機時不輪播，只顯示第一張） */
+(function(){
+  var card=document.querySelector('.wk-card.is-lead');if(!card)return;
+  var media=card.querySelector('.jade-project-card__media'),imgs=media?[].slice.call(media.querySelectorAll(':scope>img')):[];if(imgs.length<2)return;
+  var big=matchMedia('(min-width:761px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+  var cur=0,timer=null,hover=false,seen=false;
+  function show(i){var old=imgs[cur];imgs.forEach(function(im){im.classList.remove('is-prev')});
+    if(i!==cur){old.classList.remove('is-on');old.classList.add('is-prev')}
+    cur=i;imgs[cur].classList.add('is-on')}
+  function next(){var n=(cur+1)%imgs.length,im=imgs[n];
+    /* 下一張還沒載好就先等它，避免淡入一張空白 */
+    if(im.complete&&im.naturalWidth)show(n);else{im.loading='eager';im.addEventListener('load',function(){show(n)},{once:true})}}
+  function sync(){var run=big.matches&&!calm.matches&&!hover&&seen&&!document.hidden&&!card.hidden;
+    if(run&&!timer)timer=setInterval(next,3000);else if(!run&&timer){clearInterval(timer);timer=null}}
+  function setup(){var on=big.matches&&!calm.matches;card.classList.toggle('has-slides',on);
+    if(on){imgs.slice(1).forEach(function(im){im.loading='eager'});show(cur)}else{cur=0;imgs.forEach(function(im){im.classList.remove('is-on','is-prev')})}sync()}
+  card.addEventListener('mouseenter',function(){hover=true;sync()});card.addEventListener('mouseleave',function(){hover=false;sync()});
+  card.addEventListener('focusin',function(){hover=true;sync()});card.addEventListener('focusout',function(){hover=false;sync()});
+  document.addEventListener('visibilitychange',sync);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;sync()},{threshold:0}).observe(card);else seen=true;
+  [big,calm].forEach(function(q){q.addEventListener?q.addEventListener('change',setup):q.addListener(setup)});
+  setup();
+})();
