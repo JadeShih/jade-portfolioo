@@ -2579,7 +2579,7 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
   .page-home .hero__title .ln--word:nth-child(2)>span{display:inline-block;width:.86em;margin-left:.12em;text-align:center;color:var(--jade-sys-color-surface);
     background:linear-gradient(var(--jade-sys-color-on-surface),var(--jade-sys-color-on-surface)) 0 .0545em / 100% .859em no-repeat}
   .page-home .hero__pen{width:.68em;left:calc(50% - 2.2em);top:.4em}
-  .page-home .hero__swatches{display:flex;left:calc(50% + 1.9em);top:1.3em;gap:4px;padding:4px}
+  .page-home .hero__swatches{display:flex;left:calc(50% + 1.7em);top:1.3em;gap:4px;padding:4px}
   .page-home .hero__swatches i{width:12px;height:12px}
   .page-home .hero__swatches::after{content:"T";position:absolute;left:calc(100% + 8px);top:50%;translate:0 -50%;display:grid;place-items:center;width:20px;height:24px;border-radius:5px;background:var(--jade-sys-color-surface-contrast);color:var(--jade-sys-color-secondary);font:400 14px/1 var(--font-brand)}
 }
