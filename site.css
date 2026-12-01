@@ -2615,3 +2615,23 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
 @media (max-width:900px){
   .sticker img{box-sizing:content-box;padding:12px 12px 26px;margin:-12px -12px -26px}
 }
+/* 手機首屏也用白色正方形襯「A」（跟桌機同一個設計）；手機行高 0.96 → 字頂距行框頂 0.0445em；
+   「I'M A」變寬一點，針筆跟著往右讓開 */
+@media (max-width:900px){
+  .page-home .hero__title .ln--word:nth-child(2)>span{display:inline-block;width:.86em;margin-left:.12em;text-align:center;color:var(--jade-sys-color-surface);
+    background:linear-gradient(var(--jade-sys-color-on-surface),var(--jade-sys-color-on-surface)) 0 .0445em / 100% .859em no-repeat}
+  .page-home .hero__a{display:inline-block;position:relative;font-size:.82em;top:-.094em}
+  .page-home .hero__pen{left:calc(50% + 1.09em + 12px)}
+}
+/* 「點貼紙探索」提示改成深色膠囊、萊姆綠字（跟萊姆綠的 Size 標籤區分），貼紙散開 2.4 秒後才出現，先讓訪客讀主標 */
+.sticker-hint__tag{background:var(--jade-sys-color-surface-contrast);color:var(--jade-sys-color-secondary)}
+@media (min-width:901px){
+  .is-scattered .sticker-hint{transition-delay:2.4s}
+}
+@media (min-width:901px) and (prefers-reduced-motion:no-preference){
+  .is-scattered .sticker-hint{animation-delay:2.4s}
+}
+/* 手機「Size」標籤縮小（跟桌機同尺寸） */
+@media (max-width:760px){
+  .page-home .frame__size{top:-24px;padding:2px 6px;border-radius:4px;font-size:10px;line-height:14px}
+}
