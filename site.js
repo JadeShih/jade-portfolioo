@@ -230,9 +230,12 @@
     var vis=cards.filter(function(c){return !c.hidden}),clip=curK==='all'&&!expanded&&mob.matches&&vis.length>LIMIT;
     vis.forEach(function(c,i){c.classList.toggle('is-extra',clip&&i>=LIMIT)});
     if(more){more.hidden=!clip;if(clip)more.querySelector('span').textContent='看全部 '+vis.length+' 件作品'}
-    if(cta&&grid){var cols=getComputedStyle(grid).gridTemplateColumns.split(' ').length,lead=grid.querySelector('.wk-card.is-lead:not([hidden])'),
-      /* 大卡：3 欄時佔 2×2（多 3 格），2 欄時佔滿一排（多 1 格） */
-      extra=lead?(cols>=3?3:cols===2?1:0):0,shown=(clip?LIMIT:vis.length)+extra,rem=shown%cols;cta.style.gridColumn=cols>1&&rem?'span '+(cols-rem):'1 / -1'}
+    if(cta&&grid){var cols=getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+      /* 桌機底層 24 欄、一般卡佔 8 欄；「全部」時精選 6 件剛好排滿前 4 排（96 格），其餘照一般卡算 */
+      if(cols===24){var nn=clip?LIMIT:vis.length,units=grid.classList.contains('is-feat-layout')?96+(nn-6)*8:nn*8,r24=units%24;cta.style.gridColumn=r24?'span '+(24-r24):'1 / -1';return}
+      var lead=grid.querySelector('.wk-card.is-lead:not([hidden])'),
+      /* 平板 2 欄：大卡佔滿一排（多 1 格） */
+      extra=lead&&cols===2?1:0,shown=(clip?LIMIT:vis.length)+extra,rem=shown%cols;cta.style.gridColumn=cols>1&&rem?'span '+(cols-rem):'1 / -1'}
   }
   if(more)more.addEventListener('click',function(){expanded=true;var first=cards.filter(function(c){return c.classList.contains('is-extra')})[0];layout();if(first)first.focus({preventScroll:true})});
   if(mob.addEventListener)mob.addEventListener('change',layout);window.addEventListener('resize',layout);
@@ -247,7 +250,7 @@
     });
     btns.forEach(function(b){b.setAttribute('aria-pressed',b===b0?'true':'false')});
     out.textContent=(all?'全部作品':b0.firstChild.textContent)+'・共 '+n+' 件';
-    curK=k;layout();
+    curK=k;if(grid)grid.classList.toggle('is-feat-layout',all);layout();
     try{var u=new URL(location.href);if(all)u.searchParams.delete('cat');else u.searchParams.set('cat',k);history.replaceState(history.state,'',u)}catch(e){}
   }
   btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-filter'),true)})});
@@ -953,12 +956,14 @@
   });
   draw(0);
 })();
-/* 作品頁大卡：輪播同一件作品的多張圖（每 3 秒淡入下一張，卡片一露出畫面就開始；滑鼠移上去、鍵盤聚焦、捲出畫面或切到別的分頁就暫停；
+/* 作品頁卡片：圖框裡放了多張圖的卡片（目前是 01 國泰年報、06 正官庄兩張大卡）輪播同一件作品的多張圖（每 3 秒淡入下一張，卡片一露出畫面就開始；滑鼠移上去、鍵盤聚焦、捲出畫面或切到別的分頁就暫停；
    減少動態偏好或手機時不輪播，只顯示第一張） */
-(function(){
-  var card=document.querySelector('.wk-card.is-lead');if(!card)return;
+[].forEach.call(document.querySelectorAll('.wk-card'),function(card){
   var media=card.querySelector('.jade-project-card__media'),imgs=media?[].slice.call(media.querySelectorAll(':scope>img')):[];if(imgs.length<2)return;
-  var big=matchMedia('(min-width:761px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+  var big=matchMedia('(min-width:761px)'),wide=matchMedia('(min-width:1101px)'),calm=matchMedia('(prefers-reduced-motion:reduce)'),grid=card.parentElement;
+  /* 01 只要不是手機就輪播；其他精選卡（06）只在桌機「全部」、真的變成大卡時才輪播——它的輪播圖是正方形，小卡時只顯示封面 */
+  var lead=card.classList.contains('is-lead');
+  function allowed(){return !calm.matches&&(lead?big.matches:wide.matches&&grid.classList.contains('is-feat-layout'))}
   var cur=0,timer=null,hover=false,seen=false;
   function show(i){var old=imgs[cur];imgs.forEach(function(im){im.classList.remove('is-prev')});
     if(i!==cur){old.classList.remove('is-on');old.classList.add('is-prev')}
@@ -966,14 +971,16 @@
   function next(){var n=(cur+1)%imgs.length,im=imgs[n];
     /* 下一張還沒載好就先等它，避免淡入一張空白 */
     if(im.complete&&im.naturalWidth)show(n);else{im.loading='eager';im.addEventListener('load',function(){show(n)},{once:true})}}
-  function sync(){var run=big.matches&&!calm.matches&&!hover&&seen&&!document.hidden&&!card.hidden;
+  function sync(){var run=allowed()&&!hover&&seen&&!document.hidden&&!card.hidden;
     if(run&&!timer)timer=setInterval(next,3000);else if(!run&&timer){clearInterval(timer);timer=null}}
-  function setup(){var on=big.matches&&!calm.matches;card.classList.toggle('has-slides',on);
+  function setup(){var on=allowed();card.classList.toggle('has-slides',on);
     if(on){imgs.slice(1).forEach(function(im){im.loading='eager'});show(cur)}else{cur=0;imgs.forEach(function(im){im.classList.remove('is-on','is-prev')})}sync()}
   card.addEventListener('mouseenter',function(){hover=true;sync()});card.addEventListener('mouseleave',function(){hover=false;sync()});
   card.addEventListener('focusin',function(){hover=true;sync()});card.addEventListener('focusout',function(){hover=false;sync()});
   document.addEventListener('visibilitychange',sync);
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;sync()},{threshold:0}).observe(card);else seen=true;
-  [big,calm].forEach(function(q){q.addEventListener?q.addEventListener('change',setup):q.addListener(setup)});
+  [big,wide,calm].forEach(function(q){q.addEventListener?q.addEventListener('change',setup):q.addListener(setup)});
+  /* 切換分類時（「全部」才有大卡）重新判斷 */
+  if(!lead&&grid&&'MutationObserver' in window)new MutationObserver(setup).observe(grid,{attributes:true,attributeFilter:['class']});
   setup();
-})();
+});
