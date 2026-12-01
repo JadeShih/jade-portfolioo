@@ -153,20 +153,20 @@ main .jade-primary-button:focus-visible,main .jade-secondary-button:not(.jade-se
 .sticker:focus-visible{outline:none}
 .sticker:focus-visible .sticker__tilt{outline:3px solid var(--jade-sys-color-secondary);outline-offset:6px}
 @keyframes sticker-pop{from{opacity:0;transform:scale(.1)}}
-/* 桌機「點貼紙探索」提示：協作者游標（同 YOU 游標造型、左右鏡像）指著右上「400+」貼紙的左下角；散開後才出現，碰過任一張貼紙就收起 */
+/* 桌機「點貼紙探索」提示：標籤放在右側「50+」貼紙正上方，綠色協作者游標在標籤左邊、尖端朝左下指著貼紙；散開後才出現，碰過任一張貼紙就收起 */
 .sticker-hint{display:none}
 @media (min-width:901px){
-  .sticker-hint{display:block;position:absolute;left:calc(86.5% - var(--sw) * .5);top:calc(82% - var(--sw) * .12);z-index:4;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s var(--ease)}
+  .sticker-hint{display:block;position:absolute;left:calc(88% + 36px);top:calc(54% - var(--sw) * .36);z-index:4;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s var(--ease)}
   .is-scattered .sticker-hint{opacity:1;transition-delay:1.4s}
   .stickers.is-hinted .sticker-hint{opacity:0;transition-delay:0s}
-  .sticker-hint svg{position:absolute;left:-28px;top:-2px;width:32px;height:32px;overflow:visible;transform:scaleX(-1);filter:drop-shadow(0 6px 6px var(--kc-shadow))}
+  .sticker-hint svg{position:absolute;left:-92px;top:-48px;width:32px;height:32px;overflow:visible;transform:rotate(-90deg);filter:drop-shadow(0 6px 6px var(--kc-shadow))}
   .sticker-hint path{fill:var(--jade-sys-color-secondary);stroke:var(--jade-sys-color-outline);stroke-width:2.5;stroke-linejoin:round;paint-order:stroke}
-  .sticker-hint__tag{position:absolute;right:18px;top:26px;padding:3px 12px;border:var(--jade-sys-stroke-width) solid var(--jade-sys-color-outline);border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-sys-color-secondary);color:var(--jade-sys-color-on-secondary);font:600 14px/18px var(--font-plain);letter-spacing:.06em;white-space:nowrap;box-shadow:0 0 0 4px var(--kc),0 8px 14px -6px var(--kc-shadow)}
+  .sticker-hint__tag{position:absolute;left:0;top:-48px;translate:-50% 0;padding:3px 12px;border:var(--jade-sys-stroke-width) solid var(--jade-sys-color-outline);border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-sys-color-secondary);color:var(--jade-sys-color-on-secondary);font:600 14px/18px var(--font-plain);letter-spacing:.06em;white-space:nowrap;box-shadow:0 0 0 4px var(--kc),0 8px 14px -6px var(--kc-shadow)}
 }
 @media (min-width:901px) and (prefers-reduced-motion:no-preference){
   .is-scattered .sticker-hint{animation:hint-nudge 1.6s ease-in-out 1.4s infinite}
 }
-@keyframes hint-nudge{0%,100%{translate:0 0}50%{translate:-6px 6px}}
+@keyframes hint-nudge{0%,100%{translate:0 0}50%{translate:-4px 5px}} /* 游標尖端朝左下，往左下輕點向貼紙 */
 
 /* ── 整頁「YOU」游標 ── */
 .ycur{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;opacity:0;transition:opacity .15s;will-change:transform}
@@ -2581,10 +2581,12 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
       針筆在「I'M」左邊、色票＋T 在「DESIGNER.」右邊，都跟著主標字級縮放
       Anton 字型：大寫字高 0.859em；行高 0.98 時，字頂距行框頂 0.0545em → 白方塊用背景畫在這個位置，不影響排版 ── */
 @media (min-width:901px){
-  .page-home .hero__sub{display:inline-flex;align-items:center;gap:10px;padding:7px 18px;border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-sys-color-primary-emphasis);color:var(--jade-sys-color-on-primary-emphasis);font-size:14px;letter-spacing:.08em}
+  .page-home .hero__sub{display:inline-flex;align-items:center;gap:10px;padding:8px 22px;border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-sys-color-primary-emphasis);color:var(--jade-sys-color-on-primary-emphasis);font-size:16px;letter-spacing:.08em}
   .page-home .hero__sub::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--jade-sys-color-secondary)}
   .page-home .hero__title{font-size:min(10.6vw,19.5svh);line-height:.98} /* 「REMEMBER.」約 4.35em 寬；「點貼紙探索」提示移到 50+ 貼紙左側，主標可以放大 */
-  .page-home .hero__pen{width:.68em;left:calc(50% - 2.75em);top:.2em} /* 主標「DESIGN TO」半寬約 1.9em，針筆放在它左邊 */
+  /* 針筆放大、壓在主標上（像在設計軟體裡用鋼筆工具畫過標題）；曲線改深色，壓在白字、綠字和藍底上都看得到 */
+  .page-home .hero__pen{z-index:2;width:.76em;left:calc(50% - 2.68em);top:.5em}
+  .page-home .hero__pen svg>path{stroke:var(--jade-sys-color-outline);stroke-width:4}
   .page-home .hero__swatches{display:flex;left:calc(50% + 2.05em);top:.42em;gap:4px;padding:4px} /* 「DESIGN TO」半寬約 1.9em，色票接在「TO」右邊（第二行「REMEMBER.」比較寬，放旁邊會碰到右側貼紙） */
   .page-home .hero__swatches i{width:12px;height:12px}
   .page-home .hero__swatches::after{content:"T";position:absolute;left:calc(100% + 8px);top:50%;translate:0 -50%;display:grid;place-items:center;width:20px;height:24px;border-radius:5px;background:var(--jade-sys-color-surface-contrast);color:var(--jade-sys-color-secondary);font:400 14px/1 var(--font-brand)}
@@ -2606,7 +2608,7 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
   .page-home .hero{padding-top:calc(var(--jade-comp-navigation-bar-container-height) + var(--jade-comp-navigation-bar-container-offset) + var(--jade-sys-spacing-16))}
   .page-home .frame{padding-top:var(--jade-sys-spacing-4)}
   .page-home .frame__size{top:-28px}
-  .page-home .hero__sub{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-sys-color-primary-emphasis);color:var(--jade-sys-color-on-primary-emphasis);font-size:12px;letter-spacing:.06em}
+  .page-home .hero__sub{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-sys-color-primary-emphasis);color:var(--jade-sys-color-on-primary-emphasis);font-size:13px;letter-spacing:.06em}
   .page-home .hero__sub::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--jade-sys-color-secondary)}
   .page-home #brands .sec__head{row-gap:var(--jade-sys-spacing-2);margin-bottom:var(--jade-sys-spacing-6)}
   .page-home .brands-art{margin-top:0}
