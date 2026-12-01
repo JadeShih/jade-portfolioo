@@ -2438,7 +2438,7 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
 /* 首頁精選作品（桌機）：卡片的左緣對齊「Selected Works」標題，--deck-left 由 site.js 量測 */
 @media (min-width:761px){.deck__stage{place-items:center start}.deck__track{margin-left:var(--deck-left,0px)}}
 /* 首頁精選作品、Playground 的藍底加上和首屏一樣的淺色方格線 */
-#work.sec,#playground.sec{--line:color-mix(in srgb,var(--jade-sys-color-on-surface) 9%,transparent);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;background-position:center top}
+#work.sec,#playground.sec{--line:color-mix(in srgb,var(--jade-sys-color-on-surface) 9%,transparent);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;background-position:left top}
 /* 好葉商店圖右側有約 1% 的白邊（圖檔本身），往右放大一點讓圓角框裁掉 */
 .kl-store__item img[src*="kolapp-store"]{transform:scale(1.016);transform-origin:0 50%}
 /* 商店頁（好葉、JAY）手機版：每張縮成容器的 42%，第三張露出一點，提示可以往右滑 */
@@ -2475,13 +2475,16 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.jade-navigation-bar__brand svg{animation:none}}
 /* 首頁、About、Works、Playground、Let’s talk 頁（body 有 flow-waves）所有色塊上緣的波浪：一直往左流動像水流。波浪用遮罩切出形狀（遮罩是左右可接續的波形，往左移），顏色沿用各自的 color（區塊底色）；
    電腦 80px、手機 56px 高，起伏比原本明顯一些。各條波浪錯開起點，不會長得一模一樣 */
-.flow-waves .wave{--ww:1440px;--wh:80px;height:var(--wh);background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50 C 240 0, 480 0, 720 50 S 1200 100, 1440 50 V100 H0 Z'/%3E%3C/svg%3E") 0 0/var(--ww) 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50 C 240 0, 480 0, 720 50 S 1200 100, 1440 50 V100 H0 Z'/%3E%3C/svg%3E") 0 0/var(--ww) 100% repeat-x;animation:wave-flow 14s linear infinite}
+.flow-waves .wave{--ww:1440px;--wh:80px;height:var(--wh);background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50 C 240 0, 480 0, 720 50 S 1200 100, 1440 50 V100 H0 Z'/%3E%3C/svg%3E") 0 0/var(--ww) 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50 C 240 0, 480 0, 720 50 S 1200 100, 1440 50 V100 H0 Z'/%3E%3C/svg%3E") 0 0/var(--ww) 100% repeat-x;right:auto;width:calc(100% + var(--ww));will-change:transform;animation:wave-flow 14s linear infinite}
 .flow-waves .wave svg{display:none}
 /* 精選作品、Playground 是藍底方格線：波浪也畫格線，從波浪底部（區塊上緣）往上排才對得齊；方格線不跟著流動 */
-.page-home #work.sec>.wave,.page-home #playground.sec>.wave{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;background-position:center bottom}
+.page-home #work.sec>.wave,.page-home #playground.sec>.wave{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;background-position:0 100%;animation-name:wave-flow-grid}
 .page-home #work>.wave{animation-delay:-3s}.page-home #brands>.wave{animation-delay:-6s}.page-home #playground>.wave,.page-home #contact>.wave{display:none} /* Playground 藍底上下緣改成直線（不畫波浪） */
 /* Playground 的深色卡片在藍底中上下置中（上下都是直線，上下留白一樣） */.page-home .foot>.wave{animation-delay:-5s}
-@keyframes wave-flow{to{-webkit-mask-position:calc(-1 * var(--ww)) 0;mask-position:calc(-1 * var(--ww)) 0}}
+/* 流動改成「整條波浪往左平移」：遮罩不動、移動元素本身（transform）。原本是動遮罩位置，iPhone Safari 會偶爾閃一下沒套到遮罩，看起來突然變成一條直線 */
+@keyframes wave-flow{to{transform:translateX(calc(-1 * var(--ww)))}}
+/* 有方格線的波浪：元素往左移的同時，格線往右補回同樣距離，畫面上的格線不動、跟區塊的格線對齊 */
+@keyframes wave-flow-grid{to{transform:translateX(calc(-1 * var(--ww)));background-position:var(--ww) 100%}}
 /* 首屏底部的內容和裝飾離波浪頂端至少留 40px（電腦波浪 80px、手機 56px），波峰流過時也不會太擠 */
 .page-home .hero{padding-bottom:calc(var(--jade-sys-spacing-16) + 56px)}
 /* 手機：一個完整波形（一高一低）剛好等於螢幕寬，流動時畫面上永遠看得到起伏；原本 720px 寬只看得到半個，流到轉折處會像一條直線 */
@@ -2491,7 +2494,7 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
 /* 手機、平板直式：首屏不再撐滿整個螢幕高度再置中（會在色票＋T 下方多出一大塊藍底），改成內容多高就多高；
    框固定在尺規下方約 34px，底部只留到波浪的距離 */
 @media (max-width:900px){.page-home .hero{min-height:0;justify-content:flex-start;padding-top:calc(var(--jade-comp-navigation-bar-container-height) + var(--jade-comp-navigation-bar-container-offset) + var(--jade-sys-spacing-12) * 2)}}
-@media (prefers-reduced-motion:reduce){.flow-waves .wave{animation:none}}
+@media (prefers-reduced-motion:reduce){.flow-waves .wave,.page-home #work.sec>.wave{animation:none}}
 /* 首頁「看全部作品」資料夾與周圍貼紙（白色貼紙外框已畫在圖裡）：資料夾成為目前這張時，周圍的小貼紙一起彈出，離開時縮小消失（site.js 在 li 加 is-fx） */
 .deck__folder img{filter:drop-shadow(0 8px 6px rgba(22,20,58,.85)) drop-shadow(0 2px 2px rgba(22,20,58,.6))} /* 資料夾陰影加深：藍底上比較立體 */
 .deck__item--folder{position:relative}
@@ -2580,11 +2583,9 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
 @media (min-width:901px){
   .page-home .hero__sub{display:inline-flex;align-items:center;gap:10px;padding:7px 18px;border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-sys-color-primary-emphasis);color:var(--jade-sys-color-on-primary-emphasis);font-size:14px;letter-spacing:.08em}
   .page-home .hero__sub::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--jade-sys-color-secondary)}
-  .page-home .hero__title{font-size:min(10.8vw,20svh);line-height:.98}
-  .page-home .hero__title .ln--word:nth-child(2)>span{display:inline-block;width:.86em;margin-left:.12em;text-align:center;color:var(--jade-sys-color-surface);
-    background:linear-gradient(var(--jade-sys-color-on-surface),var(--jade-sys-color-on-surface)) 0 .0545em / 100% .859em no-repeat}
-  .page-home .hero__pen{width:.68em;left:calc(50% - 2.2em);top:.4em}
-  .page-home .hero__swatches{display:flex;left:calc(50% + 1.7em);top:1.3em;gap:4px;padding:4px}
+  .page-home .hero__title{font-size:min(9.8vw,17.5svh);line-height:.98} /* 「REMEMBER.」比原本的「DESIGNER.」寬約兩成，字級跟著縮一點，才不會碰到右側貼紙和提示 */
+  .page-home .hero__pen{width:.68em;left:calc(50% - 2.75em);top:.2em} /* 主標「DESIGN TO」半寬約 1.9em，針筆放在它左邊 */
+  .page-home .hero__swatches{display:flex;left:calc(50% + 2.05em);top:.42em;gap:4px;padding:4px} /* 「DESIGN TO」半寬約 1.9em，色票接在「TO」右邊（第二行「REMEMBER.」比較寬，放旁邊會碰到右側貼紙） */
   .page-home .hero__swatches i{width:12px;height:12px}
   .page-home .hero__swatches::after{content:"T";position:absolute;left:calc(100% + 8px);top:50%;translate:0 -50%;display:grid;place-items:center;width:20px;height:24px;border-radius:5px;background:var(--jade-sys-color-surface-contrast);color:var(--jade-sys-color-secondary);font:400 14px/1 var(--font-brand)}
 }
@@ -2623,8 +2624,6 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
 /* 手機首屏也用白色正方形襯「A」（跟桌機同一個設計）；手機行高 0.96 → 字頂距行框頂 0.0445em；
    「I'M A」變寬一點，針筆跟著往右讓開 */
 @media (max-width:900px){
-  .page-home .hero__title .ln--word:nth-child(2)>span{display:inline-block;width:.86em;margin-left:.12em;text-align:center;color:var(--jade-sys-color-surface);
-    background:linear-gradient(var(--jade-sys-color-on-surface),var(--jade-sys-color-on-surface)) 0 .0445em / 100% .859em no-repeat}
   .page-home .hero__a{display:inline-block;position:relative;font-size:.82em;top:-.094em}
   .page-home .hero__pen{left:calc(50% + 1.09em + 12px)}
 }
@@ -2776,7 +2775,7 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
 /* 手機、平板直式首屏：貼紙一次只出現一張，疊在虛線框右下角（壓在框角上），每 3 秒換下一張（site.js 切 .is-on）；
    框左下保留色票＋T，原本的「左右滑動」提示不需要了 */
 @media (max-width:900px){
-  .page-home .frame .stickers{position:absolute;inset:auto -8px -40px auto;z-index:3;width:clamp(150px,40vw,210px);height:auto;margin:0;overflow:visible;scroll-snap-type:none;pointer-events:none}
+  .page-home .frame .stickers{position:absolute;inset:auto -34px -70px auto;z-index:3;width:clamp(196px,54vw,260px);height:auto;margin:0;overflow:visible;scroll-snap-type:none;pointer-events:none}
   .page-home .frame .stickers__track{display:grid;width:auto;height:auto;padding:0}
   .page-home .frame .sticker{grid-area:1 / 1;width:100%;visibility:hidden;pointer-events:none;transition:visibility 0s .3s}
   .page-home .frame .sticker .sticker__tilt{animation:none;opacity:0;scale:.6;transition:opacity .3s var(--ease),scale .3s var(--ease)}
@@ -2786,11 +2785,22 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
   /* 小色盤＋T 放進虛線框裡的左下角（site.js 在手機把它移進框） */
   .page-home .frame .hero__tools{position:absolute;left:14px;bottom:14px;z-index:2;margin:0}
   /* 藍色首屏約佔手機第一屏 9 成；虛線框往下長到填滿剩下的高度，小標＋主標＋按鈕在框裡上下置中；貼紙大半壓在框的右下角 */
-  .page-home .hero{min-height:min(90svh,720px);padding-bottom:112px} /* 高的手機也不再拉長，框的比例跟一般手機差不多，左下不會空一大塊 */ /* 貼紙下方只留一點藍色就接波浪 */
-  /* 英文主標：「DESIGNER.」約 3.65em 寬，左右各留約 14px 不碰到虛線框；矮螢幕改看高度 */
-  .page-home .hero__title{font-size:min(calc((100vw - 76px) / 3.65),24svh)}
+  .page-home .hero{min-height:min(92svh,748px);padding-bottom:140px} /* 高的手機也不再拉長，框的比例跟一般手機差不多，左下不會空一大塊 */ /* 貼紙下方只留一點藍色就接波浪 */
+  /* 英文主標：「REMEMBER.」約 4.35em 寬，左右各留約 14px 不碰到虛線框；矮螢幕改看高度 */
+  .page-home .hero__title{font-size:min(calc((100vw - 76px) / 4.35),22svh)}
   .page-home .hero>.wrap{flex:1;display:flex;flex-direction:column}
   .page-home .frame{flex:1;justify-content:center;padding-top:calc(var(--jade-sys-spacing-4) + 24px);padding-bottom:calc(var(--jade-sys-spacing-8) + 100px)} /* 下方留給貼紙壓進來的空間，矮手機上貼紙也不會蓋到按鈕 */
 }
 @keyframes sticker-in{from{opacity:0;scale:.3;rotate:calc(var(--mr,0deg) - 24deg)}}
 @media (max-width:900px) and (prefers-reduced-motion:reduce){.page-home .frame .sticker.is-on .sticker__tilt{animation:none}}
+/* 手機輪播貼紙：每張都微微傾斜出現（角度左右交錯，不會有正正的一張）；觸控後不會因為 hover 被轉正；出現後輕輕上下晃動 */
+@media (max-width:900px){
+  .page-home .frame .sticker:nth-child(4n+1){--mr:-8deg!important}
+  .page-home .frame .sticker:nth-child(4n+2){--mr:7deg!important}
+  .page-home .frame .sticker:nth-child(4n+3){--mr:-6deg!important}
+  .page-home .frame .sticker:nth-child(4n+4){--mr:8deg!important}
+  .page-home .frame .sticker:is(:hover,:focus-visible,:active) .sticker__tilt{rotate:var(--mr)}
+  .page-home .frame .sticker.is-on .sticker__float{animation:sticker-sway 1.8s ease-in-out .55s infinite alternate}
+}
+@keyframes sticker-sway{from{translate:0 0;rotate:-2deg}to{translate:0 -6px;rotate:2deg}}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){.page-home .frame .sticker.is-on .sticker__float{animation:none}}
