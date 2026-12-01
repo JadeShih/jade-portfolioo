@@ -2763,6 +2763,8 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
 /* 首頁主標下方的主要按鈕：查看精選作品（點了平滑捲到 #work） */
 .page-home .hero__cta{position:relative;z-index:3;margin-top:var(--jade-sys-spacing-8);animation:up .6s var(--ease) .5s both}
 @media (prefers-reduced-motion:reduce){.page-home .hero__cta{animation:none}}
+/* 手機：查看精選作品按鈕縮小一號（只改這顆按鈕的元件尺寸變數） */
+@media (max-width:760px){.page-home .hero__cta{--jade-comp-primary-button-container-height:40px;--jade-comp-primary-button-container-padding-leading:18px;--jade-comp-primary-button-container-padding-trailing:4px;--jade-comp-primary-button-container-gap:10px;--jade-comp-primary-button-icon-container-size:32px;--jade-comp-primary-button-icon-size:16px;font-size:14px;margin-top:var(--jade-sys-spacing-6)}}
 /* 矮一點的桌機螢幕（例如 1280×720）：按鈕上距縮小一點 */
 @media (min-width:901px) and (max-height:820px){.page-home .hero__cta{margin-top:var(--jade-sys-spacing-4)}}
 .wk-cta-card[hidden]{display:none}
