@@ -2573,8 +2573,8 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
       針筆在「I'M」左邊、色票＋T 在「DESIGNER.」右邊，都跟著主標字級縮放
       Anton 字型：大寫字高 0.859em；行高 0.98 時，字頂距行框頂 0.0545em → 白方塊用背景畫在這個位置，不影響排版 ── */
 @media (min-width:901px){
-  .page-home .hero__sub{display:inline-flex;align-items:center;gap:12px;padding:10px 22px;border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-sys-color-primary-emphasis);color:var(--jade-sys-color-on-primary-emphasis);font-size:16px;letter-spacing:.08em}
-  .page-home .hero__sub::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--jade-sys-color-secondary)}
+  .page-home .hero__sub{display:inline-flex;align-items:center;gap:10px;padding:7px 18px;border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-sys-color-primary-emphasis);color:var(--jade-sys-color-on-primary-emphasis);font-size:14px;letter-spacing:.08em}
+  .page-home .hero__sub::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--jade-sys-color-secondary)}
   .page-home .hero__title{font-size:min(10.8vw,20svh);line-height:.98}
   .page-home .hero__title .ln--word:nth-child(2)>span{display:inline-block;width:.86em;margin-left:.12em;text-align:center;color:var(--jade-sys-color-surface);
     background:linear-gradient(var(--jade-sys-color-on-surface),var(--jade-sys-color-on-surface)) 0 .0545em / 100% .859em no-repeat}
