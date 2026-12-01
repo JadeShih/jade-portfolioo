@@ -873,15 +873,18 @@
     var n=cur;while(F.length>1&&n===cur)n=Math.floor(Math.random()*F.length);cur=n;
     card.querySelector('.fp__fortune').src=F[cur][0];
     cv=card.querySelector('.sc__coat');ctx=cv.getContext('2d');
-    fp.classList.add('is-picked');card.classList.add('is-sel');ui('');
+    fp.classList.add('is-picked');card.classList.add('is-sel');ui('');document.documentElement.classList.add('fp-open');
     function flip(){paint();card.classList.add('is-flip');
       setTimeout(function(){busy=false;ui('✦ 用滑鼠或手指在銀色扇形上刮一刮')},T_FLIP)}
     setTimeout(function(){if(coat.complete)flip();else coat.onload=flip},T_STRAIGHT);
   }
   function reset(){
     if(!sel||busy)return;busy=true;var c=sel;c.classList.remove('is-flip');ui(HINT);
-    setTimeout(function(){c.classList.remove('is-sel');fp.classList.remove('is-picked');sel=null;busy=false},T_FLIP);
+    setTimeout(function(){c.classList.remove('is-sel');fp.classList.remove('is-picked');document.documentElement.classList.remove('fp-open');sel=null;busy=false},T_FLIP);
   }
+  /* 手機：選中的卡片放大到畫面中央（四周留暗色空白），右上角叉叉或點空白處都能離開 */
+  var close=document.createElement('button');close.type='button';close.className='fp__close';close.setAttribute('aria-label','關閉，回到選卡');close.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  close.addEventListener('click',function(e){e.stopPropagation();reset()});fp.appendChild(close);
   cards.forEach(function(card){
     card.addEventListener('click',function(){if(!sel)pick(card)});
     card.addEventListener('keydown',function(e){if(!sel&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(card)}});
