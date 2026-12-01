@@ -577,7 +577,7 @@ html,body{overflow-x:clip}
 .ct-submit .jade-primary-button[disabled]{cursor:progress;opacity:.7}
 
 @media (max-width:900px){.ct-main>.ct-grid{grid-template-columns:1fr;gap:var(--jade-sys-spacing-12)}}
-@media (max-width:1100px){.ct-hero__st{display:none}}
+@media (max-width:1023px){.ct-hero__st{display:none}}
 @media (max-width:600px){.ct-row{grid-template-columns:1fr;gap:0}.ct-form{padding:var(--jade-sys-spacing-6)}}
 @media (prefers-reduced-motion:reduce){.ct-hero__st,.ct-status__label span{animation:none}}
 
@@ -624,7 +624,7 @@ html,body{overflow-x:clip}
 .wk-grid .jade-project-card__body{padding:0 8px}
 .wk-grid .jade-project-card__title{font-size:clamp(19px,1.6vw,22px)}
 .wk-grid .jade-project-card__tags{margin-top:4px;font-size:14px;line-height:20px}
-@media (max-width:1100px){.wk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1023px){.wk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* 客戶名只顯示一行，太長就用… */
 .wk-card .jade-project-card__label{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 圖片載入前：用卡片顏色的淡色當底，不再是一塊深灰 */
@@ -646,7 +646,7 @@ html,body{overflow-x:clip}
 }
 .wk-cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--jade-sys-spacing-6);margin-top:var(--jade-sys-spacing-16)}
 .wk-cta__text{margin:0;font:900 clamp(20px,2vw,26px)/1.4 "Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface)}
-@media (max-width:1100px){.wk-hero__st{display:none}}
+@media (max-width:1023px){.wk-hero__st{display:none}}
 @media (prefers-reduced-motion:reduce){.wk-hero__st,.wk-card.is-in{animation:none}}
 
 /* ===== 作品詳細頁（Case study） ===== */
@@ -1788,7 +1788,7 @@ article.kl-prop.is-final:hover{border-color:var(--kl-ac)!important}
 @media (max-width:760px),(prefers-reduced-motion:reduce){.deck__item--folder{align-self:center}.deck__folder{transform:none}}
 /* 精選作品：標題與第一張卡的距離收斂（卡片停住前，往上貼近標題） */
 @media (min-width:761px) and (prefers-reduced-motion:no-preference){
-  .deck{margin-top:calc((var(--ch,560px) - 100svh) / 2 - 24px)}
+  .deck{margin-top:calc((var(--ch,560px) - 100svh) / 2 - 24px);touch-action:pan-y} /* 平板手指左右滑換卡交給 site.js，上下滑照常捲頁 */
   .sec--deck .sec__head{position:relative;z-index:1}
 }
 /* 22 鹿港天后宮信用卡：可拖曳 360° 卡片 */
@@ -2690,7 +2690,7 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
        01 大卡在左、02/03 疊在右；04/05 疊在左、06 大卡在右（site.js 在「全部」時加上 .is-feat-layout，卡片上的 data-slot 決定位置）
      選其他分類時大家一樣大
    - 手機維持一般卡 */
-@media (min-width:761px) and (max-width:1100px){
+@media (min-width:761px) and (max-width:1023px){
   .wk-grid .wk-card.is-lead{grid-column:span 2}
   .wk-grid .wk-card.is-lead .jade-project-card__media{aspect-ratio:2 / 1}
 }
@@ -2700,7 +2700,7 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
   .wk-grid .wk-card.is-lead .jade-project-card__title{font-size:clamp(28px,2.6vw,36px)}
   .wk-grid .wk-card.is-lead .jade-project-card__tags{font-size:16px;line-height:24px}
 }
-@media (min-width:1101px){
+@media (min-width:1024px){
   .wk-grid{grid-template-columns:repeat(24,minmax(0,1fr))}
   .wk-grid>*{grid-column:span 8}
   .wk-grid.is-feat-layout>.wk-card[data-slot="1"]{grid-column:1 / 14;grid-row:1 / 3}

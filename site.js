@@ -601,13 +601,15 @@
   /* 左右拖曳、觸控板左右滑：改的是同一個頁面捲動位置，所以跟原本的捲動接得起來；放開後對齊到最近的一張 */
   function prog(){return clamp((scrollY-top0)/span,0,1)*(N-1)}
   function toY(p){return top0+span*clamp(p,0,N-1)/(N-1)}
-  var sx=null,sp=0,dragged=false,lastDrag=0;
+  /* iPad 等觸控平板：手指左右滑也能換卡（CSS 在這裡設 touch-action:pan-y，上下滑仍交給瀏覽器捲動頁面） */
+  var sx=null,sy=0,lx=0,sp=0,dragged=false,lastDrag=0;
   deck.addEventListener('dragstart',function(e){if(!mq.matches)e.preventDefault()});
-  deck.addEventListener('pointerdown',function(e){if(mq.matches||e.button!==0||e.pointerType==='touch')return;sx=e.clientX;sp=prog();dragged=false});
-  deck.addEventListener('pointermove',function(e){if(sx===null)return;var dx=e.clientX-sx;
+  deck.addEventListener('pointerdown',function(e){if(mq.matches||e.button!==0)return;sx=lx=e.clientX;sy=e.clientY;sp=prog();dragged=false});
+  deck.addEventListener('pointermove',function(e){if(sx===null)return;lx=e.clientX;var dx=lx-sx;
+    if(!dragged&&e.pointerType!=='mouse'&&Math.abs(e.clientY-sy)>Math.abs(dx)&&Math.abs(e.clientY-sy)>6){sx=null;return}
     if(!dragged&&Math.abs(dx)>6){dragged=true;deck.classList.add('is-dragging');try{deck.setPointerCapture(e.pointerId)}catch(_){}}
     if(dragged)window.scrollTo({top:toY(sp-dx/(cw*.9)),behavior:'instant'})});
-  function release(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(!dragged)return;deck.classList.remove('is-dragging');lastDrag=Date.now();
+  function release(e){if(sx===null)return;var dx=lx-sx;sx=null;if(!dragged)return;deck.classList.remove('is-dragging');lastDrag=Date.now();
     var p=prog();goTo(clamp(dx<-40?Math.ceil(p-.15):dx>40?Math.floor(p+.15):Math.round(p),0,N-1),true)}
   deck.addEventListener('pointerup',release);deck.addEventListener('pointercancel',release);
   deck.addEventListener('click',function(e){if(Date.now()-lastDrag<350){e.preventDefault();e.stopPropagation()}},true); // 拖曳放開時不要誤點進作品頁
@@ -982,7 +984,7 @@
    減少動態偏好或手機時不輪播，只顯示第一張） */
 [].forEach.call(document.querySelectorAll('.wk-card'),function(card){
   var media=card.querySelector('.jade-project-card__media'),imgs=media?[].slice.call(media.querySelectorAll(':scope>img')):[];if(imgs.length<2)return;
-  var big=matchMedia('(min-width:761px)'),wide=matchMedia('(min-width:1101px)'),calm=matchMedia('(prefers-reduced-motion:reduce)'),grid=card.parentElement;
+  var big=matchMedia('(min-width:761px)'),wide=matchMedia('(min-width:1024px)'),calm=matchMedia('(prefers-reduced-motion:reduce)'),grid=card.parentElement;
   /* 01 只要不是手機就輪播；其他精選卡（06）只在桌機「全部」、真的變成大卡時才輪播——它的輪播圖是正方形，小卡時只顯示封面 */
   var lead=card.classList.contains('is-lead');
   function allowed(){return !calm.matches&&(lead?big.matches:wide.matches&&grid.classList.contains('is-feat-layout'))}
