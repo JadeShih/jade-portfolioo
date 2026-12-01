@@ -631,7 +631,7 @@ html,body{overflow-x:clip}
 .wk-card .jade-project-card__media{background:color-mix(in srgb,var(--tone,var(--jade-sys-color-surface)) 45%,var(--jade-ref-palette-neutral100))}
 /* 手機：編號縮小、拿掉分隔線、卡片內距縮小，讓圖片更大 */
 @media (max-width:760px){
-  .wk-grid{grid-template-columns:1fr;gap:var(--jade-sys-spacing-4)}
+  .wk-grid{grid-template-columns:minmax(0,1fr);gap:var(--jade-sys-spacing-4)} /* minmax(0,…)：卡片標頭的客戶名＋精選貼紙再長也不會把卡片撐出畫面 */
   .wk-card.jade-project-card{gap:12px;padding:12px 10px 20px;border-radius:var(--jade-sys-shape-corner-large)}
   .wk-card .jade-project-card__head{gap:10px;padding:0 6px}
   .wk-card .jade-project-card__index{font-size:26px}
@@ -2651,16 +2651,20 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
 }
 /* 作品頁：前 6 張（跟首頁精選同一批）在客戶名旁加「★ 精選」貼紙 */
 .jade-sticker.wk-feat-tag{height:26px;padding:0 10px;font-size:12px;font-weight:700;letter-spacing:.02em} /* 設計系統 Sticker 元件（膠囊、墨色外框、ink 色調，不傾斜），縮成卡片標頭用的小尺寸 */
-/* 27 明台賀卡抽卡（手機）：選中的卡片放大到畫面中央，四周暗色背景；右上角叉叉、點暗色空白處或按 Esc 都會收回 */
+/* 27 明台賀卡抽卡（手機）：選中的卡片放大到畫面中央，四周暗色背景；
+   卡片右上方有白色圓形叉叉，點叉叉、點暗色空白處或按 Esc 都會收回（叉叉放在 body 最外層，層級最高） */
 .fp__close{display:none}
 @media (max-width:760px){
   html.fp-open{overflow:hidden}
-  .fp.is-picked::before{content:"";position:fixed;inset:0;z-index:300;background:rgba(22,20,58,.82);animation:fade .25s var(--ease) both}
-  .fp.is-picked .fp__card.is-sel{position:fixed;left:50%;top:44%;z-index:301;width:min(76vw,calc(62svh * 946 / 1477));margin:0;transform:translate(-50%,-50%);transform-origin:50% 50%;animation:fp-zoom .3s var(--ease) both}
+  .fp.is-picked::before{content:"";position:fixed;inset:0;z-index:300;background:rgba(22,20,58,.85);animation:fade .25s var(--ease) both}
+  .fp.is-picked .fp__card.is-sel{--cw:min(76vw,calc(62svh * 946 / 1477));position:fixed;left:50%;top:44%;z-index:301;width:var(--cw);margin:0;transform:translate(-50%,-50%);transform-origin:50% 50%;animation:fp-zoom .3s var(--ease) both}
   .fp.is-picked .fp__ui{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:301;text-align:center}
   .fp.is-picked .fp__msg{color:#fff}
-  .fp.is-picked .fp__close{display:grid;place-items:center;position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:16px;z-index:302;width:44px;height:44px;padding:0;border:2.5px solid var(--jade-sys-color-outline);border-radius:50%;background:#fff;color:var(--jade-sys-color-outline);cursor:pointer}
-  .fp__close svg{width:20px;height:20px}
+  html.fp-open .fp__close{display:grid;place-items:center;position:fixed;z-index:9002;
+    top:max(calc(16px + env(safe-area-inset-top,0px)),calc(44% - min(76vw * 1477 / 946,62svh) / 2 - 60px));
+    right:calc(50% - min(76vw,calc(62svh * 946 / 1477)) / 2 - 6px);
+    width:48px;height:48px;padding:0;border:2.5px solid var(--jade-sys-color-outline);border-radius:50%;background:#fff;color:var(--jade-sys-color-outline);box-shadow:0 6px 14px rgba(0,0,0,.3);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .fp__close svg{width:22px;height:22px}
 }
 @keyframes fp-zoom{from{opacity:0;scale:.85}}
 @media (prefers-reduced-motion:reduce){.fp.is-picked .fp__card.is-sel,.fp.is-picked::before{animation:none}}

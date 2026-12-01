@@ -884,7 +884,9 @@
   }
   /* 手機：選中的卡片放大到畫面中央（四周留暗色空白），右上角叉叉或點空白處都能離開 */
   var close=document.createElement('button');close.type='button';close.className='fp__close';close.setAttribute('aria-label','關閉，回到選卡');close.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-  close.addEventListener('click',function(e){e.stopPropagation();reset()});fp.appendChild(close);
+  close.addEventListener('click',function(e){e.stopPropagation();reset()});
+  /* 叉叉直接放在 body 最外層、層級最高，不會被導覽列或其他區塊蓋住 */
+  document.body.appendChild(close);
   cards.forEach(function(card){
     card.addEventListener('click',function(){if(!sel)pick(card)});
     card.addEventListener('keydown',function(e){if(!sel&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(card)}});
