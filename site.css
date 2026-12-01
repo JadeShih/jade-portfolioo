@@ -276,7 +276,7 @@ html,body{overflow-x:clip}
 .marquee__track{flex:none;display:flex;align-items:center;margin:0;padding:0;list-style:none;animation:marquee calc(var(--n) * 3.2s) linear infinite}
 .marquee__track li{display:flex;align-items:center;white-space:nowrap;font:500 17px/1.4 var(--font-plain),"Noto Sans TC",sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--jade-sys-color-on-surface-variant)}
 .marquee__track li::after{content:"✦";margin:0 22px;color:var(--jade-sys-color-primary);font-size:15px}
-.ind:hover .marquee__track{animation-play-state:paused}
+@media (hover:hover) and (pointer:fine){.ind:hover .marquee__track{animation-play-state:paused}} /* 只在有滑鼠的裝置用移上去暫停：iPhone 點過後會一直維持 :hover，會讓「再點一下繼續」失效 */
 @keyframes marquee{to{transform:translateX(-100%)}}
 /* 手機、平板等觸控裝置：沒有滑鼠移上去可以暫停，改成點一下品牌列暫停、再點一下繼續（site.js 切換 .is-paused）
    長按時不要選取文字或跳出系統選單 */
