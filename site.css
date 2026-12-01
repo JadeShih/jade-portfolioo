@@ -2778,9 +2778,9 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
   .page-home .frame .stickers{position:absolute;inset:auto -34px -70px auto;z-index:3;width:clamp(196px,54vw,260px);height:auto;margin:0;overflow:visible;scroll-snap-type:none;pointer-events:none}
   .page-home .frame .stickers__track{display:grid;width:auto;height:auto;padding:0}
   .page-home .frame .sticker{grid-area:1 / 1;width:100%;visibility:hidden;pointer-events:none;transition:visibility 0s .3s}
-  .page-home .frame .sticker .sticker__tilt{animation:none;opacity:0;scale:.6;transition:opacity .3s var(--ease),scale .3s var(--ease)}
+  .page-home .frame .sticker .sticker__tilt{animation:none;opacity:0;scale:.5;transition:opacity .25s ease,scale .25s ease;will-change:transform,opacity;backface-visibility:hidden}
   .page-home .frame .sticker.is-on{visibility:visible;pointer-events:auto;transition-delay:0s}
-  .page-home .frame .sticker.is-on .sticker__tilt{opacity:1;scale:1;animation:sticker-in .55s cubic-bezier(.2,.9,.3,1.3) both}
+  .page-home .frame .sticker.is-on .sticker__tilt{opacity:1;scale:1;animation:sticker-popin .6s cubic-bezier(.34,1.56,.64,1) both}
   .page-home .hero__tools-hint{display:none}
   /* 小色盤＋T 放進虛線框裡的左下角（site.js 在手機把它移進框） */
   .page-home .frame .hero__tools{position:absolute;left:14px;bottom:14px;z-index:2;margin:0}
@@ -2791,16 +2791,23 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
   .page-home .hero>.wrap{flex:1;display:flex;flex-direction:column}
   .page-home .frame{flex:1;justify-content:center;padding-top:calc(var(--jade-sys-spacing-4) + 24px);padding-bottom:calc(var(--jade-sys-spacing-8) + 100px)} /* 下方留給貼紙壓進來的空間，矮手機上貼紙也不會蓋到按鈕 */
 }
-@keyframes sticker-in{from{opacity:0;scale:.3;rotate:calc(var(--mr,0deg) - 24deg)}}
+/* 彈出：從小、偏轉的角度彈大一點再回到原本大小和傾斜角度 */
+@keyframes sticker-popin{0%{opacity:0;scale:.3;rotate:calc(var(--mr,0deg) - 18deg)}60%{opacity:1;scale:1.1;rotate:calc(var(--mr,0deg) + 4deg)}100%{opacity:1;scale:1;rotate:var(--mr,0deg)}}
 @media (max-width:900px) and (prefers-reduced-motion:reduce){.page-home .frame .sticker.is-on .sticker__tilt{animation:none}}
-/* 手機輪播貼紙：每張都微微傾斜出現（角度左右交錯，不會有正正的一張）；觸控後不會因為 hover 被轉正；出現後輕輕上下晃動 */
+/* 手機輪播貼紙：每張都微微傾斜出現（角度左右交錯，不會有正正的一張）；觸控後不會因為 hover 被轉正；彈出後左右搖擺。
+   動畫的兩層都獨立成 GPU 圖層（will-change），iPhone 上才不會因為貼紙陰影每格重畫而卡頓 */
 @media (max-width:900px){
   .page-home .frame .sticker:nth-child(4n+1){--mr:-8deg!important}
   .page-home .frame .sticker:nth-child(4n+2){--mr:7deg!important}
   .page-home .frame .sticker:nth-child(4n+3){--mr:-6deg!important}
   .page-home .frame .sticker:nth-child(4n+4){--mr:8deg!important}
   .page-home .frame .sticker:is(:hover,:focus-visible,:active) .sticker__tilt{rotate:var(--mr)}
-  .page-home .frame .sticker.is-on .sticker__float{animation:sticker-sway 1.8s ease-in-out .55s infinite alternate}
+  .page-home .frame .sticker .sticker__float{will-change:transform;backface-visibility:hidden}
+  .page-home .frame .sticker.is-on .sticker__float{animation:sticker-swing 1.6s ease-in-out .6s infinite}
 }
-@keyframes sticker-sway{from{translate:0 0;rotate:-2deg}to{translate:0 -6px;rotate:2deg}}
+/* 彈出後左右搖擺（從 0° 開始，不會一開始就跳一下） */
+@keyframes sticker-swing{0%,100%{rotate:0deg}25%{rotate:4deg}75%{rotate:-4deg}}
 @media (max-width:900px) and (prefers-reduced-motion:reduce){.page-home .frame .sticker.is-on .sticker__float{animation:none}}
+/* 首屏次要按鈕「更加認識我」：設計系統的次要按鈕（白底），跟「查看精選作品」並排、同高；手機和平板直式不顯示（只留一顆主要按鈕） */
+.page-home .hero__cta--sub{margin-left:var(--jade-sys-spacing-4);--jade-comp-secondary-button-container-height:44px;--jade-comp-secondary-button-icon-container-size:36px;--jade-comp-secondary-button-icon-size:18px;font-size:15px}
+@media (max-width:900px){.page-home .hero__cta--sub{display:none}}
