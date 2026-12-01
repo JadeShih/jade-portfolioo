@@ -2606,3 +2606,12 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
   .page-home .brands-art{margin-top:0}
   .page-home .quest__tags{display:none}
 }
+/* 手機首屏：職稱＋主標整塊往下移一點（只移它自己，虛線框、貼紙等其他元素位置不變） */
+@media (max-width:900px){
+  .page-home .hero__headline{position:relative;top:14px}
+}
+/* 手機貼紙陰影被切成直線：iPhone Safari 會把濾鏡畫出的陰影裁在圖片框內，
+   給圖片加透明內距（再用負邊距抵掉），讓圖片框本身就包含整個陰影範圍，版面位置不變 */
+@media (max-width:900px){
+  .sticker img{box-sizing:content-box;padding:12px 12px 26px;margin:-12px -12px -26px}
+}
