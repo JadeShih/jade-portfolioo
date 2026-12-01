@@ -22,7 +22,7 @@
 <meta name="description" content="Jade Shih，十年品牌平面與整合設計經驗，專長 Graphic × UI/UX × AI。">
 <link rel="stylesheet" href="jade-portfolio-ds/tokens.css?v=202611131750">
 <link rel="stylesheet" href="jade-portfolio-ds/components/bundle.css?v=202611131750">
-<link rel="stylesheet" href="site.css?v=202612012000">
+<link rel="stylesheet" href="site.css?v=202612021810">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page-home flow-waves">
@@ -63,6 +63,8 @@
           </span>
           <span class="hero__swatches" aria-hidden="true"><i style="background:var(--jade-sys-color-secondary)"></i><i style="background:var(--jade-sys-color-tertiary)"></i><i style="background:var(--jade-sys-color-coral)"></i><i style="background:var(--jade-sys-color-yellow)"></i></span>
         </h1>
+        <!-- 主要行動：直接捲到精選作品 -->
+        <a class="jade-primary-button hero__cta" href="#work"><span>查看精選作品</span><span class="jade-primary-button__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
       </div>
     </div>
     <!-- 手機版：框下方左側的色票＋文字工具（舊版首頁的裝飾；桌機隱藏） -->
@@ -74,11 +76,10 @@
   <nav class="stickers" id="stickerNav" aria-label="快速前往">
     <div class="stickers__track">
       <a class="sticker" href="about.html" style="--i:3;--r:12deg;--cx:12%;--cy:21%;--fd:-.4s;--ox:-14px;--oy:10px;--sr:-7deg;--z:1;--n:0;--mr:10deg" aria-label="10 年工作資歷：前往 About"><span class="sticker__float"><span class="sticker__tilt"><picture><source media="(max-width:900px)" srcset="public/sticker-experience-m.png" width="739" height="514"><img src="public/sticker-experience.svg" width="237" height="162" alt="" draggable="false"></picture></span></span></a>
-      <a class="sticker" href="#brands" style="--i:2;--r:9deg;--cx:50%;--cy:90%;--fd:-1.2s;--ox:0px;--oy:0px;--sr:8deg;--z:3;--n:1;--mr:-5deg" aria-label="50+ 合作品牌：前往合作品牌"><span class="sticker__float"><span class="sticker__tilt"><picture><source media="(max-width:900px)" srcset="public/sticker-co-brands-m.png" width="739" height="514"><img src="public/sticker-co-brands.svg" width="237" height="162" alt="" draggable="false"></picture></span></span></a>
-      <a class="sticker" href="works.html" style="--i:0;--r:-5deg;--cx:84.5%;--cy:22.5%;--fd:-2.1s;--ox:18px;--oy:14px;--sr:6deg;--z:1;--n:2;--mr:8deg" aria-label="400+ 專案經歷：前往 Works"><span class="sticker__float"><span class="sticker__tilt"><picture><source media="(max-width:900px)" srcset="public/sticker-project-m.png" width="739" height="514"><img src="public/sticker-project.svg" width="237" height="162" alt="" draggable="false"></picture></span></span></a>
-      <a class="sticker" href="playground.html" style="--i:4;--r:-11deg;--cx:11.8%;--cy:81%;--fd:-3.3s;--ox:6px;--oy:-22px;--sr:4deg;--z:2;--n:3;--mr:-7deg" aria-label="AI Quest：前往 Playground"><span class="sticker__float"><span class="sticker__tilt"><picture><source media="(max-width:900px)" srcset="public/sticker-ai-m.png" width="739" height="514"><img src="public/sticker-ai.svg" width="237" height="162" alt="" draggable="false"></picture></span></span></a>
-      <a class="sticker" href="contact.html" style="--i:1;--r:-11deg;--cx:87.6%;--cy:81%;--fd:-4s;--ox:-6px;--oy:18px;--sr:-3deg;--z:1;--n:4;--mr:6deg" aria-label="Open for work：前往 Contact"><span class="sticker__float"><span class="sticker__tilt"><picture><source media="(max-width:900px)" srcset="public/sticker-contact-m.png" width="739" height="514"><img src="public/sticker-contact.svg" width="237" height="162" alt="" draggable="false"></picture></span></span></a>
-      <!-- 桌機提示：像 Figma 協作者游標指著右上的貼紙，告訴訪客貼紙可以點；碰過任一張貼紙就收起（site.js 加 .is-hinted） -->
+      <a class="sticker" href="#brands" style="--i:2;--r:7deg;--cx:86.5%;--cy:82%;--fd:-1.2s;--ox:0px;--oy:0px;--sr:8deg;--z:3;--n:1;--mr:-5deg" aria-label="50+ 合作品牌：前往合作品牌"><span class="sticker__float"><span class="sticker__tilt"><picture><source media="(max-width:900px)" srcset="public/sticker-co-brands-m.png" width="739" height="514"><img src="public/sticker-co-brands.svg" width="237" height="162" alt="" draggable="false"></picture></span></span></a>
+      <a class="sticker" href="works.html" style="--i:0;--r:-5deg;--cx:12%;--cy:48%;--fd:-2.1s;--ox:18px;--oy:14px;--sr:6deg;--z:1;--n:2;--mr:8deg" aria-label="400+ 專案經歷：前往 Works"><span class="sticker__float"><span class="sticker__tilt"><picture><source media="(max-width:900px)" srcset="public/sticker-project-m.png" width="739" height="514"><img src="public/sticker-project.svg" width="237" height="162" alt="" draggable="false"></picture></span></span></a>
+      <a class="sticker" href="playground.html" style="--i:1;--r:-11deg;--cx:88%;--cy:54%;--fd:-3.3s;--ox:6px;--oy:-22px;--sr:4deg;--z:2;--n:3;--mr:-7deg" aria-label="AI Quest：前往 Playground"><span class="sticker__float"><span class="sticker__tilt"><picture><source media="(max-width:900px)" srcset="public/sticker-ai-m.png" width="739" height="514"><img src="public/sticker-ai.svg" width="237" height="162" alt="" draggable="false"></picture></span></span></a>
+      <!-- 桌機提示：像 Figma 協作者游標指著右側的 AI 貼紙，告訴訪客貼紙可以點；碰過任一張貼紙就收起（site.js 加 .is-hinted） -->
       <span class="sticker-hint" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 3 L34 18 L20 21 L13 34 Z"/></svg><span class="sticker-hint__tag">點貼紙探索</span></span>
     </div>
   </nav>

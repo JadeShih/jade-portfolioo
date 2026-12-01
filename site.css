@@ -156,7 +156,7 @@ main .jade-primary-button:focus-visible,main .jade-secondary-button:not(.jade-se
 /* 桌機「點貼紙探索」提示：協作者游標（同 YOU 游標造型、左右鏡像）指著右上「400+」貼紙的左下角；散開後才出現，碰過任一張貼紙就收起 */
 .sticker-hint{display:none}
 @media (min-width:901px){
-  .sticker-hint{display:block;position:absolute;left:calc(84.5% - var(--sw) * .4);top:calc(22.5% + var(--sw) * .24);z-index:4;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s var(--ease)}
+  .sticker-hint{display:block;position:absolute;left:calc(88% - var(--sw) * .4);top:calc(54% + var(--sw) * .24);z-index:4;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s var(--ease)}
   .is-scattered .sticker-hint{opacity:1;transition-delay:1.4s}
   .stickers.is-hinted .sticker-hint{opacity:0;transition-delay:0s}
   .sticker-hint svg{position:absolute;left:-28px;top:-2px;width:32px;height:32px;overflow:visible;transform:scaleX(-1);filter:drop-shadow(0 6px 6px var(--kc-shadow))}
@@ -582,7 +582,7 @@ html,body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.ct-hero__st,.ct-status__label span{animation:none}}
 
 /* 聯絡頁狀態圖：Jade 的像素貼紙，白色模切邊、輕微漂浮 */
-.ct-status-art{width:min(100%,440px);margin-top:var(--jade-sys-spacing-12);transform:rotate(-3deg)}
+.ct-status-art{width:min(100%,320px);margin-top:var(--jade-sys-spacing-12);transform:rotate(-3deg)}
 .ct-status-art img{display:block;width:100%;height:auto;user-select:none;animation:float 5s ease-in-out infinite alternate;
   filter:drop-shadow(3px 0 0 var(--kc)) drop-shadow(-3px 0 0 var(--kc)) drop-shadow(0 3px 0 var(--kc)) drop-shadow(0 -3px 0 var(--kc)) drop-shadow(0 12px 12px var(--kc-shadow))}
 @media (prefers-reduced-motion:reduce){.ct-status-art img{animation:none}}
@@ -2561,7 +2561,7 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
   .ct-main>.ct-grid{display:flex;flex-direction:column;align-items:flex-start;gap:0}
   .ct-info{display:contents}
   .ct-form{order:1;align-self:stretch;margin-top:var(--jade-sys-spacing-12)}
-  .ct-status-art{order:2;align-self:center;width:min(100%,340px);margin-top:var(--jade-sys-spacing-12)}
+  .ct-status-art{order:2;align-self:center;width:min(100%,260px);margin-top:var(--jade-sys-spacing-12)}
 }
 /* Contact 表單欄位：外框改成設計系統的墨色 2px（原本淡紫 1.5px 對比只有 1.7:1，WCAG 要求欄位外框至少 3:1）；被隱藏的預算欄不佔位 */
 .ct-field input,.ct-field select,.ct-field textarea{border:2px solid var(--jade-sys-color-outline)}
@@ -2760,3 +2760,9 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
   .wk-grid.pg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wk-grid.pg-grid>*{grid-column:auto}
 }
+/* 首頁主標下方的主要按鈕：查看精選作品（點了平滑捲到 #work） */
+.page-home .hero__cta{position:relative;z-index:3;margin-top:var(--jade-sys-spacing-8);animation:up .6s var(--ease) .5s both}
+@media (prefers-reduced-motion:reduce){.page-home .hero__cta{animation:none}}
+/* 矮一點的桌機螢幕（例如 1280×720）：按鈕上距縮小一點 */
+@media (min-width:901px) and (max-height:820px){.page-home .hero__cta{margin-top:var(--jade-sys-spacing-4)}}
+.wk-cta-card[hidden]{display:none}

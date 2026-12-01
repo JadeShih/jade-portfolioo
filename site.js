@@ -230,6 +230,8 @@
     var vis=cards.filter(function(c){return !c.hidden}),clip=curK==='all'&&!expanded&&mob.matches&&vis.length>LIMIT;
     vis.forEach(function(c,i){c.classList.toggle('is-extra',clip&&i>=LIMIT)});
     if(more){more.hidden=!clip;if(clip)more.querySelector('span').textContent='看全部 '+vis.length+' 件作品'}
+    /* 手機還沒按「看全部」時先不出現聯絡卡：避免兩顆按鈕疊在一起；展開後它會出現在全部作品的最後 */
+    if(cta)cta.hidden=clip;
     if(cta&&grid){var cols=getComputedStyle(grid).gridTemplateColumns.split(' ').length;
       /* 桌機底層 24 欄、一般卡佔 8 欄；「全部」時精選 6 件剛好排滿前 4 排（96 格），其餘照一般卡算 */
       if(cols===24){var nn=clip?LIMIT:vis.length,units=grid.classList.contains('is-feat-layout')?96+(nn-6)*8:nn*8,r24=units%24;cta.style.gridColumn=r24?'span '+(24-r24):'1 / -1';return}
