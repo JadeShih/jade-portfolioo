@@ -2593,3 +2593,16 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
   .page-home .ruler{background-image:repeating-linear-gradient(90deg,var(--jade-sys-color-secondary) 0 1.5px,transparent 1.5px 48px),repeating-linear-gradient(90deg,var(--tick) 0 1px,transparent 1px 6px);background-size:100% 12px,100% 6px}
   .page-home .frame__size{top:-26px;padding:2px 6px;border-radius:4px;font-size:10px;line-height:14px}
 }
+/* ── 手機首頁微調 ──
+   首屏：尺規到虛線框、框頂到職稱的距離縮短；職稱跟桌機一樣放進深色膠囊加綠點
+   品牌區：標題 → 插圖 → 產業卡的間距縮短；Playground：拿掉四個標籤 */
+@media (max-width:760px){
+  .page-home .hero{padding-top:calc(var(--jade-comp-navigation-bar-container-height) + var(--jade-comp-navigation-bar-container-offset) + var(--jade-sys-spacing-16))}
+  .page-home .frame{padding-top:var(--jade-sys-spacing-4)}
+  .page-home .frame__size{top:-28px}
+  .page-home .hero__sub{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-sys-color-primary-emphasis);color:var(--jade-sys-color-on-primary-emphasis);font-size:12px;letter-spacing:.06em}
+  .page-home .hero__sub::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--jade-sys-color-secondary)}
+  .page-home #brands .sec__head{row-gap:var(--jade-sys-spacing-2);margin-bottom:var(--jade-sys-spacing-6)}
+  .page-home .brands-art{margin-top:0}
+  .page-home .quest__tags{display:none}
+}
