@@ -2637,3 +2637,8 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
 }
 /* 手機首屏不放針筆 */
 @media (max-width:900px){.page-home .hero__pen{display:none}}
+/* 首屏職稱膠囊的綠點：呼吸燈（亮暗交替＋外圈微光），手機、電腦都有；開啟「減少動態效果」時不閃 */
+@keyframes dot-breathe{0%,100%{opacity:.45;box-shadow:0 0 0 0 color-mix(in srgb,var(--jade-sys-color-secondary) 0%,transparent)}50%{opacity:1;box-shadow:0 0 0 4px color-mix(in srgb,var(--jade-sys-color-secondary) 35%,transparent)}}
+@media (prefers-reduced-motion:no-preference){
+  .page-home .hero__sub::before{animation:dot-breathe 2.2s ease-in-out infinite}
+}
