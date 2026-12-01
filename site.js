@@ -564,7 +564,7 @@
       it.style.transform='translate3d('+x.toFixed(1)+'px,0,0) scale('+s.toFixed(3)+') rotate('+r.toFixed(2)+'deg)';
       it.style.zIndex=z;it.style.opacity=o;it.style.setProperty('--a',clamp(1-Math.max(0,Math.abs(d)-.22)*2.6,0,1).toFixed(2)); // 前面那張在前後約 1/5 張的範圍內文字都是完全清楚
     });
-    var n=Math.round(p);if(n!==last&&cur){last=n;cur.textContent=String(n+1).padStart(2,'0')}
+    var n=Math.min(Math.round(p),N-2);if(n!==last&&cur){last=n;cur.textContent=String(n+1).padStart(2,'0')} // 最後的「看全部作品」資料夾不算一件，停在 06
     pop(p>N-1.1);
   }
   /* 「看全部作品」資料夾：成為目前這張時彈跳一下（電腦版看捲動進度，手機版看資料夾有沒有滑進畫面） */

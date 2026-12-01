@@ -22,7 +22,7 @@
 <meta name="description" content="Jade Shih，十年品牌平面與整合設計經驗，專長 Graphic × UI/UX × AI。">
 <link rel="stylesheet" href="jade-portfolio-ds/tokens.css?v=202611131750">
 <link rel="stylesheet" href="jade-portfolio-ds/components/bundle.css?v=202611131750">
-<link rel="stylesheet" href="site.css?v=202612021850">
+<link rel="stylesheet" href="site.css?v=202612021900">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page-home flow-waves">
@@ -68,7 +68,7 @@
       </div>
     </div>
     <!-- 手機版：框下方左側的色票＋文字工具（舊版首頁的裝飾；桌機隱藏） -->
-    <div class="hero__tools" aria-hidden="true"><span class="hero__tools-sw"><i style="background:var(--jade-sys-color-secondary)"></i><i style="background:var(--jade-sys-color-tertiary)"></i><i style="background:var(--jade-sys-color-coral)"></i><i style="background:var(--jade-sys-color-yellow)"></i></span><span class="hero__tools-t">T</span><span class="hero__tools-hint">左右滑動・點貼紙前往</span></div>
+    <div class="hero__tools" aria-hidden="true"><span class="hero__tools-sw"><i style="background:var(--jade-sys-color-secondary)"></i><i style="background:var(--jade-sys-color-tertiary)"></i><i style="background:var(--jade-sys-color-coral)"></i><i style="background:var(--jade-sys-color-yellow)"></i></span><span class="hero__tools-t">T</span><span class="hero__tools-hint">滑動探索更多</span></div>
   </div>
 
   <!-- 貼紙：桌機先疊在畫面中間（--ox/--oy 位移、--sr 角度、--z 前後），疊好就散到框的四角與下方（--cx/--cy 中心位置、--r 角度）
@@ -139,7 +139,7 @@
         <h2 class="sec__title" id="t-work">Selected Works<small>精選作品</small></h2>
       </div>
       <div class="work-intro">
-        <p class="sec__lead">不同的題目，不同的解法，持續探索設計的各種可能。</p>
+        <p class="sec__lead">品牌、包裝、商品頁——近年最具代表性的 6 件作品。</p>
       </div>
     </div>
     <div class="deck" style="--n:7">
@@ -153,6 +153,8 @@
       <li class="deck__item" data-tone="yellow" style="--i:5"><a class="deck__card" href="works/work-08-pdp.html"><span class="deck__media"><picture><source srcset="public/works/work-08-pdp/web-cover.webp" type="image/webp"><img src="public/works/work-08-pdp/web-cover.jpg" width="2400" height="1600" alt="正官庄 × Mr. Donothing 凝神99禮盒電商商品頁，多段長圖斜放展示" loading="lazy" decoding="async"></picture></span><span class="deck__info"><span class="deck__n">06</span><span class="deck__txt"><span class="deck__client">正官庄 × Mr. Donothing</span><span class="deck__title">凝神99禮盒聯名商品頁</span><span class="deck__tags">PDP 商店頁設計</span></span><span class="deck__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></a></li>
       <li class="deck__item deck__item--folder" style="--i:6"><a class="deck__folder" href="works.html" aria-label="看全部作品"><picture><img src="public/works/all-works-2.webp" width="1600" height="1214" alt="像素風資料夾：ALL WORKS +MORE，看全部作品" loading="lazy" decoding="async"></picture></a><div class="deck__fx" aria-hidden="true"><span class="fx fx--gem"><img src="public/skills/exp-deco.svg" width="191" height="185" alt="" loading="lazy" draggable="false"></span><span class="fx fx--deco"><img src="public/skills/exp-deco-1.svg" width="326" height="311" alt="" loading="lazy" draggable="false"></span><span class="fx fx--palette"><img src="public/skills/exp-deco-4.svg" width="240" height="240" alt="" loading="lazy" draggable="false"></span><span class="fx fx--arrow"><img src="public/skills/exp-deco-2.svg" width="207" height="204" alt="" loading="lazy" draggable="false"></span><span class="fx fx--diamond"><img src="public/skills/exp-deco-3.svg" width="190" height="190" alt="" loading="lazy" draggable="false"></span></div></li>
         </ol>
+        <!-- 進度：目前第幾張／共幾張（電腦版捲動疊卡用；site.js 更新 .deck__cur） -->
+        <p class="deck__count" aria-hidden="true"><b class="deck__cur">01</b> / 06</p>
         
       </div>
     </div>
@@ -268,6 +270,6 @@
 <div class="ycur" id="ycur" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 3 L34 18 L20 21 L13 34 Z"/></svg><span class="ycur__tag">YOU</span></div>
 
 
-<script src="site.js?v=202612022300"></script>
+<script src="site.js?v=202612021900"></script>
 </body>
 </html>
