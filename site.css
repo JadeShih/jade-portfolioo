@@ -2635,3 +2635,5 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
 @media (max-width:760px){
   .page-home .frame__size{top:-24px;padding:2px 6px;border-radius:4px;font-size:10px;line-height:14px}
 }
+/* 手機首屏不放針筆 */
+@media (max-width:900px){.page-home .hero__pen{display:none}}
