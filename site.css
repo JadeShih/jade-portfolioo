@@ -2484,7 +2484,8 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
 @keyframes wave-flow{to{-webkit-mask-position:calc(-1 * var(--ww)) 0;mask-position:calc(-1 * var(--ww)) 0}}
 /* 首屏底部的內容和裝飾離波浪頂端至少留 40px（電腦波浪 80px、手機 56px），波峰流過時也不會太擠 */
 .page-home .hero{padding-bottom:calc(var(--jade-sys-spacing-16) + 56px)}
-@media (max-width:760px){.flow-waves .wave{--ww:720px;--wh:56px;animation-duration:10s}}
+/* 手機：一個完整波形（一高一低）剛好等於螢幕寬，流動時畫面上永遠看得到起伏；原本 720px 寬只看得到半個，流到轉折處會像一條直線 */
+@media (max-width:760px){.flow-waves .wave{--ww:100vw;--wh:56px;animation-duration:10s}}
 @media (max-width:760px){.page-home #playground>.wrap{padding-block:64px}}
 @media (max-width:760px){.page-home .hero{padding-bottom:calc(var(--jade-sys-spacing-16) + 32px)}}
 /* 手機、平板直式：首屏不再撐滿整個螢幕高度再置中（會在色票＋T 下方多出一大塊藍底），改成內容多高就多高；
@@ -2775,7 +2776,7 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
 /* 手機、平板直式首屏：貼紙一次只出現一張，疊在虛線框右下角（壓在框角上），每 3 秒換下一張（site.js 切 .is-on）；
    框左下保留色票＋T，原本的「左右滑動」提示不需要了 */
 @media (max-width:900px){
-  .page-home .frame .stickers{position:absolute;inset:auto -8px -64px auto;z-index:3;width:clamp(150px,40vw,210px);height:auto;margin:0;overflow:visible;scroll-snap-type:none;pointer-events:none}
+  .page-home .frame .stickers{position:absolute;inset:auto -8px -40px auto;z-index:3;width:clamp(150px,40vw,210px);height:auto;margin:0;overflow:visible;scroll-snap-type:none;pointer-events:none}
   .page-home .frame .stickers__track{display:grid;width:auto;height:auto;padding:0}
   .page-home .frame .sticker{grid-area:1 / 1;width:100%;visibility:hidden;pointer-events:none;transition:visibility 0s .3s}
   .page-home .frame .sticker .sticker__tilt{animation:none;opacity:0;scale:.6;transition:opacity .3s var(--ease),scale .3s var(--ease)}
