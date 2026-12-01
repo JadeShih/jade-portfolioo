@@ -2579,11 +2579,17 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
   .page-home .hero__title .ln--word:nth-child(2)>span{display:inline-block;width:.86em;margin-left:.12em;text-align:center;color:var(--jade-sys-color-surface);
     background:linear-gradient(var(--jade-sys-color-on-surface),var(--jade-sys-color-on-surface)) 0 .0545em / 100% .859em no-repeat}
   .page-home .hero__pen{width:.68em;left:calc(50% - 2.2em);top:.4em}
-  .page-home .hero__swatches{display:flex;left:calc(50% + 1.9em);top:1.3em;gap:6px;padding:6px}
-  .page-home .hero__swatches i{width:16px;height:16px}
-  .page-home .hero__swatches::after{content:"T";position:absolute;left:calc(100% + 8px);top:50%;translate:0 -50%;display:grid;place-items:center;width:28px;height:32px;border-radius:7px;background:var(--jade-sys-color-surface-contrast);color:var(--jade-sys-color-secondary);font:400 18px/1 var(--font-brand)}
+  .page-home .hero__swatches{display:flex;left:calc(50% + 1.9em);top:1.3em;gap:4px;padding:4px}
+  .page-home .hero__swatches i{width:12px;height:12px}
+  .page-home .hero__swatches::after{content:"T";position:absolute;left:calc(100% + 8px);top:50%;translate:0 -50%;display:grid;place-items:center;width:20px;height:24px;border-radius:5px;background:var(--jade-sys-color-surface-contrast);color:var(--jade-sys-color-secondary);font:400 14px/1 var(--font-brand)}
 }
 /* 桌機「A」縮小、置中在白色正方形裡，四周留白不貼邊（字縮成 0.82 倍，往上移半個留白讓上下距離相同） */
 @media (min-width:901px){
   .page-home .hero__a{display:inline-block;position:relative;font-size:.82em;top:-.094em}
+}
+/* 首頁首屏（桌機）：背景格線、上方尺規刻度都改密一點，Size 標籤縮小，比較像 Figma 畫布 */
+@media (min-width:901px){
+  .page-home .hero{background-size:32px 32px}
+  .page-home .ruler{background-image:repeating-linear-gradient(90deg,var(--jade-sys-color-secondary) 0 1.5px,transparent 1.5px 48px),repeating-linear-gradient(90deg,var(--tick) 0 1px,transparent 1px 6px);background-size:100% 12px,100% 6px}
+  .page-home .frame__size{top:-26px;padding:2px 6px;border-radius:4px;font-size:10px;line-height:14px}
 }
