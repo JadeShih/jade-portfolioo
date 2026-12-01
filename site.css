@@ -156,7 +156,7 @@ main .jade-primary-button:focus-visible,main .jade-secondary-button:not(.jade-se
 /* 桌機「點貼紙探索」提示：協作者游標（同 YOU 游標造型、左右鏡像）指著右上「400+」貼紙的左下角；散開後才出現，碰過任一張貼紙就收起 */
 .sticker-hint{display:none}
 @media (min-width:901px){
-  .sticker-hint{display:block;position:absolute;left:calc(88% - var(--sw) * .4);top:calc(54% + var(--sw) * .24);z-index:4;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s var(--ease)}
+  .sticker-hint{display:block;position:absolute;left:calc(86.5% - var(--sw) * .5);top:calc(82% - var(--sw) * .12);z-index:4;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s var(--ease)}
   .is-scattered .sticker-hint{opacity:1;transition-delay:1.4s}
   .stickers.is-hinted .sticker-hint{opacity:0;transition-delay:0s}
   .sticker-hint svg{position:absolute;left:-28px;top:-2px;width:32px;height:32px;overflow:visible;transform:scaleX(-1);filter:drop-shadow(0 6px 6px var(--kc-shadow))}
@@ -2583,7 +2583,7 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
 @media (min-width:901px){
   .page-home .hero__sub{display:inline-flex;align-items:center;gap:10px;padding:7px 18px;border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-sys-color-primary-emphasis);color:var(--jade-sys-color-on-primary-emphasis);font-size:14px;letter-spacing:.08em}
   .page-home .hero__sub::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--jade-sys-color-secondary)}
-  .page-home .hero__title{font-size:min(9.8vw,17.5svh);line-height:.98} /* 「REMEMBER.」比原本的「DESIGNER.」寬約兩成，字級跟著縮一點，才不會碰到右側貼紙和提示 */
+  .page-home .hero__title{font-size:min(10.6vw,19.5svh);line-height:.98} /* 「REMEMBER.」約 4.35em 寬；「點貼紙探索」提示移到 50+ 貼紙左側，主標可以放大 */
   .page-home .hero__pen{width:.68em;left:calc(50% - 2.75em);top:.2em} /* 主標「DESIGN TO」半寬約 1.9em，針筆放在它左邊 */
   .page-home .hero__swatches{display:flex;left:calc(50% + 2.05em);top:.42em;gap:4px;padding:4px} /* 「DESIGN TO」半寬約 1.9em，色票接在「TO」右邊（第二行「REMEMBER.」比較寬，放旁邊會碰到右側貼紙） */
   .page-home .hero__swatches i{width:12px;height:12px}
