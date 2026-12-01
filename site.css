@@ -2754,3 +2754,9 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
   .wk-grid .wk-card.jade-project-card{gap:16px;padding:16px 12px 24px}
   .wk-grid .wk-card .jade-project-card__title{font-size:22px}
 }
+/* Playground：只有兩件作品，維持彩色卡片（不套作品頁的灰藍靜止底），並排成兩欄等寬填滿一整排 */
+.wk-grid.pg-grid .wk-card{--jade-comp-project-card-container-color:var(--tone)}
+@media (min-width:761px){
+  .wk-grid.pg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wk-grid.pg-grid>*{grid-column:auto}
+}
