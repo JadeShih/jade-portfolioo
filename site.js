@@ -254,6 +254,11 @@
     try{var u=new URL(location.href);if(all)u.searchParams.delete('cat');else u.searchParams.set('cat',k);history.replaceState(history.state,'',u)}catch(e){}
   }
   btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-filter'),true)})});
+  /* 手機分類列一排左右滑：還有內容在畫面外的那一側淡出提示；點了某個分類就把它捲進畫面 */
+  function fade(){var max=bar.scrollWidth-bar.clientWidth;bar.classList.toggle('can-l',bar.scrollLeft>4);bar.classList.toggle('can-r',max-bar.scrollLeft>4)}
+  bar.addEventListener('scroll',fade,{passive:true});window.addEventListener('resize',fade);
+  btns.forEach(function(b){b.addEventListener('click',function(){if(bar.scrollWidth>bar.clientWidth&&b.scrollIntoView)b.scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'})})});
+  setTimeout(fade,0);
   var q='';try{q=new URL(location.href).searchParams.get('cat')||''}catch(e){}
   apply(alias[q]||q||'all',true);
 })();

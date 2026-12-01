@@ -2099,6 +2099,10 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
   .wk-filters{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin-inline:calc(-1 * var(--gutter,24px));padding:4px var(--gutter,24px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .wk-filters::-webkit-scrollbar{display:none}
   .wk-filter{flex:0 0 auto;white-space:nowrap}
+  /* 還能往右（或往左）滑時，那一側淡出，提示後面還有分類；滑到底就不淡出（site.js 切換 .can-l / .can-r） */
+  .wk-filters{--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
+  .wk-filters.can-l{--fl:40px}
+  .wk-filters.can-r{--fr:56px}
   /* 選單按鈕：像素感 */
   .navmenu__link{transform:none;box-shadow:none;border-radius:0;
     clip-path:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
