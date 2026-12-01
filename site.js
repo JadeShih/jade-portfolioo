@@ -41,13 +41,28 @@
   document.querySelectorAll('.sec__title').forEach(function(h){h.addEventListener('animationend',function(){h.classList.remove('is-arriving')})});
 })();
 
-/* 首頁貼紙：手機、平板直式（≤900px）移進虛線框、排在標題下方；變寬時放回原位（框外、相對整個首屏定位） */
+/* 首頁貼紙：手機、平板直式（≤900px）移進虛線框（小色盤＋T 也一起移進框的左下角）；變寬時放回原位（框外、相對整個首屏定位） */
 (function(){
   var nav=document.querySelector('.page-home .stickers'),frame=document.getElementById('heroFrame');
   if(!nav||!frame||!window.matchMedia)return;
-  var home=nav.parentNode,next=nav.nextSibling,mq=matchMedia('(max-width:900px)');
-  function place(){if(mq.matches){if(nav.parentNode!==frame)frame.appendChild(nav)}else if(nav.parentNode!==home)home.insertBefore(nav,next)}
+  var home=nav.parentNode,next=nav.nextSibling,mq=matchMedia('(max-width:900px)'),tools=document.querySelector('.page-home .hero__tools'),tHome=tools&&tools.parentNode,tNext=tools&&tools.nextSibling;
+  function place(){if(mq.matches){if(nav.parentNode!==frame)frame.appendChild(nav);if(tools&&tools.parentNode!==frame)frame.appendChild(tools)}else{if(nav.parentNode!==home)home.insertBefore(nav,next);if(tools&&tools.parentNode!==tHome)tHome.insertBefore(tools,tNext)}}
   place();if(mq.addEventListener)mq.addEventListener('change',place);
+})();
+/* 首頁手機、平板直式：貼紙疊在虛線框右下角，一次只出現一張、每 3 秒換下一張；點了照常前往該頁
+   （捲出畫面或切到別的分頁就暫停；減少動態偏好時固定顯示第一張；看不到的那幾張不能點、鍵盤也跳過） */
+(function(){
+  var nav=document.getElementById('stickerNav');if(!nav||!document.body.classList.contains('page-home'))return;
+  var list=[].slice.call(nav.querySelectorAll('.sticker'));if(list.length<2)return;
+  var mq=matchMedia('(max-width:900px)'),calm=matchMedia('(prefers-reduced-motion:reduce)'),cur=0,timer=null,seen=true;
+  function show(n){cur=n;list.forEach(function(s,k){var on=k===n;s.classList.toggle('is-on',on);s.tabIndex=on?0:-1;s.setAttribute('aria-hidden',on?'false':'true')})}
+  function sync(){var run=mq.matches&&!calm.matches&&seen&&!document.hidden;
+    if(run&&!timer)timer=setInterval(function(){show((cur+1)%list.length)},3000);else if(!run&&timer){clearInterval(timer);timer=null}}
+  function setup(){if(mq.matches)show(cur);else list.forEach(function(s){s.classList.remove('is-on');s.removeAttribute('tabindex');s.removeAttribute('aria-hidden')});sync()}
+  document.addEventListener('visibilitychange',sync);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;sync()}).observe(nav);
+  [mq,calm].forEach(function(q){q.addEventListener?q.addEventListener('change',setup):q.addListener(setup)});
+  setup();
 })();
 /* 首頁手機：橫向滑動列下方加位置圓點，滑動時標出目前那張（只在 ≤760px 顯示，圓點只是提示、不能點） */
 (function(){
