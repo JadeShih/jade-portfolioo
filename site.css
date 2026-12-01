@@ -2668,3 +2668,16 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
 }
 @keyframes fp-zoom{from{opacity:0;scale:.85}}
 @media (prefers-reduced-motion:reduce){.fp.is-picked .fp__card.is-sel,.fp.is-picked::before{animation:none}}
+/* 作品頁：第 1 件精選做成大卡，讓整頁有主次（桌機 3 欄時佔 2×2，平板 2 欄時橫跨整排，手機維持一般卡） */
+@media (min-width:761px){
+  .wk-grid .wk-card.is-lead{grid-column:span 2}
+  .wk-grid .wk-card.is-lead .jade-project-card__index{font-size:40px}
+  .wk-grid .wk-card.is-lead .jade-project-card__label{font-size:17px;line-height:24px}
+  .wk-grid .wk-card.is-lead .jade-project-card__title{font-size:clamp(28px,2.6vw,36px)}
+  .wk-grid .wk-card.is-lead .jade-project-card__tags{font-size:16px;line-height:24px}
+}
+@media (min-width:1101px){
+  .wk-grid .wk-card.is-lead{grid-row:span 2}
+  .wk-grid .wk-card.is-lead .jade-project-card__media{flex:1 1 0;min-height:0;aspect-ratio:auto}
+}
+@media (min-width:761px) and (max-width:1100px){.wk-grid .wk-card.is-lead .jade-project-card__media{aspect-ratio:2 / 1}}
