@@ -2762,9 +2762,13 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
 }
 /* 首頁主標下方的主要按鈕：查看精選作品（點了平滑捲到 #work） */
 .page-home .hero__cta{position:relative;z-index:3;margin-top:var(--jade-sys-spacing-8);animation:up .6s var(--ease) .5s both}
+/* 首屏按鈕比內文按鈕小一號（48→44px），白色模切邊也跟著變細 */
+.page-home .hero__cta{--jade-comp-primary-button-container-height:44px;--jade-comp-primary-button-container-padding-leading:20px;--jade-comp-primary-button-container-gap:12px;--jade-comp-primary-button-icon-container-size:36px;--jade-comp-primary-button-icon-size:18px;font-size:15px;--kc-ring:0 0 0 2px var(--jade-sys-color-outline),0 0 0 6.5px var(--kc),0 10px 18px -6px var(--kc-shadow)}
 @media (prefers-reduced-motion:reduce){.page-home .hero__cta{animation:none}}
 /* 手機：查看精選作品按鈕縮小一號（只改這顆按鈕的元件尺寸變數） */
-@media (max-width:760px){.page-home .hero__cta{--jade-comp-primary-button-container-height:40px;--jade-comp-primary-button-container-padding-leading:18px;--jade-comp-primary-button-container-padding-trailing:4px;--jade-comp-primary-button-container-gap:10px;--jade-comp-primary-button-icon-container-size:32px;--jade-comp-primary-button-icon-size:16px;font-size:14px;margin-top:var(--jade-sys-spacing-6)}}
+@media (max-width:760px){.page-home .hero__cta{--jade-comp-primary-button-container-height:40px;--jade-comp-primary-button-container-padding-leading:18px;--jade-comp-primary-button-container-padding-trailing:4px;--jade-comp-primary-button-container-gap:10px;--jade-comp-primary-button-icon-container-size:32px;--jade-comp-primary-button-icon-size:16px;font-size:14px;margin-top:var(--jade-sys-spacing-6);
+  /* 按鈕變小，白色模切邊跟著等比例變細（8px→6px、深色外框 2.5px→2px） */
+  --kc-ring:0 0 0 2px var(--jade-sys-color-outline),0 0 0 6px var(--kc),0 10px 16px -6px var(--kc-shadow)}}
 /* 矮一點的桌機螢幕（例如 1280×720）：按鈕上距縮小一點 */
 @media (min-width:901px) and (max-height:820px){.page-home .hero__cta{margin-top:var(--jade-sys-spacing-4)}}
 .wk-cta-card[hidden]{display:none}
