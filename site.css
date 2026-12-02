@@ -2474,8 +2474,8 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
 .jade-navigation-bar__brand svg{animation:brand-spin 8s linear infinite}
 @media (prefers-reduced-motion:reduce){.jade-navigation-bar__brand svg{animation:none}}
 /* 首頁、About、Works、Playground、Let’s talk 頁（body 有 flow-waves）所有色塊上緣的波浪：一直往左流動像水流。波浪用遮罩切出形狀（遮罩是左右可接續的波形，往左移），顏色沿用各自的 color（區塊底色）；
-   電腦 80px、手機 56px 高，起伏比原本明顯一些。各條波浪錯開起點，不會長得一模一樣 */
-.flow-waves .wave{--ww:1440px;--wh:80px;height:var(--wh);background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50 C 240 0, 480 0, 720 50 S 1200 100, 1440 50 V100 H0 Z'/%3E%3C/svg%3E") 0 0/var(--ww) 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50 C 240 0, 480 0, 720 50 S 1200 100, 1440 50 V100 H0 Z'/%3E%3C/svg%3E") 0 0/var(--ww) 100% repeat-x;right:auto;width:calc(100% + var(--ww));will-change:transform;animation:wave-flow 14s linear infinite}
+   電腦 60px、手機 44px 高（原本 80／56，起伏調小一點）。各條波浪錯開起點，不會長得一模一樣 */
+.flow-waves .wave{--ww:1440px;--wh:60px;height:var(--wh);background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50 C 240 0, 480 0, 720 50 S 1200 100, 1440 50 V100 H0 Z'/%3E%3C/svg%3E") 0 0/var(--ww) 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50 C 240 0, 480 0, 720 50 S 1200 100, 1440 50 V100 H0 Z'/%3E%3C/svg%3E") 0 0/var(--ww) 100% repeat-x;right:auto;width:calc(100% + var(--ww));will-change:transform;animation:wave-flow 14s linear infinite}
 .flow-waves .wave svg{display:none}
 /* 精選作品、Playground 是藍底方格線：波浪也畫格線，從波浪底部（區塊上緣）往上排才對得齊；方格線不跟著流動 */
 .page-home #work.sec>.wave,.page-home #playground.sec>.wave{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;background-position:0 100%;animation-name:wave-flow-grid}
@@ -2488,7 +2488,7 @@ html.navmenu-lock,html.navmenu-lock body{overflow:hidden}
 /* 首屏底部的內容和裝飾離波浪頂端至少留 40px（電腦波浪 80px、手機 56px），波峰流過時也不會太擠 */
 .page-home .hero{padding-bottom:calc(var(--jade-sys-spacing-16) + 56px)}
 /* 手機：一個完整波形（一高一低）剛好等於螢幕寬，流動時畫面上永遠看得到起伏；原本 720px 寬只看得到半個，流到轉折處會像一條直線 */
-@media (max-width:760px){.flow-waves .wave{--ww:100vw;--wh:56px;animation-duration:10s}}
+@media (max-width:760px){.flow-waves .wave{--ww:100vw;--wh:44px;animation-duration:10s}}
 @media (max-width:760px){.page-home #playground>.wrap{padding-block:64px}}
 @media (max-width:760px){.page-home .hero{padding-bottom:calc(var(--jade-sys-spacing-16) + 32px)}}
 /* 手機、平板直式：首屏不再撐滿整個螢幕高度再置中（會在色票＋T 下方多出一大塊藍底），改成內容多高就多高；
@@ -2813,3 +2813,50 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
 /* 首屏次要按鈕「更加認識我」：設計系統的次要按鈕（白底），跟「查看精選作品」並排、同高；手機和平板直式不顯示（只留一顆主要按鈕） */
 .page-home .hero__cta--sub{margin-left:var(--jade-sys-spacing-4);--jade-comp-secondary-button-container-height:40px;--jade-comp-secondary-button-icon-container-size:32px;--jade-comp-secondary-button-icon-size:16px;font-size:14px}
 @media (max-width:900px){.page-home .hero__cta--sub{display:none}}
+/* 首頁首屏（桌機）：色票＋T 從「TO」右邊移到虛線框左下角（跟手機一樣用 .hero__tools）；
+   針筆從「DESIGN」左邊移到「TO」右上方，筆尖朝右上、曲線壓在「TO」上方 */
+@media (min-width:901px){
+  .page-home .hero__swatches{display:none}
+  .page-home .frame .hero__tools{display:flex;align-items:center;gap:8px;position:absolute;left:20px;bottom:20px;z-index:2;margin:0;animation:fade .5s var(--ease) .6s both}
+  .page-home .hero__tools-sw{display:flex;gap:4px;padding:4px;border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-sys-color-surface-contrast)}
+  .page-home .hero__tools-sw i{width:12px;height:12px;border-radius:50%;border:2px solid var(--jade-sys-color-on-surface-contrast)}
+  .page-home .hero__tools-t{display:grid;place-items:center;width:20px;height:24px;border-radius:5px;background:var(--jade-sys-color-surface-contrast);color:var(--jade-sys-color-secondary);font:400 14px/1 var(--font-brand)}
+  .page-home .hero__tools-hint{display:none}
+  .page-home .hero__pen{left:calc(50% + 2.6em);top:-.36em}
+}
+@media (min-width:901px) and (prefers-reduced-motion:reduce){.page-home .frame .hero__tools{animation:none}}
+/* 舊版 Safari／iPad（iPadOS 16.1 以前）不支援 color-mix()：整條宣告會失效，造成藍底格線、按鈕白框、貼紙白邊與陰影都不見。
+   這裡改用算好的 rgba 當備援（顏色＝同一組 token：on-surface 白 #FFF、outline #16143A、on-surface-contrast #F4F2FC、secondary #C2FF0A）；新瀏覽器不受影響 */
+@supports not (color:color-mix(in srgb,red 50%,blue)){
+  :root{--kc-shadow:rgba(22,20,58,.38)}
+  .hero,.ab-hero,.wk-hero,.ct-hero,.cs-hero,#work.sec,#playground.sec{--line:rgba(255,255,255,.09);--tick:rgba(255,255,255,.45)}
+  .jade-project-card__media{background:rgba(22,20,58,.88)}
+  .wk-card .jade-project-card__media{background:rgba(255,255,255,.55)}
+  .foot__base{border-top-color:rgba(244,242,252,.2)}
+  @keyframes dot-breathe{0%,100%{opacity:.45;box-shadow:0 0 0 0 rgba(194,255,10,0)}50%{opacity:1;box-shadow:0 0 0 4px rgba(194,255,10,.35)}}
+}
+/* 首頁 About 區塊：「Brand × UI/UX」標籤在 1330px 以下（iPad 橫式等）照片貼齊畫面左邊時，原本往外推 28px 會被切到，改成貼齊照片左緣 */
+@media (min-width:901px) and (max-width:1330px){.about__tag{left:0}}
+/* About 頁：工作經歷最後一條線離下方藍色波浪遠一點；藍色 Skills 區塊上方留白收小一點 */
+@media (min-width:761px){
+  .road>.wrap{padding-bottom:var(--jade-sys-spacing-32)}
+  .ab-skills>.wrap{padding-top:var(--jade-sys-spacing-16)}
+}
+/* 首頁首屏（桌機）：職稱膠囊↔主標、主標↔兩顆按鈕的距離加大一點（24→36px、32→44px；矮螢幕 16→28px） */
+@media (min-width:901px){
+  .page-home .hero__sub{margin-bottom:36px}
+  .page-home .hero__cta{margin-top:44px}
+}
+@media (min-width:901px) and (max-height:820px){.page-home .hero__cta{margin-top:28px}}
+/* 首頁首屏虛線框：改成「行進中的虛線」（像設計軟體的選取框），虛線沿著框順時針一直往前走；框上的綠色控制點（.frame__handle）不動。
+   原本的 dashed 邊框改透明保留寬度（版面不變），虛線改用四條重複漸層畫在 ::before，移動背景位置做出前進感 */
+.page-home .frame{border-color:transparent}
+.page-home .frame::before{content:"";position:absolute;inset:-2px;pointer-events:none;
+  background:
+    linear-gradient(90deg,var(--jade-sys-color-secondary) 50%,transparent 0) 0 0/12px 2px repeat-x,
+    linear-gradient(180deg,var(--jade-sys-color-secondary) 50%,transparent 0) 100% 0/2px 12px repeat-y,
+    linear-gradient(90deg,var(--jade-sys-color-secondary) 50%,transparent 0) 0 100%/12px 2px repeat-x,
+    linear-gradient(180deg,var(--jade-sys-color-secondary) 50%,transparent 0) 0 0/2px 12px repeat-y;
+  animation:frame-march .8s linear infinite}
+@keyframes frame-march{to{background-position:12px 0,100% 12px,-12px 100%,0 -12px}}
+@media (prefers-reduced-motion:reduce){.page-home .frame::before{animation:none}}
