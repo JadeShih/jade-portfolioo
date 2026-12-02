@@ -2844,7 +2844,7 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
 }
 /* 首頁首屏（桌機）：職稱膠囊↔主標、主標↔兩顆按鈕的距離加大一點（24→36px、32→44px；矮螢幕 16→28px） */
 @media (min-width:901px){
-  .page-home .hero__sub{margin-bottom:36px}
+  .page-home .hero__sub{margin-bottom:28px}
   .page-home .hero__cta{margin-top:44px}
 }
 @media (min-width:901px) and (max-height:820px){.page-home .hero__cta{margin-top:28px}}
@@ -2860,3 +2860,107 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
   animation:frame-march .8s linear infinite}
 @keyframes frame-march{to{background-position:12px 0,100% 12px,-12px 100%,0 -12px}}
 @media (prefers-reduced-motion:reduce){.page-home .frame::before{animation:none}}
+/* 首屏兩顆按鈕（桌機）再大一點點：高 40→42px、字 14→15px、箭頭圓 32→34px */
+@media (min-width:901px){
+  .page-home .hero__cta{--jade-comp-primary-button-container-height:42px;--jade-comp-primary-button-container-padding-leading:20px;--jade-comp-primary-button-icon-container-size:34px;--jade-comp-primary-button-icon-size:17px;font-size:15px}
+  .page-home .hero__cta--sub{--jade-comp-secondary-button-container-height:42px;--jade-comp-secondary-button-icon-container-size:34px;--jade-comp-secondary-button-icon-size:17px;font-size:15px}
+}
+/* ── Contact：專案需求詢價表單（四個區塊、標籤式複選、依服務類型出現的補充欄位） ── */
+.ct-form [hidden]{display:none!important}
+.ct-form{padding:var(--jade-sys-spacing-12) var(--jade-sys-spacing-12) var(--jade-sys-spacing-8)}
+.ct-form__title{margin-bottom:var(--jade-sys-spacing-4)}
+.ct-form__lead{margin:0 0 var(--jade-sys-spacing-8);max-width:40em;font:500 15px/1.7 var(--font-plain),"Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface-variant)}
+.ct-form__lead i,.ct-choice legend i{font-style:normal;color:var(--jade-ref-palette-error40)}
+fieldset.ct-sec,fieldset.ct-choice{min-width:0;margin:0;padding:0;border:0}
+/* 區塊：上方墨色線分隔、區塊之間大留白；區塊編號是墨底萊姆綠字的膠囊 */
+.ct-sec{padding-top:var(--jade-sys-spacing-8)!important;margin-top:var(--jade-sys-spacing-12)!important;border-top:2px solid var(--jade-sys-color-outline)!important}
+.ct-form__lead+.ct-sec{margin-top:0!important}
+.ct-sec__head{display:flex;align-items:center;gap:14px;float:left;width:100%;margin:0 0 var(--jade-sys-spacing-6);padding:0}
+.ct-sec__head+*{clear:both}
+.ct-sec__no{flex:none;display:grid;place-items:center;min-width:56px;height:44px;padding:0 12px;border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-sys-color-surface-contrast);color:var(--jade-sys-color-secondary);font:400 24px/1 var(--font-brand);letter-spacing:.04em}
+.ct-sec__t{display:flex;flex-direction:column;gap:2px;font:900 20px/1.3 "Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface)}
+.ct-sec__t small{font:600 12px/1 var(--font-plain);letter-spacing:.14em;text-transform:uppercase;color:var(--jade-sys-color-primary)}
+.ct-sec .ct-field{margin-bottom:var(--jade-sys-spacing-6)}
+.ct-sec .ct-row{column-gap:var(--jade-sys-spacing-6)}
+.ct-row--choice{align-items:start}
+/* 複選／單選標籤：原生 checkbox、radio 藏起來但保留鍵盤操作，選到時變墨底萊姆綠字 */
+.ct-choice legend{float:left;width:100%;padding:0;margin-bottom:6px;font:600 14px/1.4 var(--font-plain),"Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface)}
+.ct-choice legend+*{clear:both}
+.ct-help{margin:0;font:500 13px/1.5 var(--font-plain),"Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface-variant)}
+.ct-choice .ct-help{margin-bottom:10px}
+.ct-chips{display:flex;flex-wrap:wrap;gap:10px}
+.ct-chip{position:relative;display:inline-flex;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ct-chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ct-chip span{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 16px;border:2px solid var(--jade-sys-color-outline);border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-ref-palette-neutral100);color:var(--jade-sys-color-on-surface);font:600 14px/1.3 var(--font-plain),"Noto Sans TC",sans-serif;transition:background-color 160ms var(--ease),color 160ms var(--ease),transform 160ms var(--ease)}
+.ct-chip input:checked+span{background:var(--jade-sys-color-surface-contrast);color:var(--jade-sys-color-secondary)}
+.ct-chip input[type="checkbox"]:checked+span::before{content:"✓";font-weight:700}
+.ct-chip input:focus-visible+span{outline:3px solid var(--jade-sys-color-primary);outline-offset:2px}
+.ct-chip:active span{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.ct-chip:hover input:not(:checked)+span{background:var(--jade-sys-color-surface)}}
+.ct-chip--alt span{border-style:dashed}
+.ct-choice.is-invalid .ct-chip span{border-color:var(--jade-ref-palette-error40)}
+.ct-choice .ct-err{margin-top:8px}
+/* 依服務類型出現的補充區：淺紫底圓角框，出現時淡入 */
+.ct-cond{margin:0 0 var(--jade-sys-spacing-6);padding:var(--jade-sys-spacing-6) var(--jade-sys-spacing-6) 0;border-radius:var(--jade-sys-shape-corner-large);background:var(--jade-sys-color-surface);animation:fade .3s var(--ease) both}
+.ct-cond__t{margin:0 0 var(--jade-sys-spacing-4);font:700 14px/1.4 var(--font-plain),"Noto Sans TC",sans-serif;color:var(--jade-sys-color-primary)}
+.ct-cond__t::before{content:"✦ ";color:var(--jade-sys-color-primary)}
+.ct-cond .ct-field input,.ct-cond .ct-field select{background-color:var(--jade-ref-palette-neutral100)}
+/* 日期欄＋「尚未確定」勾選 */
+.ct-check{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font:500 14px/1.4 var(--font-plain),"Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface);cursor:pointer;width:fit-content}
+.ct-check input{width:18px;height:18px;margin:0;accent-color:var(--jade-sys-color-surface-contrast)}
+.ct-field input[type="date"]{min-height:52px}
+.ct-field input:disabled{opacity:.45;cursor:not-allowed}
+.ct-submit{margin-top:var(--jade-sys-spacing-12);padding-top:var(--jade-sys-spacing-8);border-top:2px solid var(--jade-sys-color-outline)}
+/* 桌機：左欄 Email 資訊跟著捲動停在畫面上，表單變長後左邊不會空一大塊 */
+@media (min-width:901px){.ct-info{position:sticky;top:120px}}
+@media (max-width:600px){
+  .ct-form{padding:var(--jade-sys-spacing-8) var(--jade-sys-spacing-6) var(--jade-sys-spacing-6)}
+  .ct-sec{margin-top:var(--jade-sys-spacing-8)!important;padding-top:var(--jade-sys-spacing-6)!important}
+  .ct-sec__no{min-width:48px;height:38px;font-size:20px}
+  .ct-sec__t{font-size:18px}
+  .ct-cond{padding:var(--jade-sys-spacing-4) var(--jade-sys-spacing-4) 0}
+  .ct-chips{gap:8px}
+  .ct-chip span{padding:8px 14px}
+}
+@media (prefers-reduced-motion:reduce){.ct-cond{animation:none}.ct-chip span{transition:none}}
+/* About：Skills & tools／How I work 的藍底也加淺色方格線（跟首頁精選作品同做法：波浪也畫格線、從區塊上緣往上對齊，格線不跟著流動） */
+.ab-skills.sec{--line:color-mix(in srgb,var(--jade-sys-color-on-surface) 9%,transparent);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;background-position:left top}
+.flow-waves .ab-skills.sec>.wave{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;background-position:0 100%;animation-name:wave-flow-grid}
+@supports not (color:color-mix(in srgb,red 50%,blue)){.ab-skills.sec{--line:rgba(255,255,255,.09)}}
+/* 詢價表單精簡版：職缺邀約改成表單上方的小開關；依服務出現的補充區縮小（間距、標題、欄位都收斂），看起來像這一題的延伸 */
+.ct-jobswitch{display:inline-flex;align-items:center;gap:8px;margin:-16px 0 var(--jade-sys-spacing-8);padding:6px 14px 6px 10px;border:2px dashed var(--jade-ref-palette-neutral80);border-radius:var(--jade-sys-shape-corner-full);font:600 13px/1.4 var(--font-plain),"Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface-variant);cursor:pointer;width:fit-content}
+.ct-jobswitch input{width:16px;height:16px;margin:0;accent-color:var(--jade-sys-color-surface-contrast)}
+.ct-jobswitch:has(input:checked){border-style:solid;border-color:var(--jade-sys-color-outline);color:var(--jade-sys-color-on-surface)}
+.ct-jobswitch input:focus-visible{outline:3px solid var(--jade-sys-color-primary);outline-offset:2px}
+.ct-cond{margin:calc(-1 * var(--jade-sys-spacing-2)) 0 var(--jade-sys-spacing-4);padding:14px 16px 0;border-radius:var(--jade-sys-shape-corner-medium)}
+.ct-cond+.ct-cond{margin-top:0}
+.ct-cond__t{margin-bottom:10px;font-size:13px}
+.ct-cond .ct-field{margin-bottom:14px}
+.ct-cond .ct-field label,.ct-cond .ct-choice legend{font-size:13px}
+.ct-cond .ct-field input,.ct-cond .ct-field select{padding-block:9px;font-size:15px}
+.ct-cond .ct-chip span{min-height:34px;padding:5px 12px;font-size:13px}
+.ct-cond .ct-chips{gap:8px}
+.ct-cond .ct-row{column-gap:var(--jade-sys-spacing-4)}
+.ct-jobswitch+.ct-sec{margin-top:0!important}
+.ct-jobswitch{margin-bottom:var(--jade-sys-spacing-8)}
+/* 詢價表單：服務類型標題旁的「（可複選）」；平面設計、網站／電商標籤的滑鼠提示；使用平台與尺寸右上角的 i 說明 */
+.ct-legend-note{font-weight:500;color:var(--jade-sys-color-on-surface-variant)}
+.has-tip{position:relative}
+.ct-form .ct-chip span.ct-tip,.ct-form .ct-tip{position:absolute;z-index:6;left:50%;bottom:calc(100% + 10px);display:block;width:max-content;max-width:min(240px,calc(100vw - 24px));min-height:0;margin:0;padding:8px 12px;border:0;border-radius:12px;background:var(--jade-sys-color-surface-contrast);color:var(--jade-sys-color-on-surface-contrast);font:500 13px/1.5 var(--font-plain),"Noto Sans TC",sans-serif;text-align:left;white-space:normal;box-shadow:0 8px 18px -6px rgba(22,20,58,.35);
+  transform:none;translate:calc(-50% + var(--dx,0px)) 4px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 160ms var(--ease),translate 160ms var(--ease),visibility 0s linear 160ms}
+.ct-form .ct-tip::after{content:"";position:absolute;top:100%;left:calc(50% - var(--dx,0px));margin-left:-6px;border:6px solid transparent;border-top-color:var(--jade-sys-color-surface-contrast)}
+.ct-form .ct-tip--end{left:auto;right:-10px;translate:var(--dx,0px) 4px}
+.ct-form .ct-tip--end::after{left:auto;right:calc(14px - var(--dx,0px))}
+@media (hover:hover) and (pointer:fine){.has-tip:hover>.ct-tip{opacity:1;visibility:visible;translate:calc(-50% + var(--dx,0px)) 0;transition-delay:0s,0s,0s}.has-tip:hover>.ct-tip--end{translate:var(--dx,0px) 0}}
+.has-tip:has(:focus-visible)>.ct-tip,.has-tip.is-open>.ct-tip{opacity:1;visibility:visible;translate:calc(-50% + var(--dx,0px)) 0;transition-delay:0s,0s,0s}
+.has-tip:has(:focus-visible)>.ct-tip--end,.has-tip.is-open>.ct-tip--end{translate:var(--dx,0px) 0}
+.ct-label-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ct-info__btn{display:grid;place-items:center;width:22px;height:22px;padding:0;border:2px solid var(--jade-sys-color-outline);border-radius:50%;background:var(--jade-ref-palette-neutral100);color:var(--jade-sys-color-on-surface);font:700 12px/1 Georgia,"Times New Roman",serif;font-style:italic;cursor:help;transition:background-color 160ms var(--ease),color 160ms var(--ease)}
+.ct-info__btn::before{content:"";position:absolute;inset:-11px} /* 點擊範圍放大到 44px，手機好按 */
+.ct-info__btn:focus-visible{outline:3px solid var(--jade-sys-color-primary);outline-offset:2px}
+.has-tip.is-open .ct-info__btn,.ct-info__btn:hover{background:var(--jade-sys-color-surface-contrast);color:var(--jade-sys-color-secondary)}
+@media (prefers-reduced-motion:reduce){.ct-form .ct-tip{transition:none}}
+/* 提示顯示狀態的權重要高過上面的隱藏設定（.ct-form .ct-chip span.ct-tip） */
+@media (hover:hover) and (pointer:fine){.ct-form .has-tip:hover>span.ct-tip{opacity:1;visibility:visible;translate:calc(-50% + var(--dx,0px)) 0;transition-delay:0s,0s,0s}.ct-form .has-tip:hover>span.ct-tip--end{translate:var(--dx,0px) 0}}
+.ct-form .has-tip:has(:focus-visible)>span.ct-tip,.ct-form .has-tip.is-open>span.ct-tip{opacity:1;visibility:visible;translate:calc(-50% + var(--dx,0px)) 0;transition-delay:0s,0s,0s}
+.ct-form .has-tip:has(:focus-visible)>span.ct-tip--end,.ct-form .has-tip.is-open>span.ct-tip--end{translate:var(--dx,0px) 0}

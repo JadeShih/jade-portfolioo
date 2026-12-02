@@ -170,23 +170,54 @@
   openFromHash();window.addEventListener('hashchange',openFromHash);
 })();
 
-/* Let's talk 表單：檢查必填欄位後，透過 Web3Forms 直接寄到 Jade 的 Gmail
-   （網站是靜態網頁，沒有自己的伺服器，所以用 Web3Forms 代寄。金鑰只能用來寄信到 Jade 的信箱，放在網頁上是正常的） */
+/* Let's talk 專案需求詢價表單：檢查必填欄位後，透過 Web3Forms 直接寄到 Jade 的 Gmail
+   （網站是靜態網頁，沒有自己的伺服器，所以用 Web3Forms 代寄。金鑰只能用來寄信到 Jade 的信箱，放在網頁上是正常的）
+   - 設計服務類型可複選；依選到的服務顯示對應的補充欄位（.ct-cond[data-for]），沒顯示的欄位不會寄出
+   - 寄出時依畫面順序把所有看得到、有填的欄位整理成「區塊編號 欄位名稱：內容」，複選用「、」串起來 */
 (function(){
   var f=document.getElementById('inquiry');if(!f)return;
   var TO='jiesmc1938@gmail.com',KEY='5c86ddab-67ae-4f37-9f02-f7ffe59c913f';
   var btn=f.querySelector('button[type="submit"]'),label=btn.querySelector('span'),st=document.getElementById('f-status');
-  var rules=[['f-name','e-name',function(v){return v?'':'請填寫您的名字'}],
-             ['f-email','e-email',function(v){return !v?'請填寫 Email':(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'':'Email 格式不正確，請再確認')}],
-             ['f-msg','e-msg',function(v){return v?'':'請簡單說明您的需求'}]];
+  var svcBox=document.getElementById('f-services'),svcs=[].slice.call(f.querySelectorAll('input[name="service"]'));
+  var conds=[].slice.call(f.querySelectorAll('.ct-cond[data-for]'));
+  var date=document.getElementById('f-date'),tbd=document.getElementById('f-date-tbd');
+  function chosen(){return svcs.filter(function(i){return i.checked}).map(function(i){return i.value})}
+  /* 看不到的欄位一律 disabled：不會被鍵盤 Tab 到，也不會被收進寄出的內容 */
+  function setOn(box,on){box.hidden=!on;[].forEach.call(box.querySelectorAll('input,select,textarea'),function(el){el.disabled=!on})}
+  function sync(){
+    var c=chosen();
+    conds.forEach(function(box){setOn(box,c.indexOf(box.getAttribute('data-for'))>-1)});
+    if(tbd)date.disabled=tbd.checked;
+  }
+  svcs.forEach(function(i){i.addEventListener('change',function(){sync();if(svcBox.classList.contains('is-invalid'))checkSvc()})});
+  /* 同一組裡選「尚未確定」就取消其他選項；選其他選項就取消「尚未確定」 */
+  [].forEach.call(f.querySelectorAll('.ct-choice input[type="checkbox"]:not([name="service"])'),function(i){i.addEventListener('change',function(){
+    if(!i.checked)return;var g=f.querySelectorAll('input[name="'+i.name+'"]');
+    [].forEach.call(g,function(o){if(o!==i&&(i.value==='尚未確定'||o.value==='尚未確定'))o.checked=false});
+  })});
+  if(tbd)tbd.addEventListener('change',function(){date.disabled=tbd.checked;if(tbd.checked)date.value=''});
+
+  var rules=[['f-name','e-name',function(v){return v?'':'請填寫您的姓名'}],
+             ['f-email','e-email',function(v){return !v?'請填寫 Email':(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'':'Email 格式不正確，請再確認')}]]; // 需求說明改為選填
   function check(r){var el=document.getElementById(r[0]),er=document.getElementById(r[1]),m=r[2](el.value.trim());er.textContent=m;el.classList.toggle('is-invalid',!!m);el.setAttribute('aria-invalid',m?'true':'false');if(m)el.setAttribute('aria-describedby',r[1]);return !m}
+  function checkSvc(){var m=chosen().length?'':'請至少選擇一項服務類型';document.getElementById('e-services').textContent=m;svcBox.classList.toggle('is-invalid',!!m);return !m}
   rules.forEach(function(r){var el=document.getElementById(r[0]);el.addEventListener('input',function(){if(el.classList.contains('is-invalid'))check(r)})});
-  function v(id){return document.getElementById(id).value.trim()}
-  /* 選「職缺邀約」時不需要預算：隱藏預算欄（寄出的信裡也寫「不適用」），選回其他類型再顯示 */
-  var ty=document.getElementById('f-type'),bud=document.getElementById('f-budget'),budBox=bud&&bud.closest('.ct-field');
-  function isJob(){return ty&&ty.value==='職缺邀約'}
-  function syncBudget(){if(!budBox)return;var j=isJob();budBox.hidden=j;bud.disabled=j}
-  if(ty){ty.addEventListener('change',syncBudget);syncBudget()}
+
+  /* 整理寄出的內容：欄位名稱取 data-label，前面加上所在區塊編號（01–04） */
+  function collect(){
+    var out={},seen={};
+    [].forEach.call(f.querySelectorAll('[data-label]'),function(box){
+      var name=box.getAttribute('data-label'),val='';
+      if(box.closest('[hidden]'))return;
+      if(box.tagName==='FIELDSET'){val=[].filter.call(box.querySelectorAll('input:checked:not(:disabled)'),function(){return true}).map(function(i){return i.value}).join('、')}
+      else if(box.id==='f-date'&&tbd&&tbd.checked){val='尚未確定'}
+      else{if(box.disabled)return;val=box.value.trim()}
+      var sec=box.closest('.ct-sec'),no=sec?sec.querySelector('.ct-sec__no').textContent+' ':'';
+      var key=no+name;if(seen[key])return;seen[key]=1;
+      out[key]=val||'—';
+    });
+    return out;
+  }
   function busy(on){btn.disabled=on;btn.setAttribute('aria-busy',on?'true':'false');label.textContent=on?'送出中…':'送出需求'}
   function fail(){
     st.className='ct-status-msg is-error';
@@ -196,20 +227,23 @@
   f.addEventListener('submit',function(e){
     e.preventDefault();
     if(document.getElementById('f-bot').checked)return;
-    var ok=rules.map(check).every(Boolean);
-    if(!ok){var first=f.querySelector('.is-invalid');if(first)first.focus();st.textContent='';return}
+    var okS=checkSvc(),ok=rules.map(check).every(Boolean)&&okS;
+    if(!ok){var first=f.querySelector('.is-invalid');if(first){(first.matches('fieldset')?first.querySelector('input'):first).focus()}st.textContent='';return}
     busy(true);st.className='ct-status-msg';st.textContent='';
-    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({access_key:KEY,subject:'作品集合作需求｜'+v('f-type')+'｜'+v('f-name'),from_name:'Jade Shih 作品集',
-        replyto:v('f-email'),'名字':v('f-name'),'Email':v('f-email'),'公司 / 品牌':v('f-company')||'—','需求類型':v('f-type'),'預算範圍':isJob()?'不適用（職缺邀約）':v('f-budget'),'需求說明':v('f-msg')})})
+    var c=chosen(),name=document.getElementById('f-name').value.trim(),email=document.getElementById('f-email').value.trim();
+    var data={access_key:KEY,subject:'作品集專案詢價｜'+c.join('、')+'｜'+name,from_name:'Jade Shih 作品集',replyto:email};
+    var fields=collect();for(var k in fields)data[k]=fields[k];
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
     .then(function(r){return r.json().then(function(d){return r.ok&&d.success})})
     .then(function(sent){
       busy(false);
       if(!sent){fail();return}
-      f.reset();syncBudget();st.className='ct-status-msg is-done';st.textContent='已送出，謝謝您！我會盡快回覆到您留下的 Email。';
+      f.reset();sync();st.className='ct-status-msg is-done';st.textContent='已送出，謝謝您！我會依需求評估後，盡快回覆到您留下的 Email。';
     })
     .catch(function(){busy(false);fail()});
   });
+  f.__collect=collect; // 方便除錯：在主控台執行 document.getElementById('inquiry').__collect() 可預覽寄出的內容
+  sync();
 })();
 
 /* Works 頁：依類別篩選作品，並顯示數量
@@ -1008,3 +1042,19 @@
   if(!lead&&grid&&'MutationObserver' in window)new MutationObserver(setup).observe(grid,{attributes:true,attributeFilter:['class']});
   setup();
 });
+/* 詢價表單的小提示（.has-tip > .ct-tip）：顯示時如果會超出畫面左右邊，往內推回來；
+   i 說明按鈕用點的開關（手機沒有滑鼠移上去），點其他地方或按 Esc 收起 */
+(function(){
+  var tips=document.querySelectorAll('.has-tip');if(!tips.length)return;
+  function fit(h){var t=h.querySelector('.ct-tip');if(!t)return;t.style.setProperty('--dx','0px');
+    var r=t.getBoundingClientRect(),m=12,dx=0;if(r.left<m)dx=m-r.left;else if(r.right>innerWidth-m)dx=innerWidth-m-r.right;
+    t.style.setProperty('--dx',Math.round(dx)+'px')}
+  function closeAll(except){[].forEach.call(document.querySelectorAll('.has-tip.is-open'),function(h){if(h!==except){h.classList.remove('is-open');var b=h.querySelector('.ct-info__btn');if(b)b.setAttribute('aria-expanded','false')}})}
+  [].forEach.call(tips,function(h){
+    h.addEventListener('mouseenter',function(){fit(h)});h.addEventListener('focusin',function(){fit(h)});
+    var b=h.querySelector('.ct-info__btn');if(!b)return;
+    b.addEventListener('click',function(){closeAll(h);var o=h.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false');if(o)fit(h)});
+  });
+  document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('.ct-hint')))closeAll()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
+})();
