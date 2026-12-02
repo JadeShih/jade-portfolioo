@@ -2988,3 +2988,16 @@ fieldset.ct-sec,fieldset.ct-choice{min-width:0;margin:0;padding:0;border:0}
 .ct-field input[type="date"]{height:52px;min-height:0;line-height:24px} /* 跟預算下拉同高；iPhone 拿掉內建外觀後空白時也不會塌掉 */
 /* 案例內頁封面框的薰衣草紫改成跟作品頁卡片同一個色（neutral80），兩邊顏色一致 */
 .cs-cover[data-tone="lavender"]{--tone:var(--jade-ref-palette-neutral80)}
+/* 首頁聯絡區：只放一顆主要按鈕到專案詢價表單（Email 在頁尾） */
+.contact__actions{display:flex;justify-content:center;margin-top:var(--jade-sys-spacing-8)}
+.contact__cta{cursor:pointer}
+
+
+#inquiry{scroll-margin-top:110px} /* 從首頁「填寫專案需求」跳過來時，表單標題不會被固定選單蓋住 */
+/* 作品頁「整合設計」篩選的滑鼠提示：沿用詢價表單的提示框樣式（滑鼠移上去或鍵盤聚焦時出現） */
+.wk-filter-tip{display:inline-flex}
+.wk-filters .ct-tip{position:absolute;z-index:6;left:50%;bottom:calc(100% + 10px);display:block;width:max-content;max-width:min(240px,calc(100vw - 24px));margin:0;padding:8px 12px;border-radius:12px;background:var(--jade-sys-color-surface-contrast);color:var(--jade-sys-color-on-surface-contrast);font:500 13px/1.5 var(--font-plain),"Noto Sans TC",sans-serif;text-align:left;white-space:normal;box-shadow:0 8px 18px -6px rgba(22,20,58,.35);translate:calc(-50% + var(--dx,0px)) 4px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 160ms var(--ease),translate 160ms var(--ease),visibility 0s linear 160ms}
+.wk-filters .ct-tip::after{content:"";position:absolute;top:100%;left:calc(50% - var(--dx,0px));margin-left:-6px;border:6px solid transparent;border-top-color:var(--jade-sys-color-surface-contrast)}
+@media (hover:hover) and (pointer:fine){.wk-filters .has-tip:hover>.ct-tip{opacity:1;visibility:visible;translate:calc(-50% + var(--dx,0px)) 0;transition-delay:0s,0s,0s}}
+.wk-filters .has-tip:has(:focus-visible)>.ct-tip{opacity:1;visibility:visible;translate:calc(-50% + var(--dx,0px)) 0;transition-delay:0s,0s,0s}
+@media (prefers-reduced-motion:reduce){.wk-filters .ct-tip{transition:none}}
