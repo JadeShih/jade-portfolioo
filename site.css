@@ -3012,3 +3012,21 @@ fieldset.ct-sec,fieldset.ct-choice{min-width:0;margin:0;padding:0;border:0}
 @media (hover:hover) and (pointer:fine){.skill-card__link:hover img{translate:0 -4px;scale:1.03}.skill-card__link:hover .skill-card__go{text-decoration:underline;text-underline-offset:3px}}
 .skill-card__link:focus-visible{outline:3px solid var(--jade-sys-color-secondary);outline-offset:6px}
 @media (prefers-reduced-motion:reduce){.skill-card__link img{transition:none}}
+/* Let's talk 手機版：表單排第一個，Email 區塊（小標、信箱、複製按鈕、說明）移到表單後面，最後才是像素貼紙 */
+@media (max-width:760px){
+  .ct-form{order:1;margin-top:0}
+  .ct-info>*:not(.ct-status-art){order:2}
+  .ct-info>.eyebrow{margin-top:var(--jade-sys-spacing-12)}
+  .ct-status-art{order:3}
+}
+/* Let's talk「OPEN FOR WORK / CONTACT →」貼紙：點了直接寄信；滑鼠移上去微微放大、擺正，讓人知道可以點 */
+a.ct-status-art{display:block;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform 220ms var(--ease)}
+a.ct-status-art img{transition:scale 220ms var(--ease)}
+@media (hover:hover) and (pointer:fine){a.ct-status-art:hover{transform:rotate(0deg)}a.ct-status-art:hover img{scale:1.05}}
+a.ct-status-art:active img{scale:.97}
+a.ct-status-art:focus-visible{outline:3px solid var(--jade-sys-color-primary);outline-offset:6px;border-radius:16px}
+@media (prefers-reduced-motion:reduce){a.ct-status-art,a.ct-status-art img{transition:none}}
+/* 詢價表單送出按鈕旁：回覆時間與資料用途（提高送出意願） */
+.ct-submit__note{margin:0;flex:1 1 220px;font:500 13px/1.6 var(--font-plain),"Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface-variant)}
+.ct-submit__note::before{content:"✦ ";color:var(--jade-sys-color-primary)}
+.ct-submit .ct-status-msg{flex-basis:100%}
