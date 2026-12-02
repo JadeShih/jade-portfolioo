@@ -2980,3 +2980,11 @@ fieldset.ct-sec,fieldset.ct-choice{min-width:0;margin:0;padding:0;border:0}
 /* 補充區的「數量與尺寸」欄位：獨佔一整列、兩行高，範例文字不會被切掉 */
 .ct-cond .ct-row>.ct-field--wide{grid-column:1 / -1}
 .ct-cond .ct-field--wide textarea{min-height:0;padding-block:10px;font-size:15px;resize:vertical}
+/* 日期欄：iPhone Safari 的日期欄有內建最小寬度、文字置中，會比上面的預算欄寬一截 → 拿掉內建外觀，寬度、靠左都跟其他欄位一樣 */
+.ct-field input[type="date"]{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;text-align:left;background-color:var(--jade-ref-palette-neutral100)}
+.ct-field input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
+/* 手機：「尚未確定／時程彈性」到下方分隔線的距離，跟上一區最後一排按鈕到分隔線一樣（24＋32px） */
+@media (max-width:600px){.ct-submit{margin-top:var(--jade-sys-spacing-8);padding-top:var(--jade-sys-spacing-6)}}
+.ct-field input[type="date"]{height:52px;min-height:0;line-height:24px} /* 跟預算下拉同高；iPhone 拿掉內建外觀後空白時也不會塌掉 */
+/* 案例內頁封面框的薰衣草紫改成跟作品頁卡片同一個色（neutral80），兩邊顏色一致 */
+.cs-cover[data-tone="lavender"]{--tone:var(--jade-ref-palette-neutral80)}
