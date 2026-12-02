@@ -3001,3 +3001,14 @@ fieldset.ct-sec,fieldset.ct-choice{min-width:0;margin:0;padding:0;border:0}
 @media (hover:hover) and (pointer:fine){.wk-filters .has-tip:hover>.ct-tip{opacity:1;visibility:visible;translate:calc(-50% + var(--dx,0px)) 0;transition-delay:0s,0s,0s}}
 .wk-filters .has-tip:has(:focus-visible)>.ct-tip{opacity:1;visibility:visible;translate:calc(-50% + var(--dx,0px)) 0;transition-delay:0s,0s,0s}
 @media (prefers-reduced-motion:reduce){.wk-filters .ct-tip{transition:none}}
+/* About 工作經歷：每筆在職稱下加一行重點，收合時也看得到內容；展開後由完整條列取代 */
+.road__brief{margin-top:4px;font:600 14px/1.5 var(--font-plain),"Noto Sans TC",sans-serif;color:var(--jade-sys-color-primary)}
+.road__item[open] .road__brief{display:none}
+/* About 能力卡：整張可點，連到對應分類的作品；下面一行「看○○作品 →」提示可以點 */
+.skill-card__link{display:flex;flex-direction:column;align-items:center;gap:6px;color:inherit;text-decoration:none;border-radius:16px;-webkit-tap-highlight-color:transparent}
+.skill-card__link img{transition:translate 220ms var(--ease),scale 220ms var(--ease)}
+.skill-card__go{font:600 13px/1.4 var(--font-plain),"Noto Sans TC",sans-serif;letter-spacing:.04em;color:var(--jade-sys-color-on-surface);opacity:.9}
+.skill-card__go::after{content:" →";color:var(--jade-sys-color-secondary)}
+@media (hover:hover) and (pointer:fine){.skill-card__link:hover img{translate:0 -4px;scale:1.03}.skill-card__link:hover .skill-card__go{text-decoration:underline;text-underline-offset:3px}}
+.skill-card__link:focus-visible{outline:3px solid var(--jade-sys-color-secondary);outline-offset:6px}
+@media (prefers-reduced-motion:reduce){.skill-card__link img{transition:none}}
