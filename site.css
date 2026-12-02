@@ -2964,3 +2964,19 @@ fieldset.ct-sec,fieldset.ct-choice{min-width:0;margin:0;padding:0;border:0}
 @media (hover:hover) and (pointer:fine){.ct-form .has-tip:hover>span.ct-tip{opacity:1;visibility:visible;translate:calc(-50% + var(--dx,0px)) 0;transition-delay:0s,0s,0s}.ct-form .has-tip:hover>span.ct-tip--end{translate:var(--dx,0px) 0}}
 .ct-form .has-tip:has(:focus-visible)>span.ct-tip,.ct-form .has-tip.is-open>span.ct-tip{opacity:1;visibility:visible;translate:calc(-50% + var(--dx,0px)) 0;transition-delay:0s,0s,0s}
 .ct-form .has-tip:has(:focus-visible)>span.ct-tip--end,.ct-form .has-tip.is-open>span.ct-tip--end{translate:var(--dx,0px) 0}
+/* 舊版 iPad Safari：<legend> 不能當 flex 容器，編號膠囊（display:grid）會被撐成整條。
+   改成 inline-grid／inline-flex，不靠 legend 的 flex 也能排成「編號＋標題」一列；間距改用 margin */
+.ct-sec__head{gap:0}
+.ct-sec__no{display:inline-grid;vertical-align:middle;margin-right:14px}
+.ct-sec__t{display:inline-flex;vertical-align:middle}
+/* 補充區底部留白跟頂部一樣（14px）：最後一個欄位的下邊距原本會穿出框外（margin collapse），改用框的 padding */
+.ct-cond{padding-bottom:14px}
+.ct-cond>:last-child,.ct-cond>.ct-row:last-child>.ct-field{margin-bottom:0}
+@media (max-width:600px){.ct-cond>.ct-row:last-child>.ct-field:not(:last-child){margin-bottom:14px}} /* 手機單欄：補充區最後一列的兩個欄位上下排，中間要留距離 */
+/* 補充區裡的「數量與尺寸」欄位：i 縮成 18px，跟同一列沒有 i 的欄位標籤高度對齊 */
+.ct-cond .ct-info__btn{width:18px;height:18px;font-size:11px;border-width:1.5px}
+.ct-cond .ct-label-row,.ct-cond .ct-field>label{min-height:18px}
+.ct-cond .ct-field textarea{min-height:0}
+/* 補充區的「數量與尺寸」欄位：獨佔一整列、兩行高，範例文字不會被切掉 */
+.ct-cond .ct-row>.ct-field--wide{grid-column:1 / -1}
+.ct-cond .ct-field--wide textarea{min-height:0;padding-block:10px;font-size:15px;resize:vertical}
