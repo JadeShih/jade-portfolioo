@@ -290,14 +290,19 @@
     });
   }
   var curK='all',curT='';
-  function match(c,k,t){return (k==='all'||c.getAttribute('data-industry')===k)&&(!t||c.getAttribute('data-cat')===t)}
+  /* data-industry 可以有多個產業（空白隔開），例如 29 廣告視覺合輯同時屬於消費科技與金融財經 */
+  function match(c,k,t){return (k==='all'||(' '+c.getAttribute('data-industry')+' ').indexOf(' '+k+' ')>-1)&&(!t||c.getAttribute('data-cat')===t)}
   function counts(){btns.forEach(function(b){var k=b.getAttribute('data-filter'),n=cards.filter(function(c){return match(c,k,curT)}).length;b.querySelector('.wk-filter__n').textContent=n;b.disabled=!n}) /* 帶入類型後沒有作品的產業先停用，避免點了出現空白 */}
   /* 手機看「全部」時先顯示前 12 張，其餘按「看更多作品」再展開（選產業或類型時照常全部顯示）；
      聯絡卡放在最後一排剩下的空格（一排 3 張時補滿 2 格、2 張時補 1 格，剛好排滿就自己一整排） */
   var grid=document.getElementById('wkGrid'),more=document.getElementById('wkMore'),cta=document.getElementById('wkCta'),LIMIT=12,expanded=false;
   var mob=matchMedia('(max-width:760px)');
+  /* 選了某個產業時，卡片有 data-rank-產業（例如 data-rank-finance）就照它排前面，其餘照 HTML 原本順序；選「全部」時回到原本順序 */
+  var seq=cards;
+  function rk(c,k){var r=c.getAttribute('data-rank-'+k);return r?+r:100+cards.indexOf(c)}
+  function arrange(k){seq=k==='all'?cards:cards.slice().sort(function(a,b){return rk(a,k)-rk(b,k)});var anchor=more||cta;if(grid&&anchor)seq.forEach(function(c){grid.insertBefore(c,anchor)})}
   function layout(){
-    var vis=cards.filter(function(c){return !c.hidden}),clip=curK==='all'&&!curT&&!expanded&&mob.matches&&vis.length>LIMIT;
+    var vis=seq.filter(function(c){return !c.hidden}),clip=curK==='all'&&!curT&&!expanded&&mob.matches&&vis.length>LIMIT;
     vis.forEach(function(c,i){c.classList.toggle('is-extra',clip&&i>=LIMIT)});
     if(more){more.hidden=!clip;if(clip)more.querySelector('span').textContent='看全部 '+vis.length+' 件作品'}
     /* 手機還沒按「看全部」時先不出現聯絡卡：避免兩顆按鈕疊在一起；展開後它會出現在全部作品的最後 */
@@ -309,13 +314,14 @@
       /* 平板 2 欄：大卡佔滿一排（多 1 格） */
       extra=lead&&cols===2?1:0,shown=(clip?LIMIT:vis.length)+extra,rem=shown%cols;cta.style.gridColumn=cols>1&&rem?'span '+(cols-rem):'1 / -1'}
   }
-  if(more)more.addEventListener('click',function(){expanded=true;var first=cards.filter(function(c){return c.classList.contains('is-extra')})[0];layout();if(first)first.focus({preventScroll:true})});
+  if(more)more.addEventListener('click',function(){expanded=true;var first=seq.filter(function(c){return c.classList.contains('is-extra')})[0];layout();if(first)first.focus({preventScroll:true})});
   if(mob.addEventListener)mob.addEventListener('change',layout);window.addEventListener('resize',layout);
   function apply(k,anim){
     var b0=btns.filter(function(b){return b.getAttribute('data-filter')===k})[0];if(!b0){k='all';b0=btns[0]}
     var all=k==='all'&&!curT,n=0;
-    paint(cards.filter(function(c){return match(c,k,curT)}),all);
-    cards.forEach(function(c){
+    arrange(k);
+    paint(seq.filter(function(c){return match(c,k,curT)}),all);
+    seq.forEach(function(c){
       var on=match(c,k,curT);
       c.hidden=!on;c.classList.remove('is-in');
       if(on){n++;var i=c.querySelector('.jade-project-card__index');if(i)i.textContent=(n<10?'0':'')+n;if(anim){void c.offsetWidth;c.classList.add('is-in')}}
