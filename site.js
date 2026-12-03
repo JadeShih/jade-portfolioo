@@ -316,10 +316,14 @@
   }
   if(more)more.addEventListener('click',function(){expanded=true;var first=seq.filter(function(c){return c.classList.contains('is-extra')})[0];layout();if(first)first.focus({preventScroll:true})});
   if(mob.addEventListener)mob.addEventListener('change',layout);window.addEventListener('resize',layout);
+  /* 有些作品只在特定產業當精選（例如 data-feat-in="health"）：選到那個產業才貼上「精選」貼紙、套上精選底色；「全部」與其他產業維持一般卡 */
+  var featTpl=document.querySelector('.wk-card .wk-feat-tag'),featIn=cards.filter(function(c){return c.hasAttribute('data-feat-in')});
+  function feat(k){featIn.forEach(function(c){var on=(' '+c.getAttribute('data-feat-in')+' ').indexOf(' '+k+' ')>-1,tag=c.querySelector('.wk-feat-tag'),icon=c.querySelector('.jade-project-card__icon');
+    if(on&&!tag&&featTpl&&icon)icon.parentNode.insertBefore(featTpl.cloneNode(true),icon);else if(!on&&tag)tag.parentNode.removeChild(tag)})}
   function apply(k,anim){
     var b0=btns.filter(function(b){return b.getAttribute('data-filter')===k})[0];if(!b0){k='all';b0=btns[0]}
     var all=k==='all'&&!curT,n=0;
-    arrange(k);
+    arrange(k);feat(k);
     paint(seq.filter(function(c){return match(c,k,curT)}),all);
     seq.forEach(function(c){
       var on=match(c,k,curT);
