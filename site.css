@@ -3048,3 +3048,6 @@ a.ct-status-art:focus-visible{outline:3px solid var(--jade-sys-color-primary);ou
 .wk-applied__x{font-size:13px;line-height:1}
 .wk-filter.wk-applied:hover{background:var(--jade-sys-color-outline);color:var(--jade-sys-color-secondary)}
 .wk-filter:disabled{opacity:.4;cursor:default;pointer-events:none}
+
+/* 聯絡頁 Email：最窄的手機（< 375px）字縮小一點，讓 hello@jadeshihdesign.com 排在同一行，不會把 .com 擠到下一行 */
+@media (max-width:374px){.ct-mail{font-size:20px}}

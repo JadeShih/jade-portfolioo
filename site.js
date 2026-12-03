@@ -176,7 +176,7 @@
    - 寄出時依畫面順序把所有看得到、有填的欄位整理成「區塊編號 欄位名稱：內容」，複選用「、」串起來 */
 (function(){
   var f=document.getElementById('inquiry');if(!f)return;
-  var TO='jiesmc1938@gmail.com',KEY='5c86ddab-67ae-4f37-9f02-f7ffe59c913f';
+  var TO='hello@jadeshihdesign.com',KEY='5c86ddab-67ae-4f37-9f02-f7ffe59c913f';
   var btn=f.querySelector('button[type="submit"]'),label=btn.querySelector('span'),st=document.getElementById('f-status');
   var svcBox=document.getElementById('f-services'),svcs=[].slice.call(f.querySelectorAll('input[name="service"]'));
   var conds=[].slice.call(f.querySelectorAll('.ct-cond[data-for]'));
