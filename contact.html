@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jade Shih Portfolio">
 <meta property="og:title" content="Let’s talk — Jade Shih">
-<meta property="og:description" content="聯絡 Jade Shih：品牌設計、整合設計、UI/UX 合作與職缺邀約。">
+<meta property="og:description" content="聯絡 Jade Shih：品牌設計、整合設計、UI/UX 專案合作與詢價。">
 <meta property="og:url" content="https://jadeshih.github.io/jade-portfolioo/contact.html">
 <meta property="og:image" content="https://jadeshih.github.io/jade-portfolioo/public/og/og-home-v5.jpg">
 <meta property="og:locale" content="zh_TW">
@@ -23,10 +23,14 @@
 <meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
 <!-- share:end -->
 <title>Let’s talk — Jade Shih</title>
-<meta name="description" content="聯絡 Jade Shih：品牌設計、整合設計、UI/UX 合作與職缺邀約。">
+<meta name="description" content="聯絡 Jade Shih：品牌設計、整合設計、UI/UX 專案合作與詢價。">
+<!-- 字型：先連線；中文字型的 CSS 很大，不擋第一次畫面 -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;900&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;900&display=swap"></noscript>
 <link rel="stylesheet" href="jade-portfolio-ds/tokens.css?v=202611131750">
-<link rel="stylesheet" href="jade-portfolio-ds/components/bundle.css?v=202611131750">
-<link rel="stylesheet" href="site.css?v=202612041520">
+<link rel="stylesheet" href="jade-portfolio-ds/components/bundle.css?v=202612031200">
+<link rel="stylesheet" href="site.css?v=202612031510">
 </head>
 <body class="flow-waves">
 <!-- Google Tag Manager (noscript) -->
@@ -57,7 +61,7 @@
       <p class="eyebrow" id="t-hello">Inbox · Email</p>
       <a class="ct-mail" href="mailto:jiesmc1938@gmail.com">jiesmc1938@gmail.com</a>
       <button class="contact__copy ct-copy" type="button" data-copy="jiesmc1938@gmail.com">複製 Email</button>
-      <p class="ct-note">接受品牌設計、整合設計與 UI/UX 的專案合作。其他合作或職缺相關，也歡迎直接來信。</p>
+      <p class="ct-note">接受品牌設計、整合設計與 UI/UX 的專案合作。其他合作也歡迎直接來信。</p>
       <a class="ct-status-art" href="mailto:jiesmc1938@gmail.com" aria-label="寄信給 Jade（jiesmc1938@gmail.com）"><img src="public/sticker-contact.svg" width="237" height="162" alt="" draggable="false"></a>
     </div>
 
@@ -82,10 +86,13 @@
           <legend>設計服務類型 <i>*</i> <span class="ct-legend-note">（可複選）</span></legend>
           <div class="ct-chips">
             <label class="ct-chip"><input type="checkbox" name="service" value="品牌識別"><span>品牌識別</span></label>
+            <label class="ct-chip has-tip"><input type="checkbox" name="service" value="KOL 品牌包" aria-describedby="tip-kol"><span>KOL 品牌包</span><span class="ct-tip" id="tip-kol" role="tooltip">創作者與財經 KOL 的頭像、頻道封面、縮圖與社群模板</span></label>
             <label class="ct-chip has-tip"><input type="checkbox" name="service" value="平面設計" aria-describedby="tip-print"><span>平面設計</span><span class="ct-tip" id="tip-print" role="tooltip">DM、海報、型錄等印刷品</span></label>
             <label class="ct-chip"><input type="checkbox" name="service" value="包裝設計"><span>包裝設計</span></label>
-            <label class="ct-chip"><input type="checkbox" name="service" value="社群廣告"><span>社群廣告</span></label>
+            <label class="ct-chip has-tip"><input type="checkbox" name="service" value="社群／廣告素材" aria-describedby="tip-ads"><span>社群／廣告素材</span><span class="ct-tip" id="tip-ads" role="tooltip">IG／FB 貼文、Meta 與 Google 廣告圖、Banner</span></label>
             <label class="ct-chip has-tip"><input type="checkbox" name="service" value="網站／電商" aria-describedby="tip-web"><span>網站／電商</span><span class="ct-tip" id="tip-web" role="tooltip">包含 Landing Page、介面與商品頁</span></label>
+            <label class="ct-chip has-tip"><input type="checkbox" name="service" value="課程銷售頁" aria-describedby="tip-course"><span>課程銷售頁</span><span class="ct-tip" id="tip-course" role="tooltip">線上課程、訂閱方案、付費會員的銷售長頁</span></label>
+            <label class="ct-chip has-tip"><input type="checkbox" name="service" value="App 視覺" aria-describedby="tip-app"><span>App 視覺</span><span class="ct-tip" id="tip-app" role="tooltip">App 介面、Icon、上架截圖與活動 Banner</span></label>
             <label class="ct-chip"><input type="checkbox" name="service" value="活動展場"><span>活動展場</span></label>
             <label class="ct-chip"><input type="checkbox" name="service" value="其他"><span>其他</span></label>
           </div>
@@ -130,11 +137,11 @@
             <div class="ct-field"><label for="f-pack-die">盒型／刀模</label><select id="f-pack-die" name="pack_die" data-label="包裝設計｜盒型刀模"><option>尚未確定</option><option>已有刀模，只需平面設計</option><option>需要協助盒型設計</option></select></div>
           </div>
         </div>
-        <div class="ct-cond" data-for="社群廣告" hidden>
-          <p class="ct-cond__t">社群廣告</p>
+        <div class="ct-cond" data-for="社群／廣告素材" hidden>
+          <p class="ct-cond__t">社群／廣告素材</p>
           <div class="ct-row">
-            <div class="ct-field"><label for="f-social-freq">合作形式</label><select id="f-social-freq" name="social_freq" data-label="社群廣告｜合作形式"><option>尚未確定</option><option>單次專案</option><option>每月固定產出</option></select></div>
-            <div class="ct-field ct-field--wide"><div class="ct-label-row"><label for="f-social-qty">平台、數量與尺寸</label><span class="ct-hint has-tip"><button type="button" class="ct-info__btn" aria-label="平台、數量與尺寸的說明" aria-describedby="tip-f-social-qty" aria-expanded="false">i</button><span class="ct-tip ct-tip--end" id="tip-f-social-qty" role="tooltip">不確定尺寸可以只寫用途或平台，我再協助確認。</span></span></div><textarea id="f-social-qty" name="social_qty" rows="2" placeholder="例：IG 貼文 1080×1350 每月 12 張、FB 廣告 3 組" data-label="社群廣告｜平台數量尺寸"></textarea></div>
+            <div class="ct-field"><label for="f-social-freq">合作形式</label><select id="f-social-freq" name="social_freq" data-label="社群廣告素材｜合作形式"><option>尚未確定</option><option>單次專案</option><option>每月固定產出</option></select></div>
+            <div class="ct-field ct-field--wide"><div class="ct-label-row"><label for="f-social-qty">平台、數量與尺寸</label><span class="ct-hint has-tip"><button type="button" class="ct-info__btn" aria-label="平台、數量與尺寸的說明" aria-describedby="tip-f-social-qty" aria-expanded="false">i</button><span class="ct-tip ct-tip--end" id="tip-f-social-qty" role="tooltip">不確定尺寸可以只寫用途或平台，我再協助確認。</span></span></div><textarea id="f-social-qty" name="social_qty" rows="2" placeholder="例：IG 貼文每月 12 張、Meta 廣告圖 3 組" data-label="社群廣告素材｜平台數量尺寸"></textarea></div>
           </div>
         </div>
         <div class="ct-cond" data-for="網站／電商" hidden>
@@ -144,13 +151,42 @@
           </div>
           <div class="ct-field ct-field--wide"><div class="ct-label-row"><label for="f-ui-scope">平台與頁面內容</label><span class="ct-hint has-tip"><button type="button" class="ct-info__btn" aria-label="平台與頁面內容的說明" aria-describedby="tip-f-ui-scope" aria-expanded="false">i</button><span class="ct-tip ct-tip--end" id="tip-f-ui-scope" role="tooltip">不確定尺寸可以只寫用途或平台，我再協助確認。</span></span></div><textarea id="f-ui-scope" name="ui_scope" rows="2" placeholder="例：momo 商品頁 2 條" data-label="網站電商｜平台與頁面內容"></textarea></div>
         </div>
+        <div class="ct-cond" data-for="KOL 品牌包" hidden>
+          <p class="ct-cond__t">KOL 品牌包</p>
+          <fieldset class="ct-field ct-choice" data-label="KOL 品牌包｜需要的項目">
+            <legend>需要的項目</legend>
+            <div class="ct-chips">
+              <label class="ct-chip"><input type="checkbox" name="kol_items" value="個人 Logo／頭像"><span>個人 Logo／頭像</span></label>
+              <label class="ct-chip"><input type="checkbox" name="kol_items" value="頻道封面"><span>頻道封面</span></label>
+              <label class="ct-chip"><input type="checkbox" name="kol_items" value="影片縮圖模板"><span>影片縮圖模板</span></label>
+              <label class="ct-chip"><input type="checkbox" name="kol_items" value="社群貼文模板"><span>社群貼文模板</span></label>
+              <label class="ct-chip"><input type="checkbox" name="kol_items" value="直播／Podcast 視覺"><span>直播／Podcast 視覺</span></label>
+              <label class="ct-chip"><input type="checkbox" name="kol_items" value="尚未確定"><span>尚未確定</span></label>
+            </div>
+          </fieldset>
+          <div class="ct-field ct-field--wide"><div class="ct-label-row"><label for="f-kol-ch">經營的平台</label><span class="ct-hint has-tip"><button type="button" class="ct-info__btn" aria-label="經營的平台的說明" aria-describedby="tip-f-kol-ch" aria-expanded="false">i</button><span class="ct-tip ct-tip--end" id="tip-f-kol-ch" role="tooltip">列出主要平台就好，我會依平台尺寸一起規劃。</span></span></div><textarea id="f-kol-ch" name="kol_channels" rows="2" placeholder="例：YouTube、IG、Podcast（可附上頻道連結）" data-label="KOL 品牌包｜經營平台"></textarea></div>
+        </div>
+        <div class="ct-cond" data-for="課程銷售頁" hidden>
+          <p class="ct-cond__t">課程銷售頁</p>
+          <div class="ct-row">
+            <div class="ct-field"><div class="ct-label-row"><label for="f-course-pages">頁面數量</label><span class="ct-hint has-tip"><button type="button" class="ct-info__btn" aria-label="頁面數量的說明" aria-describedby="tip-f-course-pages" aria-expanded="false">i</button><span class="ct-tip ct-tip--end" id="tip-f-course-pages" role="tooltip">1 條＝1 個完整的銷售長頁，桌機與手機版算同一條。</span></span></div><select id="f-course-pages" name="course_pages" data-label="課程銷售頁｜頁面數量"><option>尚未確定</option><option>1 條</option><option>2–3 條</option><option>4 條以上</option></select></div>
+          </div>
+          <div class="ct-field ct-field--wide"><div class="ct-label-row"><label for="f-course-scope">平台與頁面內容</label><span class="ct-hint has-tip"><button type="button" class="ct-info__btn" aria-label="平台與頁面內容的說明" aria-describedby="tip-f-course-scope" aria-expanded="false">i</button><span class="ct-tip ct-tip--end" id="tip-f-course-scope" role="tooltip">不確定尺寸可以只寫用途或平台，我再協助確認。</span></span></div><textarea id="f-course-scope" name="course_scope" rows="2" placeholder="例：Hahow 課程頁 1 條、自架訂閱方案頁 1 條（含方案比較）" data-label="課程銷售頁｜平台與頁面內容"></textarea></div>
+        </div>
+        <div class="ct-cond" data-for="App 視覺" hidden>
+          <p class="ct-cond__t">App 視覺</p>
+          <div class="ct-row">
+            <div class="ct-field"><label for="f-app-screens">畫面數量</label><select id="f-app-screens" name="app_screens" data-label="App 視覺｜畫面數量"><option>尚未確定</option><option>5 個以內</option><option>6–15 個</option><option>16 個以上</option></select></div>
+          </div>
+          <div class="ct-field ct-field--wide"><div class="ct-label-row"><label for="f-app-scope">需要的內容</label><span class="ct-hint has-tip"><button type="button" class="ct-info__btn" aria-label="需要的內容的說明" aria-describedby="tip-f-app-scope" aria-expanded="false">i</button><span class="ct-tip ct-tip--end" id="tip-f-app-scope" role="tooltip">可以只寫想改善的功能或畫面，我再協助拆分項目。</span></span></div><textarea id="f-app-scope" name="app_scope" rows="2" placeholder="例：會員中心 5 個畫面、App Store 上架截圖 6 張、活動 Banner 3 張" data-label="App 視覺｜需要的內容"></textarea></div>
+        </div>
         <div class="ct-cond" data-for="活動展場" hidden>
           <p class="ct-cond__t">活動展場</p>
           <div class="ct-field ct-field--wide"><div class="ct-label-row"><label for="f-event">活動日期與輸出物（數量、尺寸）</label><span class="ct-hint has-tip"><button type="button" class="ct-info__btn" aria-label="活動日期與輸出物（數量、尺寸）的說明" aria-describedby="tip-f-event" aria-expanded="false">i</button><span class="ct-tip ct-tip--end" id="tip-f-event" role="tooltip">不確定尺寸可以只寫用途或平台，我再協助確認。</span></span></div><textarea id="f-event" name="event" rows="2" placeholder="例：3/20 記者會：背板 6×3m 1 面、易拉展 2 支、桌卡 10 張" data-label="活動展場｜日期與輸出物"></textarea></div>
         </div>
         <div class="ct-cond" data-for="其他" hidden>
           <p class="ct-cond__t">其他</p>
-          <div class="ct-field ct-field--wide"><div class="ct-label-row"><label for="f-other">想做的項目、數量與尺寸</label><span class="ct-hint has-tip"><button type="button" class="ct-info__btn" aria-label="想做的項目、數量與尺寸的說明" aria-describedby="tip-f-other" aria-expanded="false">i</button><span class="ct-tip ct-tip--end" id="tip-f-other" role="tooltip">不確定尺寸可以只寫用途或平台，我再協助確認。</span></span></div><textarea id="f-other" name="other" rows="2" placeholder="例：App 會員介面 5 個畫面、Icon 設計 20 個" data-label="其他｜項目數量尺寸"></textarea></div>
+          <div class="ct-field ct-field--wide"><div class="ct-label-row"><label for="f-other">想做的項目、數量與尺寸</label><span class="ct-hint has-tip"><button type="button" class="ct-info__btn" aria-label="想做的項目、數量與尺寸的說明" aria-describedby="tip-f-other" aria-expanded="false">i</button><span class="ct-tip ct-tip--end" id="tip-f-other" role="tooltip">不確定尺寸可以只寫用途或平台，我再協助確認。</span></span></div><textarea id="f-other" name="other" rows="2" placeholder="例：Icon 設計 20 個、簡報模板 1 套" data-label="其他｜項目數量尺寸"></textarea></div>
         </div>
 
         <div class="ct-field"><label for="f-msg" id="l-msg">需求說明</label><textarea id="f-msg" name="message" rows="5" placeholder="想解決什麼問題、目標對象是誰、希望達成的效果……想到什麼都可以寫。" data-label="需求說明"></textarea></div>
@@ -227,6 +263,6 @@
 
 <div class="ycur" id="ycur" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 3 L34 18 L20 21 L13 34 Z"/></svg><span class="ycur__tag">YOU</span></div>
 
-<script src="site.js?v=202612032130"></script>
+<script src="site.js?v=202612031510"></script>
 </body>
 </html>

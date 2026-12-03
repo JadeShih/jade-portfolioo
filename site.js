@@ -246,13 +246,15 @@
   sync();
 })();
 
-/* Works 頁：依類別篩選作品，並顯示數量
+/* Works 頁：依產業篩選作品，並顯示數量
+   - 篩選器是產業（data-industry）：全部／金融財經／健康美妝／消費科技；作品類型（data-cat）是卡片上的小標籤
+   - 網址 ?industry=finance 直接帶入產業（開發客戶時傳這個連結）；?cat=graphic 帶入作品類型（About 能力卡用），可在數量那行清除
    - 看得到的卡片依序重新編號 01、02…（不會因為篩選出現跳號）
-   - 篩選結果寫進網址 ?cat=uiux，分享連結或重新整理都會停在同一個分類 */
+   - 選到有 data-pitch 的產業時，作品上方出現一句定位文字 */
 (function(){
   var bar=document.querySelector('.wk-filters');if(!bar)return;
-  var cards=[].slice.call(document.querySelectorAll('.wk-card')),btns=[].slice.call(bar.querySelectorAll('.wk-filter')),out=document.getElementById('wkCount');
-  var alias={package:'integrated',event:'integrated',video:'integrated'}; // 舊分類網址
+  var cards=[].slice.call(document.querySelectorAll('.wk-card')),btns=[].slice.call(bar.querySelectorAll('.wk-filter')),out=document.getElementById('wkCount'),pitch=document.getElementById('wkPitch');
+  var TYPES={graphic:'平面設計',integrated:'整合設計',uiux:'UI/UX'},alias={package:'integrated',event:'integrated',video:'integrated'}; // 舊分類網址
   /* 卡片配色：照順序排，每張都跟前 3 張不同色 → 一排 3 張（上下左右）、2 張、1 張都不會跟相鄰的撞色；
      六色平均使用；「全部」時前 4 件沿用首頁精選的顏色（HTML 已先寫好同樣結果，載入時不會閃色） */
   var TONES=['lime','coral','cyan','yellow','pink','lavender'],SEED=['coral','cyan','lime','lavender'];
@@ -270,13 +272,15 @@
       out.push(t);c.setAttribute('data-tone',t);
     });
   }
-  btns.forEach(function(b){var k=b.getAttribute('data-filter');b.querySelector('.wk-filter__n').textContent=k==='all'?cards.length:cards.filter(function(c){return c.getAttribute('data-cat')===k}).length});
-  /* 手機看「全部」時先顯示前 12 張，其餘按「看更多作品」再展開（選分類時照常全部顯示）；
+  var curK='all',curT='';
+  function match(c,k,t){return (k==='all'||c.getAttribute('data-industry')===k)&&(!t||c.getAttribute('data-cat')===t)}
+  function counts(){btns.forEach(function(b){var k=b.getAttribute('data-filter'),n=cards.filter(function(c){return match(c,k,curT)}).length;b.querySelector('.wk-filter__n').textContent=n;b.disabled=!n}) /* 帶入類型後沒有作品的產業先停用，避免點了出現空白 */}
+  /* 手機看「全部」時先顯示前 12 張，其餘按「看更多作品」再展開（選產業或類型時照常全部顯示）；
      聯絡卡放在最後一排剩下的空格（一排 3 張時補滿 2 格、2 張時補 1 格，剛好排滿就自己一整排） */
-  var grid=document.getElementById('wkGrid'),more=document.getElementById('wkMore'),cta=document.getElementById('wkCta'),LIMIT=12,expanded=false,curK='all';
+  var grid=document.getElementById('wkGrid'),more=document.getElementById('wkMore'),cta=document.getElementById('wkCta'),LIMIT=12,expanded=false;
   var mob=matchMedia('(max-width:760px)');
   function layout(){
-    var vis=cards.filter(function(c){return !c.hidden}),clip=curK==='all'&&!expanded&&mob.matches&&vis.length>LIMIT;
+    var vis=cards.filter(function(c){return !c.hidden}),clip=curK==='all'&&!curT&&!expanded&&mob.matches&&vis.length>LIMIT;
     vis.forEach(function(c,i){c.classList.toggle('is-extra',clip&&i>=LIMIT)});
     if(more){more.hidden=!clip;if(clip)more.querySelector('span').textContent='看全部 '+vis.length+' 件作品'}
     /* 手機還沒按「看全部」時先不出現聯絡卡：避免兩顆按鈕疊在一起；展開後它會出現在全部作品的最後 */
@@ -292,17 +296,27 @@
   if(mob.addEventListener)mob.addEventListener('change',layout);window.addEventListener('resize',layout);
   function apply(k,anim){
     var b0=btns.filter(function(b){return b.getAttribute('data-filter')===k})[0];if(!b0){k='all';b0=btns[0]}
-    var all=k==='all',n=0;
-    paint(cards.filter(function(c){return all||c.getAttribute('data-cat')===k}),all);
+    var all=k==='all'&&!curT,n=0;
+    paint(cards.filter(function(c){return match(c,k,curT)}),all);
     cards.forEach(function(c){
-      var on=all||c.getAttribute('data-cat')===k;
+      var on=match(c,k,curT);
       c.hidden=!on;c.classList.remove('is-in');
       if(on){n++;var i=c.querySelector('.jade-project-card__index');if(i)i.textContent=(n<10?'0':'')+n;if(anim){void c.offsetWidth;c.classList.add('is-in')}}
     });
     btns.forEach(function(b){b.setAttribute('aria-pressed',b===b0?'true':'false')});
-    out.textContent=(all?'全部作品':b0.firstChild.textContent)+'・共 '+n+' 件';
+    var name=k==='all'?'全部作品':b0.firstChild.textContent;
+    out.textContent=(curT?name+'・'+TYPES[curT]:name)+'・共 '+n+' 件';
+    /* 從 About 帶進來的作品類型：在篩選列最前面顯示成「平面設計 ✕」的已套用標籤，按 ✕ 清除後就消失 */
+    var chip=bar.querySelector('.wk-applied');
+    if(curT&&!chip){chip=document.createElement('button');chip.type='button';chip.className='wk-filter wk-applied';
+      chip.addEventListener('click',function(){curT='';counts();apply(curK,true);var f=btns.filter(function(b){return b.getAttribute('aria-pressed')==='true'})[0];if(f)f.focus()});bar.insertBefore(chip,bar.firstChild)}
+    if(chip){if(curT){chip.innerHTML='';chip.appendChild(document.createTextNode(TYPES[curT]));var xx=document.createElement('span');xx.className='wk-applied__x';xx.setAttribute('aria-hidden','true');xx.textContent='✕';chip.appendChild(xx);chip.setAttribute('aria-label','清除作品類型：'+TYPES[curT])}else{bar.removeChild(chip)}}
+    var p=b0.getAttribute('data-pitch');if(pitch){pitch.hidden=!p;pitch.textContent=p||''}
+    /* 產業有定位文字時，數量那行不用再寫（按鈕上已有件數） */
+    out.hidden=!!p;
     curK=k;if(grid)grid.classList.toggle('is-feat-layout',all);layout();
-    try{var u=new URL(location.href);if(all)u.searchParams.delete('cat');else u.searchParams.set('cat',k);history.replaceState(history.state,'',u)}catch(e){}
+    try{var u=new URL(location.href);u.searchParams.delete('cat');if(curT)u.searchParams.set('cat',curT);
+      if(k==='all')u.searchParams.delete('industry');else u.searchParams.set('industry',k);history.replaceState(history.state,'',u)}catch(e){}
   }
   btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-filter'),true)})});
   /* 手機分類列一排左右滑：還有內容在畫面外的那一側淡出提示；點了某個分類就把它捲進畫面 */
@@ -310,8 +324,9 @@
   bar.addEventListener('scroll',fade,{passive:true});window.addEventListener('resize',fade);
   btns.forEach(function(b){b.addEventListener('click',function(){if(bar.scrollWidth>bar.clientWidth&&b.scrollIntoView)b.scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'})})});
   setTimeout(fade,0);
-  var q='';try{q=new URL(location.href).searchParams.get('cat')||''}catch(e){}
-  apply(alias[q]||q||'all',true);
+  var qi='',qc='';try{var sp=new URL(location.href).searchParams;qi=sp.get('industry')||'';qc=sp.get('cat')||''}catch(e){}
+  qc=alias[qc]||qc;curT=TYPES[qc]?qc:'';
+  counts();apply(qi||'all',true);
 })();
 
 /* 作品詳細頁：點擊照片放大檢視（可用左右鍵切換、Esc 關閉）

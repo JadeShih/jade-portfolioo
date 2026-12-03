@@ -3030,3 +3030,21 @@ a.ct-status-art:focus-visible{outline:3px solid var(--jade-sys-color-primary);ou
 .ct-submit__note{margin:0;flex:1 1 220px;font:500 13px/1.6 var(--font-plain),"Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface-variant)}
 .ct-submit__note::before{content:"✦ ";color:var(--jade-sys-color-primary)}
 .ct-submit .ct-status-msg{flex-basis:100%}
+/* 首屏文字一開始就顯示（手機、平板直式）：標題、副標、按鈕不做進場動畫；貼紙、虛線框等動態照舊 */
+@media (max-width:900px){
+  .page-home .hero__title .ln>span,.page-home .hero__sub,.page-home .hero__cta{animation:none}
+  /* 標題包在虛線框裡，框的淡入會連帶讓標題慢慢浮現，所以框本身也不淡入（虛線流動、角點彈出照舊） */
+  .page-home .frame{animation:none}
+}
+/* Works 產業篩選：卡片上的作品類型小標籤、金融定位文字、清除類型條件 */
+.wk-type{display:inline-block;margin-right:8px;padding:0 8px;border:1.5px solid currentColor;border-radius:999px;font:700 12px/18px var(--font-plain),"Noto Sans TC",sans-serif;letter-spacing:.02em;vertical-align:1px;white-space:nowrap}
+.wk-pitch{max-width:36em;margin:var(--jade-sys-spacing-6) auto 0;text-align:center;text-wrap:balance;font:700 clamp(16px,1.5vw,19px)/1.6 var(--font-plain),"Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface)}
+.wk-pitch[hidden]{display:none}
+/* 數量那行藏起來時，定位文字自己留出跟作品之間的距離；帶入類型而數量那行出現時，再拉近一點 */
+.wk-pitch{margin-bottom:var(--jade-sys-spacing-12)}
+.wk-pitch:not([hidden])+.wk-count{margin-top:calc(var(--jade-sys-spacing-2) - var(--jade-sys-spacing-12))}
+/* 從 About 帶進來的作品類型：篩選列最前面的已套用標籤（亮綠底＋✕，跟產業按鈕區分） */
+.wk-filter.wk-applied{background:var(--jade-sys-color-secondary);color:var(--jade-sys-color-on-secondary);gap:6px}
+.wk-applied__x{font-size:13px;line-height:1}
+.wk-filter.wk-applied:hover{background:var(--jade-sys-color-outline);color:var(--jade-sys-color-secondary)}
+.wk-filter:disabled{opacity:.4;cursor:default;pointer-events:none}

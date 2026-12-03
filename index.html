@@ -24,9 +24,13 @@
 <!-- share:end -->
 <title>Jade Shih — 品牌平面設計 / 整合設計</title>
 <meta name="description" content="Jade Shih，十年品牌平面與整合設計經驗，專長 Graphic × UI/UX × AI。">
+<!-- 字型：先連線；中文字型的 CSS 很大，不擋第一次畫面 -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;900&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;900&display=swap"></noscript>
 <link rel="stylesheet" href="jade-portfolio-ds/tokens.css?v=202611131750">
-<link rel="stylesheet" href="jade-portfolio-ds/components/bundle.css?v=202611131750">
-<link rel="stylesheet" href="site.css?v=202612041520">
+<link rel="stylesheet" href="jade-portfolio-ds/components/bundle.css?v=202612031200">
+<link rel="stylesheet" href="site.css?v=202612031510">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page-home flow-waves">
@@ -93,6 +97,7 @@
     </div>
   </nav>
 </header>
+<script>/* 不等 site.js：hero 一出現就排好換幕，避免網路慢時標題一直藏著 */(function(){var h=document.querySelector('.page-home .hero');if(!h||!window.matchMedia)return;function go(){h.classList.add('is-scattered')}if(matchMedia('(min-width:901px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(go,1000);else go()})()</script>
 
 <section class="sec about" data-theme="light" id="about" aria-labelledby="t-about">
   <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0 40 C 240 0, 480 0, 720 28 S 1200 64, 1440 20 V64 H0 Z" fill="currentColor"/></svg></div>
@@ -248,8 +253,8 @@
   <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0 40 C 240 0, 480 0, 720 28 S 1200 64, 1440 20 V64 H0 Z" fill="currentColor"/></svg></div>
   <div class="wrap">
     <p class="eyebrow">Status · Available</p>
-    <h2 class="sec__title" id="t-contact">Open for work<small>歡迎聊聊合作或職缺</small></h2>
-    <p class="sec__lead">正在尋找品牌設計、整合設計或 UI/UX 的新機會，也接受接案合作。</p>
+    <h2 class="sec__title" id="t-contact">Open for projects<small>歡迎聊聊專案合作</small></h2>
+    <p class="sec__lead">接受品牌設計、整合設計與 UI/UX 的專案合作，歡迎和我聊聊你的需求。</p>
     <!-- 主要行動：填寫專案詢價表單（Email 在頁尾） -->
     <div class="contact__actions"><a class="jade-primary-button contact__cta" href="contact.html#inquiry"><span>填寫專案需求</span><span class="jade-primary-button__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
   </div>
@@ -278,6 +283,6 @@
 <div class="ycur" id="ycur" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 3 L34 18 L20 21 L13 34 Z"/></svg><span class="ycur__tag">YOU</span></div>
 
 
-<script src="site.js?v=202612032130"></script>
+<script src="site.js?v=202612031510"></script>
 </body>
 </html>
