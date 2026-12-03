@@ -3051,3 +3051,13 @@ a.ct-status-art:focus-visible{outline:3px solid var(--jade-sys-color-primary);ou
 
 /* 聯絡頁 Email：最窄的手機（< 375px）字縮小一點，讓 hello@jadeshihdesign.com 排在同一行，不會把 .com 擠到下一行 */
 @media (max-width:374px){.ct-mail{font-size:20px}}
+
+/* 詢價表單補充區塊：標題旁的「選填・不確定可跳過」 */
+.ct-cond__note{margin-left:8px;font-weight:500;font-size:12px;color:var(--jade-sys-color-on-surface-variant)}
+
+/* 補充區塊右上角的 ✕（取消這個服務） */
+.ct-cond{position:relative}
+.ct-cond__t{padding-right:36px}
+.ct-cond__x{position:absolute;top:8px;right:8px;display:flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--jade-sys-color-on-surface);font:700 14px/1 var(--font-plain),sans-serif;cursor:pointer;transition:background .2s}
+.ct-cond__x:hover{background:var(--jade-sys-color-surface-contrast);color:var(--jade-sys-color-secondary)}
+.ct-cond__x:focus-visible{outline:2px solid var(--jade-sys-color-focus-ring);outline-offset:2px}

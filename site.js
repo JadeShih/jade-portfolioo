@@ -172,7 +172,7 @@
 
 /* Let's talk 專案需求詢價表單：檢查必填欄位後，透過 Web3Forms 直接寄到 Jade 的 Gmail
    （網站是靜態網頁，沒有自己的伺服器，所以用 Web3Forms 代寄。金鑰只能用來寄信到 Jade 的信箱，放在網頁上是正常的）
-   - 設計服務類型可複選；依選到的服務顯示對應的補充欄位（.ct-cond[data-for]），沒顯示的欄位不會寄出
+   - 設計服務類型可複選；依選到的服務顯示對應的補充欄位（.ct-cond[data-for]），最新點的排最上面；沒顯示的欄位不會寄出
    - 寄出時依畫面順序把所有看得到、有填的欄位整理成「區塊編號 欄位名稱：內容」，複選用「、」串起來 */
 (function(){
   var f=document.getElementById('inquiry');if(!f)return;
@@ -184,12 +184,29 @@
   function chosen(){return svcs.filter(function(i){return i.checked}).map(function(i){return i.value})}
   /* 看不到的欄位一律 disabled：不會被鍵盤 Tab 到，也不會被收進寄出的內容 */
   function setOn(box,on){box.hidden=!on;[].forEach.call(box.querySelectorAll('input,select,textarea'),function(el){el.disabled=!on})}
+  /* 補充區塊依「點選順序」排：最新點的服務，它的區塊排在服務類型正下方（最上面），不用往下找 */
+  var order=chosen(),anchor=svcBox;
+  function arrange(){
+    var prev=anchor;
+    order.forEach(function(v){var box=conds.filter(function(b){return b.getAttribute('data-for')===v})[0];
+      if(box){if(prev.nextElementSibling!==box)prev.parentNode.insertBefore(box,prev.nextElementSibling);prev=box}});
+  }
   function sync(){
     var c=chosen();
+    order=order.filter(function(v){return c.indexOf(v)>-1});
+    c.forEach(function(v){if(order.indexOf(v)<0)order.push(v)});
+    arrange();
     conds.forEach(function(box){setOn(box,c.indexOf(box.getAttribute('data-for'))>-1)});
     if(tbd)date.disabled=tbd.checked;
   }
-  svcs.forEach(function(i){i.addEventListener('change',function(){sync();if(svcBox.classList.contains('is-invalid'))checkSvc()})});
+  /* 每個補充區塊右上角的 ✕：等於取消這個服務（區塊收起來，焦點回到那顆服務按鈕） */
+  conds.forEach(function(box){
+    var v=box.getAttribute('data-for'),inp=svcs.filter(function(i){return i.value===v})[0];if(!inp)return;
+    var x=document.createElement('button');x.type='button';x.className='ct-cond__x';x.setAttribute('aria-label','移除「'+v+'」');x.innerHTML='<span aria-hidden="true">✕</span>';
+    x.addEventListener('click',function(){inp.checked=false;sync();if(svcBox.classList.contains('is-invalid'))checkSvc();inp.focus({preventScroll:true})});
+    box.insertBefore(x,box.firstChild);
+  });
+  svcs.forEach(function(i){i.addEventListener('change',function(){if(i.checked){order=order.filter(function(v){return v!==i.value});order.unshift(i.value)}sync();if(svcBox.classList.contains('is-invalid'))checkSvc()})});
   /* 同一組裡選「尚未確定」就取消其他選項；選其他選項就取消「尚未確定」 */
   [].forEach.call(f.querySelectorAll('.ct-choice input[type="checkbox"]:not([name="service"])'),function(i){i.addEventListener('change',function(){
     if(!i.checked)return;var g=f.querySelectorAll('input[name="'+i.name+'"]');
