@@ -1133,3 +1133,29 @@
       b.setAttribute("aria-expanded",o?"true":"false");b.firstChild.textContent=o?"收合":"展開閱讀"});
   });
 })();
+
+/* About 數據：數字下方手繪底線。捲到畫面內依序畫出；桌機滑鼠移到該格時換一條隨機線重畫一次（樣式在 site.css .draw-line） */
+(function(){
+  var nums=[].slice.call(document.querySelectorAll(".stats .stat__num"));if(!nums.length)return;
+  var P=["M8 26C62 14 112 34 162 22S252 12 292 22",
+         "M10 30C92 22 192 14 290 10",
+         "M10 22C80 31 150 31 210 21C242 15 232 7 216 13C200 20 240 31 292 23",
+         "M8 16C100 12 200 14 290 17C220 21 120 25 44 30"];
+  var calm=matchMedia("(prefers-reduced-motion:reduce)"),fine=matchMedia("(hover:hover) and (pointer:fine)"),last=-1;
+  function pick(){var i;do{i=Math.floor(Math.random()*P.length)}while(i===last);last=i;return P[i]}
+  function set(path){path.setAttribute("d",pick());path.style.setProperty("--len",Math.ceil(path.getTotalLength())+1)}
+  nums.forEach(function(n,k){
+    var s=document.createElement("span");s.className="draw-line";s.setAttribute("aria-hidden","true");
+    s.innerHTML="<svg viewBox=\"0 0 300 40\" preserveAspectRatio=\"none\" focusable=\"false\"><path/></svg>";
+    n.appendChild(s);var path=s.querySelector("path");set(path);n.style.setProperty("--dl-delay",(k*.15)+"s");
+    var li=n.closest(".stat");
+    li.addEventListener("pointerenter",function(e){
+      if(e.pointerType==="touch"||!fine.matches||calm.matches||!n.classList.contains("is-drawn"))return;
+      n.classList.remove("is-drawn");set(path);path.getBoundingClientRect();
+      n.style.setProperty("--dl-delay","0s");n.classList.add("is-drawn");
+    });
+  });
+  if(calm.matches||!("IntersectionObserver" in window)){nums.forEach(function(n){n.classList.add("is-drawn")});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("is-drawn");io.unobserve(e.target)}})},{threshold:.6});
+  nums.forEach(function(n){io.observe(n)});
+})();

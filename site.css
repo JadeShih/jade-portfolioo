@@ -3141,3 +3141,11 @@ a.ct-status-art:focus-visible{outline:3px solid var(--jade-sys-color-primary);ou
   .cs-card.is-open .cs-card__more svg{transform:rotate(180deg)}
   .cs-card__more:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 }
+
+/* About 數據：數字下方手繪底線（參考 Osmo 的 draw-underline 效果自寫，不載入 GSAP；畫線動畫由 site.js 觸發） */
+.stat__num{position:relative;margin-bottom:14px}
+.draw-line{position:absolute;left:50%;bottom:-18px;width:max(124%,104px);height:20px;transform:translateX(-50%);pointer-events:none}
+.draw-line svg{display:block;width:100%;height:100%;overflow:visible}
+.draw-line path{fill:none;stroke:var(--jade-sys-color-primary);stroke-width:12;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len,400);stroke-dashoffset:var(--len,400);transition:none}
+.is-drawn .draw-line path{stroke-dashoffset:0;transition:stroke-dashoffset .75s cubic-bezier(.65,0,.35,1) var(--dl-delay,0s)}
+@media (prefers-reduced-motion:reduce){.is-drawn .draw-line path{transition:none}}
