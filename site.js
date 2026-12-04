@@ -66,7 +66,7 @@
 })();
 /* 首頁手機：橫向滑動列下方加位置圓點，滑動時標出目前那張（只在 ≤760px 顯示，圓點只是提示、不能點） */
 (function(){
-  var list=[['.page-home .timeline','li'],['.page-home .deck__track','.deck__item'],['.page-home .ind-grid','.ind']];
+  var list=[['.page-home .timeline','li'],['.page-home .deck__track','.deck__item'],['.page-home .gw__grid','.gw__cell'],['.page-home .ind-grid','.ind']];
   list.forEach(function(p){
     var sc=document.querySelector(p[0]);if(!sc)return;
     var items=[].slice.call(sc.querySelectorAll(':scope>'+p[1]));if(items.length<2)return;
@@ -1099,4 +1099,22 @@
   });
   document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('.ct-hint')))closeAll()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
+})();
+
+/* 首頁精選作品：3D 透視故障效果（參考 Codrops GlitchPerspective，MIT 授權；樣式在 site.css .gw）
+   滑鼠移入或鍵盤聚焦時加 is-glitch；手機／平板沒有滑鼠，卡片整張滑進畫面時自動播放約 1.3 秒 */
+(function(){
+  var items=[].slice.call(document.querySelectorAll('.gw__item'));if(!items.length)return;
+  var calm=matchMedia('(prefers-reduced-motion:reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)');
+  function on(a){a.classList.add('is-glitch')}function off(a){a.classList.remove('is-glitch')}
+  items.forEach(function(a){
+    a.addEventListener('pointerenter',function(e){if(e.pointerType!=='touch')on(a)});
+    a.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')off(a)});
+    a.addEventListener('focus',function(){on(a)});a.addEventListener('blur',function(){off(a)});
+  });
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    var a=e.target;if(fine.matches||calm.matches||!e.isIntersecting||a._gt)return;
+    on(a);a._gt=setTimeout(function(){a._gt=0;if(document.activeElement!==a)off(a)},1300)})},{threshold:.9});
+  items.forEach(function(a){io.observe(a)});
 })();
