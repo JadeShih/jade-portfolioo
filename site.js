@@ -1118,3 +1118,18 @@
     on(a);a._gt=setTimeout(function(){a._gt=0;if(document.activeElement!==a)off(a)},1300)})},{threshold:.9});
   items.forEach(function(a){io.observe(a)});
 })();
+
+/* 案例頁 What I made／What happened next：手機版預設收合成兩行，按「展開閱讀」看全文（樣式在 site.css .cs-card--fold） */
+(function(){
+  var cards=[].slice.call(document.querySelectorAll(".cs-card"));
+  cards.forEach(function(card,i){
+    var t=card.querySelector(".cs-card__text");if(!t)return;
+    t.id=t.id||("cs-card-text-"+(i+1));
+    var b=document.createElement("button");b.type="button";b.className="cs-card__more";
+    b.setAttribute("aria-controls",t.id);b.setAttribute("aria-expanded","false");
+    b.innerHTML="<span>展開閱讀</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
+    t.insertAdjacentElement("afterend",b);card.classList.add("cs-card--fold");
+    b.addEventListener("click",function(){var o=card.classList.toggle("is-open");
+      b.setAttribute("aria-expanded",o?"true":"false");b.firstChild.textContent=o?"收合":"展開閱讀"});
+  });
+})();
