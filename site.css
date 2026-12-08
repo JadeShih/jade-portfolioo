@@ -431,6 +431,13 @@ html,body{overflow-x:clip}
 .ab-me__lead{margin:var(--jade-sys-spacing-4) 0 0;font:700 clamp(22px,2.2vw,30px)/1.5 "Noto Sans TC",var(--font-plain),sans-serif;color:var(--jade-sys-color-on-surface);text-wrap:pretty}
 .ab-me__facts{display:grid;gap:10px;margin:var(--jade-sys-spacing-8) 0 0;padding:0;list-style:none;font:500 15px/1.5 var(--font-plain),"Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface-variant)}
 .ab-me__facts b{display:inline-block;min-width:96px;font:600 12px/1 var(--font-plain);letter-spacing:.14em;text-transform:uppercase;color:var(--jade-sys-color-primary-emphasis)}
+/* Profile 的 Threads 連結：底線提示可點，新分頁開啟 */
+.ab-me__link{position:relative;color:var(--jade-sys-color-primary);font-weight:600;text-decoration:underline;text-decoration-color:var(--jade-sys-color-secondary);text-decoration-thickness:2px;text-underline-offset:4px}
+.ab-me__link::after{content:"";position:absolute;inset:-8px -4px}
+.ab-me__arrow{display:inline-block;margin-left:4px;font-size:.85em;transition:translate 200ms var(--ease)}
+@media (hover:hover) and (pointer:fine){.ab-me__link:hover{color:var(--jade-sys-color-secondary)}.ab-me__link:hover .ab-me__arrow{translate:2px -2px}}
+.ab-me__link:focus-visible{outline:3px solid var(--jade-sys-color-primary);outline-offset:4px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){.ab-me__arrow{transition:none}}
 .ab-me__actions{display:flex;flex-wrap:wrap;gap:var(--jade-sys-spacing-4);margin-top:var(--jade-sys-spacing-8)}
 .ab-me__actions .jade-primary-button{cursor:pointer}
 
