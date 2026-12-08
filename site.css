@@ -3174,6 +3174,12 @@ a.ct-status-art:focus-visible{outline:3px solid var(--jade-sys-color-primary);ou
 .foot__qr{width:72px;padding:4px;border-radius:12px}
 .foot__col .foot__line-link{display:inline-flex;align-items:center;gap:6px}
 .foot__line-link svg{flex:none;width:18px;height:18px;color:var(--line-green)}
+/* footer：Threads 連結（LINE 加好友下方） */
+.foot__col .foot__social{display:inline-flex;align-items:center;gap:6px}
+.foot__social svg{flex:none;width:18px;height:18px}
+.foot__arrow{font-size:.85em;transition:translate 200ms var(--ease)}
+@media (hover:hover) and (pointer:fine){.foot__social:hover .foot__arrow{translate:2px -2px}}
+@media (prefers-reduced-motion:reduce){.foot__arrow{transition:none}}
 /* 觸控裝置（手機、平板）：不顯示 QR code 與「用手機掃描」提示，按鈕撐滿卡片 */
 @media (hover:none),(pointer:coarse){
   .line-qr,.line-hint{display:none!important}
