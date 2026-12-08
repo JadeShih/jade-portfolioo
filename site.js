@@ -220,9 +220,13 @@
   function checkSvc(){var m=chosen().length?'':'請至少選擇一項設計需求類型';document.getElementById('e-services').textContent=m;svcBox.classList.toggle('is-invalid',!!m);return !m}
   rules.forEach(function(r){var el=document.getElementById(r[0]);el.addEventListener('input',function(){if(el.classList.contains('is-invalid'))check(r)})});
 
-  /* 整理寄出的內容：欄位名稱取 data-label，前面加上所在區塊編號（01–04） */
+  /* 整理寄出的內容：欄位名稱取 data-label，前面加上所在區塊編號（01–04）
+     「設計需求類型」每項加編號（① 平面設計、② 包裝設計…）；
+     各服務的補充題合併成一個區塊（例：「02 ① 平面設計」底下一行一題），
+     區塊編號、順序跟「設計需求類型」那一行一樣，緊接在它後面 */
+  var NUM=['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩'];
   function collect(){
-    var out={},seen={};
+    var rows=[],groups={},seen={},svcNo='';
     [].forEach.call(f.querySelectorAll('[data-label]'),function(box){
       var name=box.getAttribute('data-label'),val='';
       if(box.closest('[hidden]'))return;
@@ -230,8 +234,16 @@
       else if(box.id==='f-date'&&tbd&&tbd.checked){val='尚未確定'}
       else{if(box.disabled)return;val=box.value.trim()}
       var sec=box.closest('.ct-sec'),no=sec?sec.querySelector('.ct-sec__no').textContent+' ':'';
+      var cond=box.closest('.ct-cond[data-for]');
+      if(cond){var g=cond.getAttribute('data-for');(groups[g]=groups[g]||[]).push(name.split('｜').pop()+'：'+(val||'—'));return}
       var key=no+name;if(seen[key])return;seen[key]=1;
-      out[key]=val||'—';
+      if(box===svcBox){svcNo=no;rows.push([key,chosen().map(function(v,i){return NUM[i]+' '+v}).join('、')||'—']);rows.push(null);return}
+      rows.push([key,val||'—']);
+    });
+    var out={};
+    rows.forEach(function(r){
+      if(r){out[r[0]]=r[1];return}
+      chosen().forEach(function(v,i){if(groups[v])out[svcNo+NUM[i]+' '+v]=groups[v].join('\n')});
     });
     return out;
   }
