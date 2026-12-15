@@ -1,4 +1,20 @@
 /* Jade Shih 作品集：全站共用程式；每段都會先檢查頁面上有沒有對應元素 */
+/* 轉換追蹤：送事件到 GTM（dataLayer），GTM 再轉給 GA4；Clarity 也記一份方便篩錄影
+   - copy_email：聯絡頁「複製 Email」按鈕（在複製那段呼叫）
+   - click_email / click_line / click_threads：全站任何 Email、LINE、Threads 連結被點，link_location = 在頁面哪一區（nav／footer／main）
+   - generate_lead：聯絡表單真的寄出成功才送（在下面表單那段呼叫），services = 勾選的服務；不送姓名、Email 等個資 */
+window.jadeTrack=function(name,params){
+  var d={event:name};for(var k in params)d[k]=params[k];
+  (window.dataLayer=window.dataLayer||[]).push(d);
+  if(typeof window.clarity==='function')window.clarity('event',name);
+};
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  var h=a.getAttribute('href'),ev=/^mailto:/i.test(h)?'click_email':/\/\/(line\.me|lin\.ee)\//i.test(h)?'click_line':/\/\/(www\.)?threads\.(net|com)\//i.test(h)?'click_threads':'';
+  if(!ev)return;
+  var zone=a.closest('footer')?'footer':a.closest('nav,header')?'nav':'main';
+  window.jadeTrack(ev,{link_location:zone});
+},true);
 (function(){
   var f=document.getElementById('heroFrame'),l=document.getElementById('frameSize');
   if(!f||!l||!('ResizeObserver' in window))return;
@@ -154,6 +170,7 @@
     function done(t){b.textContent=t;b.classList.add('is-done');setTimeout(function(){b.textContent=label;b.classList.remove('is-done')},1800)}
     b.addEventListener('click',function(){
       var v=b.getAttribute('data-copy'),mail=b.parentNode.querySelector('.contact__mail');
+      window.jadeTrack('copy_email',{link_location:'main'});
       function fallback(){var r=document.createRange();r.selectNodeContents(mail);var sel=getSelection();sel.removeAllRanges();sel.addRange(r);done('已選取，按 Ctrl+C')}
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){done('已複製')},fallback)}else fallback();
     });
@@ -267,6 +284,7 @@
     .then(function(sent){
       busy(false);
       if(!sent){fail();return}
+      window.jadeTrack('generate_lead',{form_name:'inquiry',services:c.join('、')});
       f.reset();sync();st.className='ct-status-msg is-done';st.textContent='已送出，謝謝您！我會依需求評估後，盡快回覆到您留下的 Email。';
     })
     .catch(function(){busy(false);fail()});
