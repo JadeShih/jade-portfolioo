@@ -3206,6 +3206,15 @@ a.ct-status-art:focus-visible{outline:3px solid var(--jade-sys-color-primary);ou
   .page-home main>#work{order:1}
   .page-home #work>.wave,.page-home #brands>.wave{display:none} /* 藍接藍、淺接淺，不需要波浪 */
   .page-home #work.sec{background-position:50% 0} /* 格線跟 hero 一樣水平置中，交界的直線才會接起來 */
+  /* 精選作品移上來後，About 的流動波浪在 DOM 裡比 #work 早，會被 #work 蓋住、交界變成直線；把波浪疊到上面 */
+  .page-home #about>.wave{z-index:1}
+  /* 間距縮短（Figma 註記）：hero 下方原本留給淺色波浪的空間，現在接的是藍色作品區，少留 24px；
+     高度一起減 24px，虛線框大小不變。作品區上方沒有波浪，不用再留 52px */
+  .page-home .hero{min-height:calc(min(92svh,748px) - 24px);padding-bottom:116px}
+  .page-home #work>.wrap{padding-top:24px}
+  /* 經歷 → 合作品牌：淺接淺、中間沒有波浪，間距從約 148px 縮到約 80px */
+  .page-home #career>.wrap{padding-bottom:48px}
+  .page-home #brands>.wrap{padding-top:32px}
 }
 
 /* 首頁合作品牌：產業標題連到作品頁並自動篩選（例如醫療保健 → works.html?industry=health） */
