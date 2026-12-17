@@ -1132,10 +1132,10 @@ document.addEventListener('click',function(e){
 })();
 
 /* 首頁精選作品：3D 透視故障效果（參考 Codrops GlitchPerspective，MIT 授權；樣式在 site.css .gw）
-   滑鼠移入或鍵盤聚焦時加 is-glitch；手機／平板沒有滑鼠，卡片整張滑進畫面時自動播放約 1.3 秒 */
+   滑鼠移入或鍵盤聚焦時加 is-glitch；平板沒有滑鼠，卡片整張滑進畫面時自動播放約 1.3 秒；手機（760px 以下）不播 */
 (function(){
   var items=[].slice.call(document.querySelectorAll('.gw__item'));if(!items.length)return;
-  var calm=matchMedia('(prefers-reduced-motion:reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)');
+  var calm=matchMedia('(prefers-reduced-motion:reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)'),phone=matchMedia('(max-width:760px)'); /* 手機不自動播放故障效果（使用者決定先拿掉），平板照舊 */
   function on(a){a.classList.add('is-glitch')}function off(a){a.classList.remove('is-glitch')}
   items.forEach(function(a){
     a.addEventListener('pointerenter',function(e){if(e.pointerType!=='touch')on(a)});
@@ -1144,7 +1144,7 @@ document.addEventListener('click',function(e){
   });
   if(!('IntersectionObserver' in window))return;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
-    var a=e.target;if(fine.matches||calm.matches||!e.isIntersecting||a._gt)return;
+    var a=e.target;if(fine.matches||calm.matches||phone.matches||!e.isIntersecting||a._gt)return;
     on(a);a._gt=setTimeout(function(){a._gt=0;if(document.activeElement!==a)off(a)},1300)})},{threshold:.9});
   items.forEach(function(a){io.observe(a)});
 })();
