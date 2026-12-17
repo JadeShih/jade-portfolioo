@@ -818,7 +818,7 @@ document.addEventListener('click',function(e){
 /* 手機版全螢幕選單 */
 (function(){var nav=document.querySelector('.jade-navigation-bar');if(!nav)return;
   var links=[].slice.call(nav.querySelectorAll('.jade-navigation-bar__links a')),talk=nav.querySelector('.jade-secondary-button'),brand=nav.querySelector('.jade-navigation-bar__brand');
-  var ZH={works:'作品',about:'關於我',playground:'實驗場',contact:'聯絡'},ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  var ZH={works:'作品',about:'關於我','side projects':'個人專案',contact:'聯絡'},ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
   var items=links.map(function(a){return{href:a.getAttribute('href'),en:a.textContent.trim(),cur:a.getAttribute('aria-current')==='page'}});
   if(talk)items.push({href:talk.getAttribute('href'),en:'Contact',cur:/contact\.html$/.test(location.pathname)});
   var btn=document.createElement('button');btn.type='button';btn.className='navmenu-btn';btn.setAttribute('aria-label','開啟選單');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','navmenu');

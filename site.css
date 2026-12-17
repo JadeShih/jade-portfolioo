@@ -3197,3 +3197,20 @@ a.ct-status-art:focus-visible{outline:3px solid var(--jade-sys-color-primary);ou
 }
 @media (max-width:760px){.line-cta{margin-bottom:var(--jade-sys-spacing-12)}}
 @media (prefers-reduced-motion:reduce){.line-btn{transition:none}.line-btn:hover{transform:none}}
+
+/* 手機首頁：精選作品移到 hero 後面第一區（Clarity：約 27% 手機訪客在捲到作品前就離開）。只用 CSS 排序，桌機／iPad 不變 */
+@media (max-width:760px){
+  .page-home main{display:flex;flex-direction:column}
+  .page-home main>*{order:2}
+  .page-home main>.hero{order:0}
+  .page-home main>#work{order:1}
+  .page-home #work>.wave,.page-home #brands>.wave{display:none} /* 藍接藍、淺接淺，不需要波浪 */
+  .page-home #work.sec{background-position:50% 0} /* 格線跟 hero 一樣水平置中，交界的直線才會接起來 */
+}
+
+/* 首頁合作品牌：產業標題連到作品頁並自動篩選（例如醫療保健 → works.html?industry=health） */
+.ind__link{color:inherit;text-decoration:underline;text-decoration-color:var(--jade-sys-color-secondary);text-decoration-thickness:3px;text-underline-offset:6px;border-radius:4px}
+.ind__arrow{display:inline-block;margin-left:6px;font-size:.7em;vertical-align:.15em;transition:translate 200ms var(--ease)}
+@media (hover:hover) and (pointer:fine){.ind__link:hover{text-decoration-color:currentColor}.ind__link:hover .ind__arrow{translate:2px -2px}}
+.ind__link:focus-visible{outline:3px solid var(--jade-sys-color-primary);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.ind__arrow{transition:none}}
