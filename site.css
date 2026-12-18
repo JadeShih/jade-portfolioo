@@ -450,7 +450,7 @@ html,body{overflow-x:clip}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--jade-sys-spacing-6);margin:0;padding:0 0 var(--jade-sys-spacing-12);list-style:none}
 .stat{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 /* 徽章：上下漂浮動在外層 .stat__art，傾斜和陰影留在圖片上。iPhone Safari 會把「自己在動的圖片」直接拿圖檔像素縮放，像素風徽章會糊；動外層它就會用裝置解析度重畫，比較銳利 */
-.stat__art{display:block;width:100%;max-width:240px;margin-bottom:var(--jade-sys-spacing-3);animation:stat-float 4.6s ease-in-out infinite alternate}
+.stat__art{display:block;box-sizing:content-box;width:100%;max-width:240px;padding:16px 18px 30px;margin:-16px -18px calc(var(--jade-sys-spacing-3) - 30px);animation:stat-float 4.6s ease-in-out infinite alternate} /* 四周留空間給陰影：iPhone 會在動態外層的邊界把陰影切成方塊，padding 加大範圍、負 margin 抵銷，版面位置不變 */
 .stat img{--r:-3deg;display:block;width:100%;height:auto;transform:rotate(var(--r));filter:drop-shadow(0 10px 10px var(--kc-shadow))}
 .stat:nth-child(even) img{--r:3deg}
 .stat:nth-child(1) .stat__art{animation-delay:0s}.stat:nth-child(2) .stat__art{animation-delay:-1.7s;animation-duration:5.2s}.stat:nth-child(3) .stat__art{animation-delay:-3.1s;animation-duration:4.2s}.stat:nth-child(4) .stat__art{animation-delay:-.9s;animation-duration:5s}
@@ -702,6 +702,7 @@ html,body{overflow-x:clip}
 .cs-card__deco{position:absolute;right:-26px;bottom:-30px;width:96px;height:96px;fill:var(--jade-ref-palette-neutral100);stroke:var(--jade-sys-color-outline);stroke-width:2.5;transform:rotate(12deg);animation:cs-deco-spin 14s linear infinite}
 @keyframes cs-deco-spin{from{transform:rotate(12deg)}to{transform:rotate(372deg)}}
 @media (prefers-reduced-motion:reduce){.cs-card__deco{animation:none}}
+@media (max-width:760px){.cs-card__deco{top:-30px;bottom:auto}} /* 手機：白色爆炸移到卡片右上角，不擠在「展開閱讀」旁邊 */
 /* 案例卡片裡的「客戶回饋」小按鈕（work-08 Why it matters）：點了截圖小卡從按鈕旁彈出（動態參考 ORBIS 小卡：從按鈕縮小旋轉的位置彈開），卡片不會被截圖撐長；定位在 site.js */
 .cs-proof{position:relative;z-index:1;display:inline-block;vertical-align:top;margin-top:var(--jade-sys-spacing-6)}
 .cs-card__more{vertical-align:top}
@@ -711,8 +712,9 @@ html,body{overflow-x:clip}
 .cs-proof-btn:focus-visible{outline:3px solid var(--jade-sys-color-outline);outline-offset:3px}
 .cs-proof.is-open .cs-proof-btn{background:var(--jade-sys-color-outline);color:var(--jade-ref-palette-neutral100)}
 @media (hover:hover) and (pointer:fine){.cs-proof-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--jade-sys-color-outline)}}
-.cs-proof__pop{position:fixed;left:0;top:0;z-index:60;width:min(340px,calc(100vw - 48px));padding:10px;border:2.5px solid var(--jade-sys-color-outline);border-radius:var(--jade-sys-shape-corner-large);background:var(--jade-ref-palette-neutral100);color:var(--jade-sys-color-outline);box-shadow:6px 6px 0 var(--jade-sys-color-outline);opacity:0;visibility:hidden;pointer-events:none;transform-origin:var(--ox,24px) var(--oy,100%);transform:rotate(-24deg) scale(.3);transition:transform 450ms cubic-bezier(.2,.8,.2,1.15),opacity 200ms cubic-bezier(.2,0,0,1),visibility 0s 450ms}
+.cs-proof__pop{position:fixed;left:0;top:0;z-index:60;width:min(340px,calc(100vw - 48px));max-width:340px;padding:10px;border:2.5px solid var(--jade-sys-color-outline);border-radius:var(--jade-sys-shape-corner-large);background:var(--jade-ref-palette-neutral100);color:var(--jade-sys-color-outline);box-shadow:6px 6px 0 var(--jade-sys-color-outline);opacity:0;visibility:hidden;pointer-events:none;transform-origin:var(--ox,24px) var(--oy,100%);transform:rotate(-24deg) scale(.3);transition:transform 450ms cubic-bezier(.2,.8,.2,1.15),opacity 200ms cubic-bezier(.2,0,0,1),visibility 0s 450ms}
 .cs-proof.is-open .cs-proof__pop{opacity:1;visibility:visible;pointer-events:auto;transform:rotate(-2deg) scale(1);transition-delay:0s}
+.cs-proof--wide .cs-proof__pop{max-width:560px} /* 橫幅圖（work-03 發想過程）小卡加寬，圖才看得清楚 */
 .cs-proof__img{display:block;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;background:none;cursor:zoom-in}
 .cs-proof__img img{display:block;width:100%;height:auto}
 .cs-proof__img:focus-visible{outline:3px solid var(--jade-sys-color-outline);outline-offset:3px}
