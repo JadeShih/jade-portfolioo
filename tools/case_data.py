@@ -403,7 +403,7 @@ CASES={
  'work-34-catalog':dict(
   num='31',tone='cyan',deco=(('flower','pink'),('blob','yellow')),
   title_en='Panasonic Catalog',title_zh='Panasonic 電材型錄',
-  desc='Jade Shih 作品：Panasonic 2020–2022 年度電材產品型錄，封面視覺與約 150 頁內頁系統化編排。',
+  desc='Jade Shih 作品：Panasonic 2020–2022 年度電材產品型錄，封面視覺與快 300 頁內頁系統化編排。',
   tags=['平面設計','Panasonic','2020'],tagline='',
   cover='work-34-Catalog/web-cover',cover_w=2400,cover_h=1600,cover_alt='Panasonic General Catalog 2020–2022 電材型錄封面並排立起，藍色科技光束與空間延伸視覺',
   meta=[('Client','Panasonic'),('Role','視覺設計・資訊編排'),('Deliverables','型錄'),('Year','2020')],
