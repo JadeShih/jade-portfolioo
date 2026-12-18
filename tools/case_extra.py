@@ -163,7 +163,7 @@ def chat():
     f'<section class="cs-sec">{sh("Spec","Every State Covered","完整狀態與規格","交付給工程的不只畫面，還包含 12 種 UI 狀態、iOS／Android 長按流程與搜尋規則。")}'
     f'<div class="hcar"><div class="hcar__track">'+''.join(f'<figure class="hcar__item">{(f"<div class=hcar__img>"+pic(C+c,1200,2470,x)+"</div>") if c else ph("畫面待提供","1200/2465")}<figcaption>{x}</figcaption></figure>' for x,c in states)+'</div><div class="kl-dots hcar__dots"></div></div></section>'
 
-    f'<section class="cs-sec ch-result">{sh("Outcome","What Happened Next","後續成果")}<p class="ch-big ch-big--sm">規格完整交付工程，<em>iOS／Android 雙平台上線。</em></p></section>'
+    f'<section class="cs-sec ch-result">{sh("Impact","Why It Matters","設計價值")}<p class="ch-big ch-big--sm">規格完整交付工程，<em>iOS／Android 雙平台上線。</em></p></section>'
   )
 
 def pdp(folder='work-07-pdp',h=8042,alt='天萃苑益生漾商品頁完整長圖'):
@@ -279,7 +279,7 @@ def vip():
       f'</div></section>'
     f'<section class="cs-sec">{sh("Key decisions","Design Decisions","關鍵設計決策")}{decs}</section>'
     f'<section class="cs-sec">{sh("Edge cases","Three Tricky Moments","三個邊界情境","切換時間不固定、入口頁又不是即時刷新，最容易讓用戶困惑的就是這三個時刻。")}<div class="ch-users vp-edges">{ed}</div></section>'
-    f'<section class="cs-sec ch-result">{sh("Outcome","What Happened Next","後續成果")}<p class="ch-big ch-big--sm">一場直播同時完成曝光與轉換，<em>不再依賴 YouTube 導流。</em></p></section>'
+    f'<section class="cs-sec ch-result">{sh("Impact","Why It Matters","設計價值")}<p class="ch-big ch-big--sm">一場直播同時完成曝光與轉換，<em>不再依賴 YouTube 導流。</em></p></section>'
   )
 
 def skill():
@@ -331,7 +331,7 @@ def skill():
     f'<section class="cs-sec">{sh("Try it","Roll the Skill","試玩 Skill","選一個 Persona，按下「重新抽選構圖」，看看哪些元素固定、哪些每次都換。")}{demo}</section>'
     f'<section class="cs-sec">{sh("Art direction","Rules in the Prompt","把版面規範寫進 prompt","AI 最常犯的錯是字太小、元素貼邊、資料塞太滿，所以我把設計師的版面判斷寫成量化規則，每份 prompt 都必須帶上。")}{rules}</section>'
     f'<section class="cs-sec">{sh("Results","Five Personas","五種 Persona 成果","同一個 Persona 色系風格一致，構圖每次不同。")}<div class="hcar sk-pcar"><div class="hcar__track">{gal}</div><div class="kl-dots hcar__dots"></div></div></section>'
-    f'<section class="cs-sec ch-result">{sh("Outcome","What Happened Next","後續成果")}<p class="ch-big ch-big--sm">同 Persona 保持色系風格一致、構圖隨機，<em>解決素材重複疲勞，又不破壞品牌感。</em></p></section>'
+    f'<section class="cs-sec ch-result">{sh("Impact","Why It Matters","設計價值")}<p class="ch-big ch-big--sm">同 Persona 保持色系風格一致、構圖隨機，<em>解決素材重複疲勞，又不破壞品牌感。</em></p></section>'
   )
 
 from cal_proto import proto
@@ -370,7 +370,7 @@ def cal():
     f'<section class="cs-sec">{sh("Evolution","From a Strip to a Calendar","從一條提醒到一整套行事曆","先在首頁用最小的版位驗證需求，再逐步擴展成總體事件頁與個股事件頁。")}<div class="cl-timeline">{tl}</div></section>'
     f'<section class="cs-sec cl-proto-sec">{sh("Prototype","Try It Yourself","實際操作看看","把首頁與事件頁串成可以操作的原型：滑動、切換、點進去、再返回。")}<div class="cl-proto">{proto()}<ol class="cl-guide">'+''.join(f'<li><span>{a}</span><b>{b}</b>{c}</li>' for a,b,c in GUIDE)+'</ol></div></section>'
     f'<section class="cs-sec">{sh("The rules","Designing the Logic","資訊規則設計","這個功能的難點不在畫面，而在「什麼時候、用什麼格式、顯示哪一筆」。我把這些規則逐條定義，交給工程直接實作。")}<div class="cl-rules">{rules}</div></section>'
-    f'<section class="cs-sec ch-result">{sh("Outcome","What Happened Next","後續成果")}<p class="ch-big ch-big--sm">分階段規劃與交付，<em>從首頁提醒擴展為總體與個股兩個事件頁。</em></p></section>')
+    f'<section class="cs-sec ch-result">{sh("Impact","Why It Matters","設計價值")}<p class="ch-big ch-big--sm">分階段規劃與交付，<em>從首頁提醒擴展為總體與個股兩個事件頁。</em></p></section>')
 
 def mimi():
   # 16 瞇瞇眼大叔短影音：視覺定位 → 六款模板 → 影片示意 → 成片

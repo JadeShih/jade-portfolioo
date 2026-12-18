@@ -190,6 +190,7 @@ document.addEventListener('click',function(e){
 /* Let's talk 專案需求詢價表單：檢查必填欄位後，透過 Web3Forms 直接寄到 Jade 的 Gmail
    （網站是靜態網頁，沒有自己的伺服器，所以用 Web3Forms 代寄。金鑰只能用來寄信到 Jade 的信箱，放在網頁上是正常的）
    - 設計需求類型可複選；依選到的服務顯示對應的補充欄位（.ct-cond[data-for]），最新點的排最上面；沒顯示的欄位不會寄出
+     （2026-12-18 表單拿掉了設計需求類型與補充欄位；這段程式在沒有這些欄位時會自動略過）
    - 寄出時依畫面順序把所有看得到、有填的欄位整理成「區塊編號 欄位名稱：內容」，複選用「、」串起來 */
 (function(){
   var f=document.getElementById('inquiry');if(!f)return;
@@ -234,7 +235,7 @@ document.addEventListener('click',function(e){
   var rules=[['f-name','e-name',function(v){return v?'':'請填寫您的姓名'}],
              ['f-email','e-email',function(v){return !v?'請填寫 Email':(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'':'Email 格式不正確，請再確認')}]]; // 需求說明改為選填
   function check(r){var el=document.getElementById(r[0]),er=document.getElementById(r[1]),m=r[2](el.value.trim());er.textContent=m;el.classList.toggle('is-invalid',!!m);el.setAttribute('aria-invalid',m?'true':'false');if(m)el.setAttribute('aria-describedby',r[1]);return !m}
-  function checkSvc(){var m=chosen().length?'':'請至少選擇一項設計需求類型';document.getElementById('e-services').textContent=m;svcBox.classList.toggle('is-invalid',!!m);return !m}
+  function checkSvc(){if(!svcBox)return true;var m=chosen().length?'':'請至少選擇一項設計需求類型';document.getElementById('e-services').textContent=m;svcBox.classList.toggle('is-invalid',!!m);return !m}
   rules.forEach(function(r){var el=document.getElementById(r[0]);el.addEventListener('input',function(){if(el.classList.contains('is-invalid'))check(r)})});
 
   /* 整理寄出的內容：欄位名稱取 data-label，前面加上所在區塊編號（01–04）
@@ -277,7 +278,7 @@ document.addEventListener('click',function(e){
     if(!ok){var first=f.querySelector('.is-invalid');if(first){(first.matches('fieldset')?first.querySelector('input'):first).focus()}st.textContent='';return}
     busy(true);st.className='ct-status-msg';st.textContent='';
     var c=chosen(),name=document.getElementById('f-name').value.trim(),email=document.getElementById('f-email').value.trim();
-    var data={access_key:KEY,subject:'作品集專案詢價｜'+c.join('、')+'｜'+name,from_name:'Jade Shih 作品集',replyto:email};
+    var data={access_key:KEY,subject:'作品集專案詢價｜'+(c.length?c.join('、')+'｜':'')+name,from_name:'Jade Shih 作品集',replyto:email};
     var fields=collect();for(var k in fields)data[k]=fields[k];
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
     .then(function(r){return r.json().then(function(d){return r.ok&&d.success})})
@@ -820,14 +821,14 @@ document.addEventListener('click',function(e){
   var links=[].slice.call(nav.querySelectorAll('.jade-navigation-bar__links a')),talk=nav.querySelector('.jade-secondary-button'),brand=nav.querySelector('.jade-navigation-bar__brand');
   var ZH={works:'作品',about:'關於我','side projects':'個人專案',contact:'聯絡'},ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
   var items=links.map(function(a){return{href:a.getAttribute('href'),en:a.textContent.trim(),cur:a.getAttribute('aria-current')==='page'}});
-  if(talk)items.push({href:talk.getAttribute('href'),en:'Contact',cur:/contact\.html$/.test(location.pathname)});
+  if(talk)items.push({href:talk.getAttribute('href').split('#')[0],en:'Contact',cur:/contact\.html$/.test(location.pathname)});
   var btn=document.createElement('button');btn.type='button';btn.className='navmenu-btn';btn.setAttribute('aria-label','開啟選單');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','navmenu');
   btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>';nav.appendChild(btn);
   var m=document.createElement('div');m.className='navmenu';m.id='navmenu';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','網站選單');
   m.innerHTML='<div class="navmenu__top">'+(brand?'<a class="navmenu__brand" href="'+brand.getAttribute('href')+'">'+brand.innerHTML+'</a>':'')+
     '<button type="button" class="navmenu__close" aria-label="關閉選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'+
     '<ul class="navmenu__list">'+items.map(function(it,i){var k=it.en.toLowerCase();return '<li class="navmenu__item" style="--i:'+i+'"><a class="navmenu__link" href="'+it.href+'"'+(it.cur?' aria-current="page"':'')+'><span class="navmenu__n">0'+(i+1)+'</span><span class="navmenu__en">'+it.en.toUpperCase()+'</span><span class="navmenu__zh">'+(ZH[k]||'')+'</span></a></li>'}).join('')+'</ul>'+
-    (talk?'<div class="navmenu__cta navmenu__item" style="--i:'+items.length+'"><a class="jade-primary-button" data-theme="brand" href="'+talk.getAttribute('href')+'"><span>Let&#39;s talk</span><span class="jade-primary-button__icon" aria-hidden="true">'+ARROW+'</span></a></div>':'');
+    (talk?'<div class="navmenu__cta navmenu__item" style="--i:'+items.length+'"><a class="jade-primary-button" data-theme="brand" href="'+talk.getAttribute('href')+'" data-consult><span>Let&#39;s talk</span><span class="jade-primary-button__icon" aria-hidden="true">'+ARROW+'</span></a></div>':'');
   m.setAttribute('data-theme','brand');document.body.appendChild(m);
   var close=m.querySelector('.navmenu__close'),rm=matchMedia('(prefers-reduced-motion:reduce)');
   function open(){m.classList.add('is-open');document.documentElement.classList.add('navmenu-lock');btn.setAttribute('aria-expanded','true');requestAnimationFrame(function(){requestAnimationFrame(function(){m.classList.add('is-shown')})});close.focus()}
@@ -837,6 +838,34 @@ document.addEventListener('click',function(e){
   document.addEventListener('keydown',function(e){if(!m.classList.contains('is-open'))return;if(e.key==='Escape'){shut();return}
     if(e.key==='Tab'){var f=[].slice.call(m.querySelectorAll('a,button')),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
   matchMedia('(min-width:761px)').addEventListener('change',function(q){if(q.matches&&m.classList.contains('is-open'))shut()})})();
+
+/* 案例卡片「客戶回饋」小按鈕（work-08）：點了截圖小卡從按鈕旁彈出（動態參考 ORBIS 小卡），點截圖再用 .lb 放大
+   - 小卡用 position:fixed 定位，才不會被卡片的 overflow:hidden 切掉；上方空間不夠就改出現在按鈕下方
+   - 點旁邊空白、按 Esc 或再按一次按鈕收起；捲動時小卡跟著按鈕移動 */
+(function(){
+  var ps=[].slice.call(document.querySelectorAll(".cs-proof"));if(!ps.length)return;
+  function lbOpen(){var d=document.querySelector("dialog.lb");return d&&d.open}
+  function place(p){var b=p.querySelector(".cs-proof-btn"),pop=p.querySelector(".cs-proof__pop"),r=b.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,vw=document.documentElement.clientWidth,top=r.top-h-14,up=top>=84;
+    if(!up)top=r.bottom+14;var left=Math.min(Math.max(12,r.left),vw-w-12);
+    pop.style.left=left+"px";pop.style.top=top+"px";pop.style.setProperty("--ox",Math.round(r.left+r.width/2-left)+"px");pop.style.setProperty("--oy",up?"100%":"0%")}
+  function set(p,o){if(o)place(p);p.classList.toggle("is-open",o);p.querySelector(".cs-proof-btn").setAttribute("aria-expanded",o?"true":"false")}
+  function closeAll(){ps.forEach(function(p){if(p.classList.contains("is-open"))set(p,false)})}
+  ps.forEach(function(p){p.querySelector(".cs-proof-btn").addEventListener("click",function(e){e.stopPropagation();var o=!p.classList.contains("is-open");closeAll();set(p,o)})});
+  document.addEventListener("click",function(e){if(lbOpen()||!e.target.closest||e.target.closest(".cs-proof,dialog.lb"))return;closeAll()});
+  document.addEventListener("keydown",function(e){if(e.key!=="Escape"||lbOpen())return;ps.forEach(function(p){if(p.classList.contains("is-open")){set(p,false);p.querySelector(".cs-proof-btn").focus()}})});
+  function follow(){ps.forEach(function(p){if(p.classList.contains("is-open"))place(p)})}
+  addEventListener("scroll",follow,{passive:true});addEventListener("resize",follow);
+})();
+
+/* 預約諮詢按鈕（全站有 data-consult 的連結：選單的 Let's talk、首頁／About／Works／Side Projects 的「預約諮詢」）
+   - 手機、平板：直接打開 LINE 官方帳號的聊天視窗，並預先填好「您好，我想預約設計諮詢」，客戶按送出就好
+   - 電腦：到 Contact 頁的預約諮詢卡片（#consult），用手機掃 QR code 加好友
+   - 要放在手機選單那段之後，選單裡的按鈕才會一起換；換成 LINE 連結後，最上面的點擊追蹤會記成 click_line */
+(function(){
+  var LINE="https://line.me/R/oaMessage/%40887cjzcn/?%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E9%A0%90%E7%B4%84%E8%A8%AD%E8%A8%88%E8%AB%AE%E8%A9%A2";
+  if(!matchMedia("(hover:none),(pointer:coarse)").matches)return;
+  [].forEach.call(document.querySelectorAll("a[data-consult]"),function(a){a.href=LINE;a.target="_blank";a.rel="noopener"});
+})();
 /* 手機版熱點：圖上小圓點，點了說明卡從底部彈出；小冊圓點直接捲到試翻區 */
 (function(){
   var figs=document.querySelectorAll('.ob-hot');if(!figs.length)return;var mq=matchMedia('(max-width:760px)'),items=[];
@@ -1149,7 +1178,7 @@ document.addEventListener('click',function(e){
   items.forEach(function(a){io.observe(a)});
 })();
 
-/* 案例頁 What I made／What happened next：手機版預設收合成兩行，按「展開閱讀」看全文（樣式在 site.css .cs-card--fold） */
+/* 案例頁 What I made／Why it matters：手機版預設收合成兩行，按「展開閱讀」看全文（樣式在 site.css .cs-card--fold） */
 (function(){
   var cards=[].slice.call(document.querySelectorAll(".cs-card"));
   cards.forEach(function(card,i){

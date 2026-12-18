@@ -429,6 +429,10 @@ html,body{overflow-x:clip}
 .ab-me__photo{aspect-ratio:4/5;overflow:hidden;border:2.5px solid var(--jade-sys-color-outline);border-radius:var(--jade-sys-shape-corner-extra-large);transform:rotate(-3deg);background:var(--jade-sys-color-surface-contrast)}
 .ab-me__photo img{display:block;width:100%;height:100%;object-fit:cover}
 .ab-me__lead{margin:var(--jade-sys-spacing-4) 0 0;font:700 clamp(22px,2.2vw,30px)/1.5 "Noto Sans TC",var(--font-plain),sans-serif;color:var(--jade-sys-color-on-surface);text-wrap:pretty}
+/* Profile 自我介紹：三段短文，段距比一般 sec__lead 緊一點 */
+.ab-me__story{margin-top:var(--jade-sys-spacing-6)}
+.ab-me__story .sec__lead{margin-top:var(--jade-sys-spacing-3)}
+.ab-me__story .sec__lead:first-child{margin-top:0}
 .ab-me__facts{display:grid;gap:10px;margin:var(--jade-sys-spacing-8) 0 0;padding:0;list-style:none;font:500 15px/1.5 var(--font-plain),"Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface-variant)}
 .ab-me__facts b{display:inline-block;min-width:96px;font:600 12px/1 var(--font-plain);letter-spacing:.14em;text-transform:uppercase;color:var(--jade-sys-color-primary-emphasis)}
 /* Profile 的 Threads 連結：底線提示可點，新分頁開啟 */
@@ -697,6 +701,22 @@ html,body{overflow-x:clip}
 .cs-card__deco{position:absolute;right:-26px;bottom:-30px;width:96px;height:96px;fill:var(--jade-ref-palette-neutral100);stroke:var(--jade-sys-color-outline);stroke-width:2.5;transform:rotate(12deg);animation:cs-deco-spin 14s linear infinite}
 @keyframes cs-deco-spin{from{transform:rotate(12deg)}to{transform:rotate(372deg)}}
 @media (prefers-reduced-motion:reduce){.cs-card__deco{animation:none}}
+/* 案例卡片裡的「客戶回饋」小按鈕（work-08 Why it matters）：點了截圖小卡從按鈕旁彈出（動態參考 ORBIS 小卡：從按鈕縮小旋轉的位置彈開），卡片不會被截圖撐長；定位在 site.js */
+.cs-proof{position:relative;z-index:1;display:inline-block;vertical-align:top;margin-top:var(--jade-sys-spacing-6)}
+.cs-card__more{vertical-align:top}
+.cs-card__more+.cs-proof{margin-top:var(--jade-sys-spacing-3);margin-left:var(--jade-sys-spacing-2)} /* 手機收合時跟「展開閱讀」並排：同高、中間留 8px */
+.cs-proof-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border:2.5px solid var(--jade-sys-color-outline);border-radius:var(--jade-sys-shape-corner-full);background:var(--jade-ref-palette-neutral100);color:var(--jade-sys-color-outline);font:700 15px/1 var(--font-plain),"Noto Sans TC",sans-serif;box-shadow:3px 3px 0 var(--jade-sys-color-outline);cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s var(--ease),background-color .2s,color .2s}
+.cs-proof-btn svg{flex:none;width:20px;height:20px}
+.cs-proof-btn:focus-visible{outline:3px solid var(--jade-sys-color-outline);outline-offset:3px}
+.cs-proof.is-open .cs-proof-btn{background:var(--jade-sys-color-outline);color:var(--jade-ref-palette-neutral100)}
+@media (hover:hover) and (pointer:fine){.cs-proof-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--jade-sys-color-outline)}}
+.cs-proof__pop{position:fixed;left:0;top:0;z-index:60;width:min(340px,calc(100vw - 24px));padding:10px 10px 12px;border:2.5px solid var(--jade-sys-color-outline);border-radius:var(--jade-sys-shape-corner-large);background:var(--jade-ref-palette-neutral100);color:var(--jade-sys-color-outline);box-shadow:6px 6px 0 var(--jade-sys-color-outline);opacity:0;visibility:hidden;pointer-events:none;transform-origin:var(--ox,24px) var(--oy,100%);transform:rotate(-24deg) scale(.3);transition:transform 450ms cubic-bezier(.2,.8,.2,1.15),opacity 200ms cubic-bezier(.2,0,0,1),visibility 0s 450ms}
+.cs-proof.is-open .cs-proof__pop{opacity:1;visibility:visible;pointer-events:auto;transform:rotate(-2deg) scale(1);transition-delay:0s}
+.cs-proof__img{display:block;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;background:none;cursor:zoom-in}
+.cs-proof__img img{display:block;width:100%;height:auto}
+.cs-proof__img:focus-visible{outline:3px solid var(--jade-sys-color-outline);outline-offset:3px}
+.cs-proof__cap{display:block;margin-top:8px;font:600 13px/1.4 var(--font-plain),"Noto Sans TC",sans-serif}
+@media (prefers-reduced-motion:reduce){.cs-proof-btn{transition:none}.cs-proof__pop{transition:opacity 1ms,visibility 0s 1ms}.cs-proof.is-open .cs-proof__pop{transform:rotate(-2deg)}}
 .cs-gallery{display:grid;gap:var(--jade-sys-spacing-6);margin-top:var(--jade-sys-spacing-16)}
 .cs-shot{margin:0}
 .cs-shot__frame{display:grid;place-items:center;aspect-ratio:3/2;padding:clamp(16px,4vw,56px);border-radius:var(--jade-sys-shape-corner-extra-large);background:var(--tone)}
@@ -3001,6 +3021,9 @@ fieldset.ct-sec,fieldset.ct-choice{min-width:0;margin:0;padding:0;border:0}
 .contact__cta{cursor:pointer}
 
 
+#consult{scroll-margin-top:110px} /* 從選單「預約諮詢」跳過來時，卡片不會被固定選單蓋住 */
+.ct-line#consult{margin-top:0} /* Contact 左欄：預約諮詢卡片在最上面，Email 放下面當次要聯絡方式 */
+.ct-info__mail{margin-top:var(--jade-sys-spacing-12)}
 #inquiry{scroll-margin-top:110px} /* 從首頁「填寫專案需求」跳過來時，表單標題不會被固定選單蓋住 */
 /* 作品頁「整合設計」篩選的滑鼠提示：沿用詢價表單的提示框樣式（滑鼠移上去或鍵盤聚焦時出現） */
 .wk-filter-tip{display:inline-flex}
@@ -3020,11 +3043,13 @@ fieldset.ct-sec,fieldset.ct-choice{min-width:0;margin:0;padding:0;border:0}
 @media (hover:hover) and (pointer:fine){.skill-card__link:hover img{translate:0 -4px;scale:1.03}.skill-card__link:hover .skill-card__go{text-decoration:underline;text-underline-offset:3px}}
 .skill-card__link:focus-visible{outline:3px solid var(--jade-sys-color-secondary);outline-offset:6px}
 @media (prefers-reduced-motion:reduce){.skill-card__link img{transition:none}}
-/* Let's talk 手機版：表單排第一個，Email 區塊（小標、信箱、複製按鈕、說明）移到表單後面，最後才是像素貼紙 */
+/* Let's talk 手機版：預約諮詢（LINE）排最上面，接著表單，Email 區塊（小標、信箱、複製按鈕、說明）移到表單後面，最後才是像素貼紙 */
 @media (max-width:760px){
-  .ct-form{order:1;margin-top:0}
-  .ct-info>*:not(.ct-status-art){order:2}
+  .ct-info>#t-hello,.ct-info>#consult{order:0}
+  .ct-form{order:1;margin-top:var(--jade-sys-spacing-12)}
+  .ct-info>*:not(.ct-status-art):not(#t-hello):not(#consult){order:2}
   .ct-info>.eyebrow{margin-top:var(--jade-sys-spacing-12)}
+  .ct-info>#t-hello{margin-top:0}
   .ct-status-art{order:3}
 }
 /* Let's talk「OPEN FOR WORK / CONTACT →」貼紙：點了直接寄信；滑鼠移上去微微放大、擺正，讓人知道可以點 */
@@ -3139,7 +3164,7 @@ a.ct-status-art:focus-visible{outline:3px solid var(--jade-sys-color-primary);ou
   .gw__item.is-glitch .gw__go{transform:none}
 }
 
-/* 案例頁手機版：What I made／What happened next 預設只露兩行，讓作品圖早點出現（按鈕由 site.js 產生） */
+/* 案例頁手機版：What I made／Why it matters 預設只露兩行，讓作品圖早點出現（按鈕由 site.js 產生） */
 .cs-card__more{display:none}
 @media (max-width:760px){
   .cs-card--fold{padding-bottom:var(--jade-sys-spacing-6)}
@@ -3152,6 +3177,8 @@ a.ct-status-art:focus-visible{outline:3px solid var(--jade-sys-color-primary);ou
 
 /* About 數據：數字下方手繪底線（參考 Osmo 的 draw-underline 效果自寫，不載入 GSAP；畫線動畫由 site.js 觸發） */
 .stat__num{position:relative;margin-bottom:14px}
+/* 「越來越多的」AI 工具導入：中文放不下數字的大字級，改用中文粗體、高度跟其他數字一樣，底線才會對齊 */
+.stat__num--text{display:flex;align-items:flex-end;justify-content:center;height:clamp(44px,4.4vw,60px);font:900 clamp(22px,2.2vw,30px)/1.2 "Noto Sans TC",var(--font-plain),sans-serif;white-space:nowrap}
 .draw-line{position:absolute;left:50%;bottom:-18px;width:max(124%,104px);height:20px;transform:translateX(-50%);pointer-events:none}
 .draw-line svg{display:block;width:100%;height:100%;overflow:visible}
 .draw-line path{fill:none;stroke:var(--jade-sys-color-primary);stroke-width:12;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len,400);stroke-dashoffset:var(--len,400);transition:none}
@@ -3168,6 +3195,8 @@ a.ct-status-art:focus-visible{outline:3px solid var(--jade-sys-color-primary);ou
 .line-btn:hover{transform:translateY(-2px)}
 .line-btn:focus-visible{outline:3px solid var(--jade-sys-color-focus-ring);outline-offset:3px}
 .line-hint{display:block;margin-top:2px;font-size:.9em;opacity:.8}
+/* 電腦（有滑鼠）：Contact 預約諮詢卡片只留 QR code，拿掉綠色按鈕（電腦打不開 LINE 聊天）；手機、平板照樣顯示按鈕 */
+@media (hover:hover) and (pointer:fine){.ct-line__btn{display:none}.ct-line__d{margin-bottom:0}}
 /* Contact 頁 */
 .ct-line{width:100%;max-width:520px;margin-top:var(--jade-sys-spacing-12)}
 .ct-line__card{display:flex;align-items:center;gap:var(--jade-sys-spacing-6);margin-top:var(--jade-sys-spacing-4);padding:var(--jade-sys-spacing-4) var(--jade-sys-spacing-6) var(--jade-sys-spacing-4) var(--jade-sys-spacing-4);border:var(--jade-sys-stroke-width) solid var(--jade-sys-color-outline);border-radius:var(--jade-sys-shape-corner-large);background:var(--jade-ref-palette-neutral100);color:var(--jade-ref-palette-neutral10)}

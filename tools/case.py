@@ -25,7 +25,7 @@ def render(w):
   tags=''.join(f'<li>{t}</li>' for t in w['tags'])
   meta=''.join(f'<div class="cs-meta__item"><dt>{k}</dt><dd>{v}</dd></div>' for k,v in w['meta'])
   tagline=f'    <p class="cs-tagline">{w["tagline"]}</p>\n' if w.get('tagline') else ''
-  cards=''.join(f'<article class="cs-card" data-tone="{c["tone"]}"><h2 class="cs-card__title">{c["title"]}<small>{c["zh"]}</small></h2><p class="cs-card__text">{c["text"]}</p><svg class="cs-card__deco" viewBox="0 0 128 128" aria-hidden="true"><polygon points="{burst(14,62,46)}"/></svg></article>' for c in w['cards'])
+  cards=''.join(f'<article class="cs-card" data-tone="{c["tone"]}"><h2 class="cs-card__title">{c["title"]}<small>{c["zh"]}</small></h2><p class="cs-card__text">{c["text"]}</p>{c.get("after","")}<svg class="cs-card__deco" viewBox="0 0 128 128" aria-hidden="true"><polygon points="{burst(14,62,46)}"/></svg></article>' for c in w['cards'])
   gal=''
   for g in w['gallery']:
     inner=f'<picture><source srcset="public/works/{g["img"]}.webp" type="image/webp"><img src="public/works/{g["img"]}.jpg" width="2000" height="1333" alt="{html.escape(g["alt"])}" loading="lazy" decoding="async"></picture>' if g.get('img') else f'<span class="cs-shot__ph">{g["ph"]}</span>'
