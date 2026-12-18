@@ -845,8 +845,11 @@ document.addEventListener('click',function(e){
 (function(){
   var ps=[].slice.call(document.querySelectorAll(".cs-proof"));if(!ps.length)return;
   function lbOpen(){var d=document.querySelector("dialog.lb");return d&&d.open}
-  function place(p){var b=p.querySelector(".cs-proof-btn"),pop=p.querySelector(".cs-proof__pop"),r=b.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,vw=document.documentElement.clientWidth,top=r.top-h-14,up=top>=84;
-    if(!up)top=r.bottom+14;var left=Math.min(Math.max(12,r.left),vw-w-12);
+  /* 小卡收在粉色卡片裡、四邊留 16px，不壓到卡片邊；卡片裡放不下才改用畫面邊界 */
+  function place(p){var b=p.querySelector(".cs-proof-btn"),pop=p.querySelector(".cs-proof__pop"),card=p.closest(".cs-card")||document.documentElement,c=card.getBoundingClientRect(),r=b.getBoundingClientRect(),G=16,vw=document.documentElement.clientWidth,
+    lo=Math.max(12,c.left+G),hi=Math.min(vw-12,c.right-G);pop.style.width=Math.min(340,hi-lo)+"px";
+    var w=pop.offsetWidth,h=pop.offsetHeight,top=r.top-h-12,up=top>=Math.max(84,c.top+G);
+    if(!up)top=r.bottom+12;var left=Math.min(Math.max(lo,r.left),hi-w);
     pop.style.left=left+"px";pop.style.top=top+"px";pop.style.setProperty("--ox",Math.round(r.left+r.width/2-left)+"px");pop.style.setProperty("--oy",up?"100%":"0%")}
   function set(p,o){if(o)place(p);p.classList.toggle("is-open",o);p.querySelector(".cs-proof-btn").setAttribute("aria-expanded",o?"true":"false")}
   function closeAll(){ps.forEach(function(p){if(p.classList.contains("is-open"))set(p,false)})}
