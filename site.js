@@ -860,14 +860,15 @@ document.addEventListener('click',function(e){
   addEventListener("scroll",follow,{passive:true});addEventListener("resize",follow);
 })();
 
-/* 預約諮詢按鈕（全站有 data-consult 的連結：選單的 Let's talk、首頁／About／Works／Side Projects 的「預約諮詢」）
+/* 預約諮詢按鈕（全站有 data-consult 的連結：手機選單的 Let's talk、首頁／About／Works／Side Projects 的「預約諮詢」）
    - 手機、平板：直接打開 LINE 官方帳號的聊天視窗，並預先填好「您好，我想預約設計諮詢」，客戶按送出就好
+   - 上方導覽列的 Let's talk（平板、電腦）：不換連結，一律先進 Contact 頁
    - 電腦：到 Contact 頁的預約諮詢卡片（#consult），用手機掃 QR code 加好友
    - 要放在手機選單那段之後，選單裡的按鈕才會一起換；換成 LINE 連結後，最上面的點擊追蹤會記成 click_line */
 (function(){
   var LINE="https://line.me/R/oaMessage/%40887cjzcn/?%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E9%A0%90%E7%B4%84%E8%A8%AD%E8%A8%88%E8%AB%AE%E8%A9%A2";
   if(!matchMedia("(hover:none),(pointer:coarse)").matches)return;
-  [].forEach.call(document.querySelectorAll("a[data-consult]"),function(a){a.href=LINE;a.target="_blank";a.rel="noopener"});
+  [].forEach.call(document.querySelectorAll("a[data-consult]"),function(a){if(a.closest(".jade-navigation-bar"))return;a.href=LINE;a.target="_blank";a.rel="noopener"});
 })();
 /* 手機版熱點：圖上小圓點，點了說明卡從底部彈出；小冊圓點直接捲到試翻區 */
 (function(){
