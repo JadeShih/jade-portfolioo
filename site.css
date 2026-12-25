@@ -2954,7 +2954,7 @@ fieldset.ct-sec,fieldset.ct-choice{min-width:0;margin:0;padding:0;border:0}
 /* 價目卡與下方 PROJECT INQUIRY 表單之間的間距縮為 32px */
 @media (min-width:901px){.ct-main>.ct-grid{row-gap:var(--jade-sys-spacing-8)}}
 @media (min-width:761px) and (max-width:900px){.ct-main>.ct-grid>.ct-price+.ct-form{margin-top:calc(var(--jade-sys-spacing-8) - var(--jade-sys-spacing-12))}}
-@media (max-width:760px){.ct-main>.ct-grid>.ct-price+.ct-form{margin-top:var(--jade-sys-spacing-8)}}
+@media (max-width:760px){.ct-main>.ct-grid>.ct-price{margin-top:var(--jade-sys-spacing-6)}.ct-main>.ct-grid>.ct-price+.ct-form{margin-top:var(--jade-sys-spacing-6)}}
 /* 預約諮詢（LINE）卡圓角與價目卡、表單一致（extra-large）；手機時三者同寬 */
 .ct-line .ct-line__card{border-radius:var(--jade-sys-shape-corner-extra-large)}
 @media (max-width:760px){.ct-info .ct-line{max-width:none}}
