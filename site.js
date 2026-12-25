@@ -235,7 +235,7 @@ document.addEventListener('click',function(e){
   var rules=[['f-name','e-name',function(v){return v?'':'請填寫您的姓名'}],
              ['f-email','e-email',function(v){return !v?'請填寫 Email':(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'':'Email 格式不正確，請再確認')}]]; // 需求說明改為選填
   function check(r){var el=document.getElementById(r[0]),er=document.getElementById(r[1]),m=r[2](el.value.trim());er.textContent=m;el.classList.toggle('is-invalid',!!m);el.setAttribute('aria-invalid',m?'true':'false');if(m)el.setAttribute('aria-describedby',r[1]);return !m}
-  function checkSvc(){if(!svcBox)return true;var m=chosen().length?'':'請至少選擇一項設計需求類型';document.getElementById('e-services').textContent=m;svcBox.classList.toggle('is-invalid',!!m);return !m}
+  function checkSvc(){if(!svcBox)return true;var m=chosen().length?'':'請至少選擇一項服務類型';document.getElementById('e-services').textContent=m;svcBox.classList.toggle('is-invalid',!!m);return !m}
   rules.forEach(function(r){var el=document.getElementById(r[0]);el.addEventListener('input',function(){if(el.classList.contains('is-invalid'))check(r)})});
 
   /* 整理寄出的內容：欄位名稱取 data-label，前面加上所在區塊編號（01–04）

@@ -562,7 +562,7 @@ html,body{overflow-x:clip}
 .ct-status__title{margin:var(--jade-sys-spacing-4) 0 0;font:400 clamp(44px,4.4vw,64px)/1 var(--font-brand);text-transform:uppercase;color:var(--jade-sys-color-secondary)}
 .ct-status__date{display:inline-block;margin:var(--jade-sys-spacing-4) 0 0;padding:4px 14px;border:1.5px solid currentColor;border-radius:var(--jade-sys-shape-corner-full);font:600 13px/1.4 var(--font-plain)}
 
-.ct-form{padding:var(--jade-sys-spacing-8);border:2px solid var(--jade-sys-color-outline);border-radius:var(--jade-sys-shape-corner-extra-large);background:var(--jade-ref-palette-neutral100)}
+.ct-form{padding:var(--jade-sys-spacing-8);border:var(--jade-sys-stroke-width) solid var(--jade-sys-color-outline);border-radius:var(--jade-sys-shape-corner-extra-large);background:var(--jade-ref-palette-neutral100)}
 .ct-form__title{margin:0 0 var(--jade-sys-spacing-6);font:400 clamp(32px,3vw,44px)/1 var(--font-brand);text-transform:uppercase;color:var(--jade-sys-color-on-surface)}
 .ct-form__title small{display:block;margin-top:6px;font:900 15px/1.3 "Noto Sans TC",sans-serif;text-transform:none}
 .ct-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--jade-sys-spacing-4)}
@@ -2944,7 +2944,7 @@ fieldset.ct-sec,fieldset.ct-choice{min-width:0;margin:0;padding:0;border:0}
 /* 桌機：左欄 Email 資訊跟著捲動停在畫面上，表單變長後左邊不會空一大塊 */
 @media (min-width:901px){.ct-info{position:sticky;top:120px}}
 /* Contact 服務價目：放在右欄表單上方，桌機左欄（LINE、Email）跨兩列繼續停在畫面上；手機排在 LINE 卡片之後、表單之前 */
-.ct-price{padding:var(--jade-sys-spacing-12) var(--jade-sys-spacing-12) var(--jade-sys-spacing-8);border:2px solid var(--jade-sys-color-outline);border-radius:var(--jade-sys-shape-corner-extra-large);background:var(--jade-ref-palette-neutral100)}
+.ct-price{padding:var(--jade-sys-spacing-12) var(--jade-sys-spacing-12) var(--jade-sys-spacing-8);border:var(--jade-sys-stroke-width) solid var(--jade-sys-color-outline);border-radius:var(--jade-sys-shape-corner-extra-large);background:var(--jade-ref-palette-neutral100)}
 @media (min-width:901px){.ct-main>.ct-grid>.ct-info{grid-row:1 / span 2}.ct-main>.ct-grid>.ct-price,.ct-main>.ct-grid>.ct-form{grid-column:2}}
 /* 兩欄時：價目卡上緣對齊左欄 LINE 卡（左欄小標 16px + 間距 16px）；收起時 PRICE LIST 與「預約諮詢」同高（距卡片上框 24px） */
 @media (min-width:901px){.ct-main>.ct-grid>.ct-price{margin-top:var(--jade-sys-spacing-8)}.ct-main .ct-price__wrap:not([open])>summary{margin:-30px 0 -14px;padding-bottom:0}}
@@ -2992,8 +2992,8 @@ fieldset.ct-sec,fieldset.ct-choice{min-width:0;margin:0;padding:0;border:0}
 .ct-price__cta-t{margin:0;font:900 16px/1.5 "Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface)}
 .ct-price__cta-d{margin:4px 0 0;font:500 14px/1.7 var(--font-plain),"Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface-variant)}
 @media (max-width:760px){.ct-price{order:1;align-self:stretch;margin-top:var(--jade-sys-spacing-12)}}
-@media (max-width:600px){.ct-price__wrap:not([open])>summary{padding-bottom:var(--jade-sys-spacing-2)}.ct-price__from{font-size:22px}}
-@media (max-width:600px){.ct-price{padding:var(--jade-sys-spacing-8) var(--jade-sys-spacing-6) var(--jade-sys-spacing-6)}.ct-price__grp+.ct-price__grp{margin-top:var(--jade-sys-spacing-8)}.ct-price__row dt{font-size:15px}.ct-price__row dd{font-size:21px}.ct-price__row dd.is-quote{font-size:15px}.ct-price__cta{padding:var(--jade-sys-spacing-4)}}
+@media (max-width:600px){.ct-price__wrap:not([open])>summary{padding-bottom:var(--jade-sys-spacing-2)}.ct-price__from{font-size:18px}}
+@media (max-width:600px){.ct-price{padding:var(--jade-sys-spacing-8) var(--jade-sys-spacing-6) var(--jade-sys-spacing-6)}.ct-price__grp+.ct-price__grp{margin-top:var(--jade-sys-spacing-8)}.ct-price__row dt{font-size:15px}.ct-price__row dd{font-size:18px}.ct-price__row dd.is-quote{font-size:15px}.ct-price__cta{padding:var(--jade-sys-spacing-4)}}
 @media (max-width:600px){
   .ct-form{padding:var(--jade-sys-spacing-8) var(--jade-sys-spacing-6) var(--jade-sys-spacing-6)}
   .ct-sec{margin-top:var(--jade-sys-spacing-8)!important;padding-top:var(--jade-sys-spacing-6)!important}
