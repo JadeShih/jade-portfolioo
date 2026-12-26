@@ -622,7 +622,8 @@ def uniform():
   B='work-25-uniform/web-'
   def kh(eb,en,zh,lead=''):
     l=f'<p class="kl-head__lead">{lead}</p>' if lead else ''
-    return f'<header class="kl-head"><p class="kl-eyebrow">{eb}</p><h2 class="kl-title">{en}<small>{zh}</small></h2>{l}</header>'
+    z=f'<small>{zh}</small>' if zh else ''
+    return f'<header class="kl-head"><p class="kl-eyebrow">{eb}</p><h2 class="kl-title">{en}{z}</h2>{l}</header>'
   def zoom(name,w,h,alt,group='un',cls=''):
     return f'<button type="button" class="{cls}" data-lb="{group}" aria-label="放大檢視：{html.escape(alt)}">{pic(name,w,h,alt)}</button>'
   props=[(1,'A','超越無極限','主標題傾斜排版，融入尖角元素，呈現速度與力量的動感。',False),
@@ -646,8 +647,10 @@ def uniform():
     f'<div class="un-final"><p class="un-final__txt">以「TEAM C」代表 CMoney 福委會團隊，C 字以立體翻轉的造型呈現，搭配奧林匹克五環墜飾，讓圖像更完整協調；在深色帽 T 上以白、灰兩色呈現，低調又有團隊識別。</p>'
     f'<div class="un-final__side"><ul class="un-sw" aria-label="圖樣用色">{swh}</ul><dl class="un-spec">{spec}</dl></div></div>'
     f'<div class="un-pair">{zoom(B+"logo-dark",1200,941,"TEAM C 圖樣：深色底","un","kl-round")}{zoom(B+"logo-gray",1200,940,"TEAM C 圖樣：灰色底","un","kl-round")}</div></section>'
-    f'<section class="kl-block">{kh("On body","Wear It","帽 T 上身示意")}'
-    f'<div class="un-pair">{zoom(B+"body-1",1400,1080,"男模特兒上身示意：深色帽 T 左胸 TEAM C 圖樣，附加工方式與尺寸","un","kl-round")}{zoom(B+"body-2",1400,1080,"帽 T 左胸 TEAM C 圖樣特寫","un","kl-round")}</div></section>'
+    f'<section class="kl-block">{kh("On body","Wear It","")}'
+    f'<div class="un-fade" aria-roledescription="carousel" aria-label="帽 T 上身示意"><div class="un-fade__stage">'
+    + ''.join(zoom(B+n,1600,900,a,"un","kl-round un-fade__slide"+("" if i else " is-on")) for i,(n,a) in enumerate([("wear-1","三位模特兒穿著深海軍藍 TEAM C 帽 T 的合照"),("wear-2","男模特兒穿深海軍藍 TEAM C 帽 T 與長褲的全身照"),("wear-3","掛在衣架上的深海軍藍 TEAM C 帽 T")]))
+    + f'<button type="button" class="kl-car__btn" data-dir="-1" aria-label="上一張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="kl-car__btn" data-dir="1" aria-label="下一張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><div class="kl-dots un-fade__dots"></div></div></section>'
     f'</div><div class="un-end" aria-hidden="true"></div>'
     f'</section>')
 

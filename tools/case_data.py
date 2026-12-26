@@ -288,7 +288,7 @@ CASES={
   title_en='Team C Uniform',title_zh='CMoney 尾牙福委會制服',
   desc='Jade Shih 作品：CMoney 年度尾牙「雅典運動會」福委會工作人員制服設計，以 TEAM C 為核心圖樣。',
   tags=['平面設計','CMoney','2024'],tagline='',
-  cover='work-25-uniform/web-cover',cover_w=2400,cover_h=1600,cover_alt='TEAM C 定案圖樣：白灰立體 C 字與奧林匹克五環，深海軍藍底',
+  cover='work-25-uniform/web-cover',cover_w=1410,cover_h=940,cover_alt='深海軍藍帽 T 左胸的 TEAM C 圖樣特寫',
   meta=[('Client','CMoney'),('Role','服裝設計'),('Deliverables','尾牙福委會工作人員制服'),('Year','2024')],
   overview='<p>替公司年度尾牙的福委會工作人員設計專屬帽 T，活動主題是運動會。</p><p>既然都辦運動會了，工作人員當然也要有自己的隊服，於是有了這次的 TEAM C。</p>',
   cards=[dict(tone='cyan',title='What I made',zh='我的設計',text='以公司的名稱取名為「TEAM C」作為 Logo 的主角，設計上不想讓它太像一般的公司制服，而是更接近一件平常出門也會想穿的帽 T。'),

@@ -3305,3 +3305,14 @@ a.ct-status-art:focus-visible{outline:3px solid var(--jade-sys-color-primary);ou
 @media (hover:hover) and (pointer:fine){.ind__link:hover{text-decoration-color:currentColor}.ind__link:hover .ind__arrow{translate:2px -2px}}
 .ind__link:focus-visible{outline:3px solid var(--jade-sys-color-primary);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.ind__arrow{transition:none}}
+/* 25 TEAM C：Wear It 自動輪播（三張疊在同一格，每 3.5 秒淡入下一張；圖片左右的按鈕、圓點可切換，點圖放大） */
+.un-fade{display:grid;gap:20px}
+.un-fade__stage{display:grid;position:relative}
+.un-fade__stage .kl-car__btn{position:absolute;top:50%;z-index:2;translate:0 -50%;background:rgba(20,26,43,.55)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.un-fade__stage .kl-car__btn[data-dir="-1"]{left:clamp(10px,2vw,24px)}
+.un-fade__stage .kl-car__btn[data-dir="1"]{right:clamp(10px,2vw,24px)}
+.un-fade__slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .8s var(--ease,ease),visibility 0s .8s}
+.un-fade__slide.is-on{opacity:1;visibility:visible;transition:opacity .8s var(--ease,ease),visibility 0s}
+.un-fade__slide img{display:block;width:100%;height:auto}
+.un-fade__dots{grid-column:auto;order:0;justify-self:center;margin:0}
+@media (prefers-reduced-motion:reduce){.un-fade__slide,.un-fade__slide.is-on{transition:none}}

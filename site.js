@@ -1222,3 +1222,30 @@ document.addEventListener('click',function(e){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("is-drawn");io.unobserve(e.target)}})},{threshold:.6});
   nums.forEach(function(n){io.observe(n)});
 })();
+/* 25 TEAM C：Wear It 自動輪播（每 3.5 秒淡入下一張，一露出畫面才開始；滑鼠移上去、鍵盤聚焦、捲出畫面或切到別的分頁就暫停；
+   減少動態偏好時不自動換，只能用左右按鈕、圓點切換；看不到的那幾張鍵盤會跳過） */
+(function(){
+  [].forEach.call(document.querySelectorAll('.un-fade'),function(box){
+    var sl=[].slice.call(box.querySelectorAll('.un-fade__slide')),dots=box.querySelector('.un-fade__dots');
+    if(sl.length<2){[].forEach.call(box.querySelectorAll('.kl-car__btn,.un-fade__dots'),function(e){e.hidden=true});return}
+    var calm=matchMedia('(prefers-reduced-motion:reduce)'),cur=0,timer=null,hover=false,seen=false,ds=[];
+    sl.forEach(function(s,j){var d=document.createElement('button');d.type='button';d.className='kl-dot';d.setAttribute('aria-label','第 '+(j+1)+' 張，共 '+sl.length+' 張');
+      d.addEventListener('click',function(){show(j);restart()});dots.appendChild(d);ds.push(d)});
+    function show(i){cur=i;sl.forEach(function(s,k){var on=k===i;s.classList.toggle('is-on',on);s.tabIndex=on?0:-1;s.setAttribute('aria-hidden',on?'false':'true')});
+      ds.forEach(function(d,k){d.classList.toggle('is-on',k===i);d.setAttribute('aria-current',k===i?'true':'false')})}
+    function next(){var n=(cur+1)%sl.length,im=sl[n].querySelector('img');
+      /* 下一張還沒載好就先等它，避免淡入一張空白 */
+      if(!im||(im.complete&&im.naturalWidth))show(n);else{im.loading='eager';im.addEventListener('load',function(){show(n)},{once:true})}}
+    function sync(){var run=!calm.matches&&!hover&&seen&&!document.hidden;
+      if(run&&!timer)timer=setInterval(next,3500);else if(!run&&timer){clearInterval(timer);timer=null}}
+    function restart(){if(timer){clearInterval(timer);timer=null}sync()}
+    [].forEach.call(box.querySelectorAll('.kl-car__btn'),function(bt){bt.addEventListener('click',function(){show((cur+(+bt.getAttribute('data-dir'))+sl.length)%sl.length);restart()})});
+    box.addEventListener('mouseenter',function(){hover=true;sync()});box.addEventListener('mouseleave',function(){hover=false;sync()});
+    box.addEventListener('focusin',function(){hover=true;sync()});box.addEventListener('focusout',function(){hover=false;sync()});
+    document.addEventListener('visibilitychange',sync);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;
+      if(seen)sl.forEach(function(s){var im=s.querySelector('img');if(im)im.loading='eager'});sync()},{threshold:.3}).observe(box);else seen=true;
+    if(calm.addEventListener)calm.addEventListener('change',sync);
+    show(0);sync();
+  });
+})();
