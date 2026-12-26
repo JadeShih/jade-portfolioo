@@ -151,7 +151,7 @@ CASES={
   tags=['UI/UX','YouTuber Mike是麥克','付費轉換'],tagline='',
   cover='work-13-vip/web-01',cover_w=2400,cover_h=1600,cover_alt='語音直播免費場轉 VIP 場：入口卡片、主持人切換確認、升級彈窗',
   meta=[('Client','YouTuber Mike是麥克'),('Role','UI/UX 設計・功能規劃'),('Deliverables','語音直播權限切換・UI Spec'),('Year','2026')],
-  overview='<p>APP 的語音直播原本只能選「全部可聽」或「僅限 VIP」，兩種模式都無法有效把免費用戶轉換為付費 VIP，只能靠另開 YouTube 直播前段來導流。</p><p>本專案把這套轉換流程內建到語音直播：一場直播前段免費試聽，由主持人在直播間手動切換為 VIP 場，被移出的免費用戶直接看到升級引導與折扣碼，並完整規劃推播分流、入口標示與邊界情境。</p>',
+  overview='<p>原本 App 的語音直播只有兩種選擇：「大家都能聽」或「只有 VIP 能聽」。前者少了升級會員的誘因，後者則讓免費用戶連體驗的機會都沒有。為了解決這個問題，還得另外開 YouTube 直播來導流。</p><p>這次乾脆把整套流程搬進 App 裡，讓所有人都能先免費試聽，再由主持人於直播中手動切換為 VIP 專屬場次，並向免費用戶提供升級方案與折扣碼。</p><p>看似只是在直播間多加一個切換功能，背後卻牽涉到推播通知、直播入口、會員權限，以及各種可能發生的使用情境。</p>',
   cards=[],gallery_style='none',gallery=[],extra=case_extra.vip(),
   next=dict(title='Panasonic 電材型錄',attr='href="./work-34-catalog.html"')),
  'work-14-skill':dict(
