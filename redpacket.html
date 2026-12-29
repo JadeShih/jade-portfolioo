@@ -174,8 +174,8 @@ html.has-ycur .rp-tip__m{display:inline}
   <div class="wrap rp-item">
     <div class="rp-photos" id="rp-gallery" role="group" aria-label="商品圖片">
       <div class="rp-stage">
-        <img id="rp-big" src="public/redpacket/bloom-front-back.webp?v=2" width="1122" height="1402" alt="BLOOM 羊年紅包袋的正面與背面：正面是相連成花朵形狀的白色綿羊，背面封口有金色花邊" fetchpriority="high" draggable="false">
-        <video class="rp-film" id="rp-film" src="public/redpacket/bloom-film.mp4" width="1080" height="1350" preload="none" muted loop playsinline hidden aria-label="BLOOM 羊年紅包袋影片：紅包轉動展示正面與背面，再拉近看綿羊的打凸質感"></video>
+        <img id="rp-big" src="public/redpacket/bloom-film-poster.webp" width="1080" height="1350" alt="" fetchpriority="high" draggable="false">
+        <video class="rp-film" id="rp-film" src="public/redpacket/bloom-film.mp4?v=2" width="1080" height="1350" preload="none" muted loop playsinline hidden aria-label="BLOOM 羊年紅包袋影片：紅包轉動展示正面與背面，再拉近看綿羊的打凸質感"></video>
         <button class="rp-nav rp-nav--prev" type="button" aria-label="上一張圖片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
         <button class="rp-nav rp-nav--next" type="button" aria-label="下一張圖片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
         <div class="rp-ctl" id="rp-ctl" hidden><button type="button" id="rp-play">暫停</button><button type="button" id="rp-sound">開聲音</button></div>
@@ -186,8 +186,8 @@ html.has-ycur .rp-tip__m{display:inline}
       </div>
       <p class="rp-burst" id="rp-stock" role="status"><svg viewBox="0 0 200 200" aria-hidden="true"><g class="rp-burst__spin"><polygon class="cut" points="100.0,4.0 115.1,33.7 137.3,22.5 142.4,46.8 175.1,40.1 161.3,70.5 183.8,80.9 168.0,100.0 193.6,121.4 161.3,129.5 167.2,153.6 142.4,153.2 141.7,186.5 115.1,166.3 100.0,186.0 84.9,166.3 58.3,186.5 57.6,153.2 32.8,153.6 38.7,129.5 6.4,121.4 32.0,100.0 16.2,80.9 38.7,70.5 24.9,40.1 57.6,46.8 62.7,22.5 84.9,33.7"/><polygon points="100.0,4.0 115.1,33.7 137.3,22.5 142.4,46.8 175.1,40.1 161.3,70.5 183.8,80.9 168.0,100.0 193.6,121.4 161.3,129.5 167.2,153.6 142.4,153.2 141.7,186.5 115.1,166.3 100.0,186.0 84.9,166.3 58.3,186.5 57.6,153.2 32.8,153.6 38.7,129.5 6.4,121.4 32.0,100.0 16.2,80.9 38.7,70.5 24.9,40.1 57.6,46.8 62.7,22.5 84.9,33.7"/></g></svg><span class="rp-burst__t"><span>限量</span><b>100</b><span>包</span></span></p>
       <div class="rp-thumbs">
-        <button type="button" aria-label="看第 1 張圖片" aria-current="true"><img src="public/redpacket/bloom-front-back.webp?v=2" width="1122" height="1402" alt="" data-alt="BLOOM 羊年紅包袋的正面與背面：正面是相連成花朵形狀的白色綿羊，背面封口有金色花邊"></button>
-        <button type="button" class="is-film" aria-label="看第 2 張：影片"><img src="public/redpacket/bloom-film-poster.webp" width="1080" height="1350" alt="" data-alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+        <button type="button" class="is-film" aria-label="看第 1 張：影片" aria-current="true"><img src="public/redpacket/bloom-film-poster.webp" width="1080" height="1350" alt="" data-alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+        <button type="button" aria-label="看第 2 張圖片"><img src="public/redpacket/bloom-front-back.webp?v=2" width="1122" height="1402" alt="" data-alt="BLOOM 羊年紅包袋的正面與背面：正面是相連成花朵形狀的白色綿羊，背面封口有金色花邊"></button>
         <button type="button" aria-label="看第 3 張圖片"><img src="public/redpacket/bloom-hand.webp?v=2" width="1122" height="1402" alt="" data-alt="手拿著 BLOOM 羊年紅包袋，看得到完整正面"></button>
         <button type="button" aria-label="看第 4 張圖片"><img src="public/redpacket/bloom-set.webp?v=2" width="1122" height="1402" alt="" data-alt="三個紅包袋正面和一個背面排在紅色桌面上"></button>
         <button type="button" aria-label="看第 5 張圖片"><img src="public/redpacket/bloom-detail.webp?v=2" width="1200" height="1500" alt="" data-alt="綿羊圖案與 BLOOM 金色字樣的近看"></button>
@@ -376,24 +376,25 @@ html.has-ycur .rp-tip__m{display:inline}
     craft();film(tabs[now].classList.contains('is-film'));
     tabs.forEach(function(b,k){if(k===now)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
   }
-  /* 影片：點到才載入，先靜音播放；捲出畫面或切到別張就暫停。系統設定「減少動態效果」時不自動播 */
-  var v=document.getElementById('rp-film'),ctl=document.getElementById('rp-ctl'),pb=document.getElementById('rp-play'),sb=document.getElementById('rp-sound'),want=false;
+  /* 影片：第一張，捲到看得見時自動靜音循環播放；捲出畫面或切到別張就暫停。系統設定「減少動態效果」時不自動播 */
+  var v=document.getElementById('rp-film'),ctl=document.getElementById('rp-ctl'),pb=document.getElementById('rp-play'),sb=document.getElementById('rp-sound'),want=false,seen=!('IntersectionObserver' in window);
   function play(){want=true;var p=v.play();if(p)p.catch(function(){if(v.paused)want=false;label()})}
   function label(){pb.textContent=v.paused?'播放':'暫停';sb.textContent=v.muted?'開聲音':'關聲音'}
   function film(on){
     if(on===!v.hidden)return;v.hidden=ctl.hidden=!on;
-    if(on){v.muted=true;if(v.readyState)v.currentTime=0;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)play()}else{want=false;v.pause()}
+    if(on){v.muted=true;if(v.readyState)v.currentTime=0;if(!matchMedia('(prefers-reduced-motion:reduce)').matches){want=true;if(seen)play()}}else{want=false;v.pause()}
     label();
   }
   function toggle(){if(v.paused)play();else{want=false;v.pause()}}
   pb.addEventListener('click',toggle);v.addEventListener('click',toggle);
   sb.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted&&v.paused)play();label()});
   ['play','pause','volumechange'].forEach(function(e){v.addEventListener(e,label)});
-  if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(v.hidden)return;if(!e[0].isIntersecting)v.pause();else if(want&&v.paused)play()},{threshold:.2}).observe(stage);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(v.hidden)return;if(!seen)v.pause();else if(want&&v.paused)play()},{threshold:.2}).observe(stage);
   /* 加工特色：位置用原圖像素記，再換算成畫面上的位置。c＝圓 [x,y,半徑]，r＝方框 [左,上,右,下]，at＝圓點位置 */
   var TEXT={seal:['圓章燙霧金','「五」「羊」「吉」三枚小圓章'],bloom:['BLOOM 打凹燙霧金','字樣壓進紙面，光澤柔和'],flap:['花瓣形信舌','燙霧金邊，小羊頭打凸燙霧金'],emboss:['羊身打凸','摸得到圓滾滾的輪廓']};
   var ORDER=['seal','bloom','flap','emboss'];
-  var MAP=[ // 照圖片順序；只有第一張（正反面）有加工說明，其他張不寫就沒有
+  var MAP=[ // 照圖片順序；只有第二張（正反面）有加工說明，null 或不寫就沒有
+    null,
     {w:1122,h:1402,seal:{at:[628,958],c:[[917,621,42],[566,936,42],[758,1101,42]]},bloom:{at:[700,1170],r:[[468,1003,668,1130]]},flap:{at:[180,350],r:[[97,300,458,437],[230,235,458,300]]},emboss:{at:[725,470],c:[[725,520,112],[895,480,88],[785,700,110],[620,782,115],[775,963,100]]}}
   ];
   var dots=document.getElementById('rp-dots'),note=document.getElementById('rp-craftnote'),tip=stage.querySelector('.rp-tip'),cur=document.getElementById('ycur'),tag=cur&&cur.querySelector('.ycur__tag'),on=null;
@@ -428,7 +429,7 @@ html.has-ycur .rp-tip__m{display:inline}
   stage.addEventListener('pointerleave',function(){cursor(null)});
   window.addEventListener('resize',place);
   if('ResizeObserver' in window)new ResizeObserver(place).observe(stage);
-  craft();
+  craft();film(true);
   tabs.forEach(function(b,i){b.addEventListener('click',function(){show(i)})});
   g.querySelector('.rp-nav--prev').addEventListener('click',function(){show(now-1)});
   g.querySelector('.rp-nav--next').addEventListener('click',function(){show(now+1)});
