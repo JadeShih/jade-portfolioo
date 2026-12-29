@@ -2786,11 +2786,16 @@ main .road__links{gap:20px 24px} /* 經歷裡的相關作品按鈕有 8px 白邊
   .wk-grid .wk-card.jade-project-card{gap:16px;padding:16px 12px 24px}
   .wk-grid .wk-card .jade-project-card__title{font-size:22px}
 }
-/* Playground：只有兩件作品，維持彩色卡片（不套作品頁的灰藍靜止底），並排成兩欄等寬填滿一整排 */
+/* Playground：三件作品，維持彩色卡片（不套作品頁的灰藍靜止底）；1000px 以上三欄並排，平板直向第一件佔滿一排、其餘兩欄 */
 .wk-grid.pg-grid .wk-card{--jade-comp-project-card-container-color:var(--tone)}
 @media (min-width:761px){
   .wk-grid.pg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wk-grid.pg-grid>*{grid-column:auto}
+  .wk-grid.pg-grid>:first-child{grid-column:1 / -1}
+}
+@media (min-width:1000px){
+  .wk-grid.pg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wk-grid.pg-grid>:first-child{grid-column:auto}
 }
 /* 首頁主標下方的主要按鈕：查看精選作品（點了平滑捲到 #work） */
 .page-home .hero__cta{position:relative;z-index:3;margin-top:var(--jade-sys-spacing-8);animation:up .6s var(--ease) .5s both}

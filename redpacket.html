@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager（GTM-5TMMH7GK）：GA4 由容器內的 Google 代碼送出，各頁只裝這一段，不要再另外加 gtag.js -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5TMMH7GK');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a6fd8">
+<!-- share:start -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jade Shih Portfolio">
+<meta property="og:title" content="BLOOM 羊年紅包袋預購 — Jade Shih">
+<meta property="og:description" content="BLOOM 羊年紅包袋，一包 3 入 240 元，買 2 包以上免運，1/22 起陸續出貨。">
+<link rel="canonical" href="https://jadeshihdesign.com/redpacket.html">
+  <meta property="og:url" content="https://jadeshihdesign.com/redpacket.html">
+<meta property="og:image" content="https://jadeshihdesign.com/public/og/og-redpacket.jpg">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<!-- share:end -->
+<title>BLOOM 羊年紅包袋預購 — Jade Shih</title>
+<meta name="description" content="BLOOM 羊年紅包袋，一包 3 入 240 元，買 2 包以上免運，1/22 起陸續出貨。">
+<!-- 字型：Anton／Space Grotesk 用網站自己的字型檔（標題用的 Anton 先預載）；中文字型向 Google 載入，CSS 很大所以不擋第一次畫面 -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="public/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;900&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;900&display=swap"></noscript>
+<link rel="stylesheet" href="jade-portfolio-ds/tokens.css?v=202611131750">
+<link rel="stylesheet" href="jade-portfolio-ds/components/bundle.css?v=202612031700">
+<link rel="stylesheet" href="site.css?v=202612291500">
+<style>
+.page-redpacket .ct-hero__title em{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:.62em;line-height:1.25;margin-top:.12em}
+.page-redpacket [hidden]{display:none!important}
+.rp-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 104px;align-items:start;padding-block:72px 40px}
+.rp-item>*{min-width:0}
+.rp-name{margin:0;font:900 clamp(26px,3vw,38px)/1.35 "Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface)}
+.rp-price{margin:20px 0 0;font:400 clamp(44px,5vw,64px)/1.1 var(--font-brand);color:var(--jade-ref-palette-coral40)}
+.rp-price small{margin-left:8px;font:500 16px/1 "Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface)}
+.rp-copy{margin:24px 0 36px;font:500 16px/1.8 "Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface)}
+.rp-copy p{margin:14px 0 0}
+.rp-copy .rp-copy__lead{margin:0;font-weight:900;font-size:22px;line-height:1.5}
+/* 限量爆炸貼紙：貼在大圖右上角，一部分超出圖片 */
+.rp-photos{position:relative}
+.rp-burst{position:absolute;z-index:3;right:-80px;top:8px;width:136px;height:136px;margin:0;transform:rotate(10deg);pointer-events:none;color:var(--jade-sys-color-on-secondary)}
+.rp-burst svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 8px rgba(22,20,58,.28))}
+/* 只有外框轉，字不動才讀得到；系統設定「減少動態效果」時不轉 */
+.rp-burst__spin{transform-origin:100px 100px;animation:rp-spin 12s linear infinite}
+@keyframes rp-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.rp-burst__spin{animation:none}}
+.rp-burst polygon{fill:var(--jade-sys-color-secondary);stroke:var(--jade-sys-color-outline);stroke-width:4;stroke-linejoin:round}
+.rp-burst .cut{fill:#fff;stroke:#fff;stroke-width:16}
+.rp-burst__t{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 15px/1.2 "Noto Sans TC",sans-serif}
+.rp-burst b{font:400 44px/1 var(--font-brand)}
+.rp-burst.is-word b{font:900 28px/1.3 "Noto Sans TC",sans-serif}
+.rp-facts{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:56px;margin:0}
+.rp-facts div{display:grid;grid-template-columns:5em 1fr;padding:16px 0;border-top:1.5px solid var(--jade-ref-palette-neutral80)}
+.rp-facts dt,.rp-facts dd,.rp-sum dt,.rp-sum dd,.rp-text,.rp-unit,.rp-hint{margin:0;font:500 16px/1.7 var(--font-plain),"Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface)}
+.rp-facts dt{font-weight:900}
+.rp-order{padding-block:32px;scroll-margin-top:56px}
+.page-redpacket .rp-order>.ct-form{max-width:820px;margin:0 auto}
+.rp-done:focus{outline:none}
+.rp-qtyrow{display:flex;align-items:center;gap:16px}
+.rp-qty{display:flex;border:2px solid var(--jade-sys-color-outline);border-radius:9999px;overflow:hidden}
+.rp-qty button,.rp-qty input{width:52px;height:48px;padding:0;border:0;background:transparent;color:var(--jade-sys-color-on-surface);font:600 20px/1 var(--font-plain),"Noto Sans TC",sans-serif;text-align:center}
+.rp-qty button{cursor:pointer}
+.rp-qty button:disabled{opacity:.35;cursor:default}
+.rp-qty button:focus-visible,.rp-qty input:focus-visible{outline:3px solid var(--jade-sys-color-primary);outline-offset:-3px;border-radius:9999px}
+.rp-sum{margin:24px 0 0}
+.rp-sum div{display:flex;justify-content:space-between;gap:16px;padding:8px 0}
+.rp-sum dd{font-weight:600;text-align:right}
+.rp-sum .rp-sum__total{border-top:2px solid var(--jade-sys-color-outline);margin-top:8px;padding-top:14px}
+.rp-sum .rp-sum__total dt,.rp-sum .rp-sum__total dd{font-weight:900;font-size:22px}
+.rp-hint{margin-top:12px;font-weight:900;color:var(--jade-ref-palette-coral40)}
+.rp-text{margin-top:20px}
+.rp-text a{color:var(--jade-sys-color-primary);font-weight:900}
+.rp-demo{margin:0 0 12px;padding:12px 16px;border-radius:16px;background:var(--jade-sys-color-yellow);color:var(--jade-sys-color-on-yellow);font:900 15px/1.6 "Noto Sans TC",sans-serif}
+@media (max-width:900px){.rp-item{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:40px 24px}}
+@media (max-width:600px){.page-redpacket .ct-form{padding:28px 20px}}
+.page-redpacket .ct-hero__sub{text-wrap:balance}
+.page-redpacket .ct-field input{scroll-margin-top:150px}
+.rp-help{margin:0;font:500 14px/1.6 "Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface-variant)}
+/* 商品區：大圖高度跟著視窗高度縮放，導覽列以下剛好一屏（vh 是舊版 Safari 的備援） */
+.rp-photos{--h:calc(100vh - 262px);width:calc(var(--h)*.8);min-width:260px;max-width:100%}
+@supports (height:1svh){.rp-photos{--h:calc(100svh - 262px)}}
+.rp-stage{position:relative;overflow:hidden;border-radius:24px;touch-action:pan-y}
+.rp-stage img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;user-select:none}
+.rp-nav{position:absolute;top:50%;display:grid;place-items:center;width:44px;height:44px;margin-top:-22px;padding:0;border:2px solid var(--jade-sys-color-outline);border-radius:50%;background:var(--jade-ref-palette-neutral100);color:var(--jade-sys-color-on-surface);cursor:pointer}
+.rp-nav:hover{background:var(--jade-sys-color-secondary)}
+.rp-nav svg{width:20px;height:20px}
+.rp-nav--prev{left:12px}
+.rp-nav--next{right:12px}
+.rp-nav:focus-visible,.rp-thumbs button:focus-visible{outline:3px solid var(--jade-sys-color-primary);outline-offset:3px}
+.rp-count{position:absolute;right:12px;bottom:12px;padding:4px 12px;border-radius:9999px;background:var(--jade-sys-color-surface-contrast);color:var(--jade-sys-color-on-surface-contrast);font:600 13px/1.5 var(--font-plain)}
+.rp-thumbs{display:grid;grid-template-columns:repeat(4,72px);gap:12px;margin-top:12px}
+.rp-thumbs button{padding:0;border:0;border-radius:14px;background:none;overflow:hidden;cursor:pointer;opacity:.6}
+.rp-thumbs button:hover{opacity:1}
+.rp-thumbs button[aria-current=true]{opacity:1;box-shadow:0 0 0 3px var(--jade-sys-color-outline)}
+.rp-thumbs img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.rp-cap{margin:10px 0 0;font:500 14px/1.6 "Noto Sans TC",sans-serif;color:var(--jade-sys-color-on-surface-variant)}
+@media (min-width:901px){.rp-item{grid-template-columns:auto minmax(0,1fr);align-items:center;padding-block:24px 40px;scroll-margin-top:8px}}
+/* 電腦、橫式平板：小圖排在大圖左側，大圖才能更大又不超出一屏（84px＝小圖 72＋間距 12） */
+@media (min-width:901px){
+.rp-photos{--h:calc(100vh - 158px);display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:12px;width:calc(var(--h)*.85 + 84px);max-width:50vw}
+.rp-stage{grid-column:2;grid-row:1}
+.rp-stage img{aspect-ratio:17/20}
+.rp-thumbs{grid-column:1;grid-row:1;grid-template-columns:72px;align-content:start;margin:0}
+.rp-cap{grid-column:2}
+}
+@supports (height:1svh){@media (min-width:901px){.rp-photos{--h:calc(100svh - 158px)}}}
+@media (min-width:901px) and (max-height:760px){.rp-photos{--h:calc(100vh - 182px)}}
+@media (min-width:1100px){.rp-photos{max-width:min(56vw,740px)}}
+@media (min-width:901px) and (max-height:760px){.rp-price{font-size:44px;margin-top:8px}.rp-copy{margin:16px 0 24px;line-height:1.7}.rp-copy p{margin-top:10px}}
+@media (max-width:900px){.rp-photos{--h:56vh;margin-inline:auto}}
+@media (max-width:900px){.rp-facts{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.rp-burst{right:-14px;top:-14px;width:108px;height:108px}.rp-burst__t{font-size:12px}.rp-burst b{font-size:32px}.rp-burst.is-word b{font-size:22px}.rp-photos{width:100%}.rp-stage img{aspect-ratio:auto;height:50vh}}
+/* 全站的 .sec 會幫每個 .wrap 加上下留白，這頁兩塊相疊會變太空，所以在這裡收緊 */
+.page-redpacket .ct-main>.rp-item{padding-bottom:0}
+.page-redpacket .ct-main>#order{padding-top:56px;padding-bottom:96px}
+@media (max-width:900px){.page-redpacket .ct-main>#order{padding-top:40px}}
+/* 加工特色：滑鼠滑到紅包對應位置，說明顯示在 YOU 游標的格子裡；手機、平板點圓點，說明顯示在圖片下緣 */
+.rp-dot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;cursor:pointer}
+.rp-dot::before{content:"";position:absolute;left:14px;top:14px;width:16px;height:16px;box-sizing:border-box;border:2.5px solid var(--jade-sys-color-outline);border-radius:50%;background:var(--jade-sys-color-secondary);box-shadow:0 0 0 3px #fff}
+.rp-dot::after{content:"";position:absolute;left:11px;top:11px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;animation:rp-ping 2.2s ease-out infinite}
+.rp-dot.is-on::before{background:var(--jade-sys-color-tertiary);transform:scale(1.25)}
+.rp-dot:focus-visible{outline:3px solid var(--jade-sys-color-primary);outline-offset:-4px;border-radius:50%}
+@media (min-width:901px){html.has-ycur .rp-dot{opacity:0;pointer-events:none}html.has-ycur .rp-dot:focus-visible{opacity:1}}
+@keyframes rp-ping{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.9);opacity:0}}
+.rp-tip{position:absolute;left:12px;bottom:12px;margin:0;padding:4px 12px;border-radius:9999px;background:var(--jade-sys-color-secondary);color:var(--jade-sys-color-on-secondary);font:900 13px/1.5 "Noto Sans TC",sans-serif;pointer-events:none}
+.rp-tip__m,html.has-ycur .rp-tip__t{display:none}
+html.has-ycur .rp-tip__m{display:inline}
+.rp-note{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;margin:0;padding:10px 16px;border:2px solid var(--jade-sys-color-outline);border-radius:16px;background:var(--jade-sys-color-tertiary);color:var(--jade-sys-color-on-tertiary);font:500 14px/1.6 "Noto Sans TC",sans-serif;pointer-events:none}
+.rp-note.is-top{top:12px;bottom:auto}
+.rp-note b,.ycur.is-craft b{display:block;font:900 16px/1.5 "Noto Sans TC",sans-serif}
+.ycur.is-craft .ycur__tag{padding:8px 16px;border-radius:16px;font:500 14px/1.5 "Noto Sans TC",sans-serif;letter-spacing:0}
+@media (max-width:900px){html.has-ycur .rp-tip__m{display:none}html.has-ycur .rp-tip__t{display:inline}}
+@media (prefers-reduced-motion:reduce){.rp-dot::after{animation:none}}
+</style>
+</head>
+<body class="flow-waves">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5TMMH7GK" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip" href="#main">跳到主要內容</a>
+
+<div class="navrow"><nav class="jade-navigation-bar" data-theme="brand" aria-label="主選單">
+<a class="jade-navigation-bar__brand" href="./"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1c.6 5.6 2.4 8.4 11 11-8.6 2.6-10.4 5.4-11 11-.6-5.6-2.4-8.4-11-11 8.6-2.6 10.4-5.4 11-11z"/></svg><span>JADE SHIH</span></a>
+<ul class="jade-navigation-bar__links"><li><a class="jade-navigation-bar__link" href="works.html">Works</a></li><li><a class="jade-navigation-bar__link" href="about.html">About</a></li><li><a class="jade-navigation-bar__link" href="playground.html">Side Projects</a></li></ul>
+<a class="jade-secondary-button jade-secondary-button--text-only" href="contact.html#consult" data-consult><span>Let's talk</span></a></nav></div>
+
+<main id="main" class="page-redpacket">
+<header class="sec ct-hero rp-hero" data-theme="brand" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Pre-order · 2027</p>
+    <h1 class="ct-hero__title">Red packet <em>新年紅包袋</em></h1>
+    <p class="ct-hero__sub">BLOOM 羊年紅包袋，預購到 1/17，1/22 起陸續出貨。</p>
+  </div>
+</header>
+
+<section class="sec ct-main" data-theme="light" aria-labelledby="t-item">
+  <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0 40 C 240 0, 480 0, 720 28 S 1200 64, 1440 20 V64 H0 Z" fill="currentColor"/></svg></div>
+  <div class="wrap rp-item">
+    <div class="rp-photos" id="rp-gallery" role="group" aria-label="商品圖片">
+      <div class="rp-stage">
+        <img id="rp-big" src="public/redpacket/bloom-front-back.webp?v=2" width="1122" height="1402" alt="BLOOM 羊年紅包袋的正面與背面：正面是相連成花朵形狀的白色綿羊，背面封口有金色花邊" fetchpriority="high" draggable="false">
+        <button class="rp-nav rp-nav--prev" type="button" aria-label="上一張圖片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="rp-nav rp-nav--next" type="button" aria-label="下一張圖片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        <div class="rp-dots" id="rp-dots"></div>
+        <p class="rp-tip" aria-hidden="true"><span class="rp-tip__m">滑過紅包看加工</span><span class="rp-tip__t">點圓點看加工</span></p>
+        <p class="rp-note" id="rp-craftnote" role="status" hidden></p>
+        <span class="rp-count" id="rp-count" role="status" aria-label="第 1 張，共 4 張">1 / 4</span>
+      </div>
+      <p class="rp-burst" id="rp-stock" role="status"><svg viewBox="0 0 200 200" aria-hidden="true"><g class="rp-burst__spin"><polygon class="cut" points="100.0,4.0 115.1,33.7 137.3,22.5 142.4,46.8 175.1,40.1 161.3,70.5 183.8,80.9 168.0,100.0 193.6,121.4 161.3,129.5 167.2,153.6 142.4,153.2 141.7,186.5 115.1,166.3 100.0,186.0 84.9,166.3 58.3,186.5 57.6,153.2 32.8,153.6 38.7,129.5 6.4,121.4 32.0,100.0 16.2,80.9 38.7,70.5 24.9,40.1 57.6,46.8 62.7,22.5 84.9,33.7"/><polygon points="100.0,4.0 115.1,33.7 137.3,22.5 142.4,46.8 175.1,40.1 161.3,70.5 183.8,80.9 168.0,100.0 193.6,121.4 161.3,129.5 167.2,153.6 142.4,153.2 141.7,186.5 115.1,166.3 100.0,186.0 84.9,166.3 58.3,186.5 57.6,153.2 32.8,153.6 38.7,129.5 6.4,121.4 32.0,100.0 16.2,80.9 38.7,70.5 24.9,40.1 57.6,46.8 62.7,22.5 84.9,33.7"/></g></svg><span class="rp-burst__t"><span>限量</span><b>100</b><span>包</span></span></p>
+      <div class="rp-thumbs">
+        <button type="button" aria-label="看第 1 張圖片" aria-current="true"><img src="public/redpacket/bloom-front-back.webp?v=2" width="1122" height="1402" alt="" data-alt="BLOOM 羊年紅包袋的正面與背面：正面是相連成花朵形狀的白色綿羊，背面封口有金色花邊"></button>
+        <button type="button" aria-label="看第 2 張圖片"><img src="public/redpacket/bloom-hand.webp?v=2" width="1122" height="1402" alt="" data-alt="手拿著 BLOOM 羊年紅包袋，看得到完整正面"></button>
+        <button type="button" aria-label="看第 3 張圖片"><img src="public/redpacket/bloom-set.webp?v=2" width="1122" height="1402" alt="" data-alt="三個紅包袋正面和一個背面排在紅色桌面上"></button>
+        <button type="button" aria-label="看第 4 張圖片"><img src="public/redpacket/bloom-detail.webp?v=2" width="1200" height="1500" alt="" data-alt="綿羊圖案與 BLOOM 金色字樣的近看"></button>
+      </div>
+      <p class="rp-cap">圖片為設計示意，實際色澤與紙材質感可能因光線及螢幕顯示而略有差異。</p>
+    </div>
+    <div class="rp-info">
+      <h2 class="rp-name" id="t-item">BLOOM 羊年紅包袋</h2>
+      <p class="rp-price">NT$240<small>／包（3 入）</small></p>
+      <div class="rp-copy">
+        <p class="rp-copy__lead">五羊盛開，好運凸出來</p>
+        <p>五羊吉，台語諧音「有贏錢」，<br>把財運、福氣與好事通通包起來。</p>
+        <p>圓滾滾的羊咩咩透過打凸工藝躍然紙上，<br>像花朵一樣盛開，搭配光澤柔和的燙霧金細節。</p>
+        <p>新的一年，願你好運冒出頭，人生盡情綻放。</p>
+      </div>
+      <a class="jade-primary-button" href="#order"><span>我要預購</span><span class="jade-primary-button__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    </div>
+    <dl class="rp-facts">
+      <div><dt>尺寸</dt><dd>寬 9 × 長 18 cm，千元鈔可以平放</dd></div>
+      <div><dt>紙材</dt><dd>200g 紅紙</dd></div>
+      <div><dt>加工</dt><dd>打凸、打凹、燙霧金、信舌軋型</dd></div>
+      <div><dt>運費</dt><dd>郵局寄送 40 元，買 2 包以上免運</dd></div>
+      <div><dt>付款</dt><dd>銀行匯款，帳號會寄到你的 Email</dd></div>
+      <div><dt>截單</dt><dd>1/17（日）23:59，或售完為止</dd></div>
+      <div><dt>出貨</dt><dd>預購商品，1/22（五）起陸續出貨</dd></div>
+    </dl>
+  </div>
+
+  <div class="wrap rp-order" id="order">
+    <form class="ct-form" id="rp-form" novalidate>
+      <h2 class="ct-form__title">Order<small>填寫訂購單</small></h2>
+      <fieldset class="ct-sec">
+        <legend class="ct-sec__head"><span class="ct-sec__no">01</span><span class="ct-sec__t">數量<small>Quantity</small></span></legend>
+        <div class="rp-qtyrow">
+          <div class="rp-qty">
+            <button type="button" id="rp-minus" aria-label="減少一包">−</button>
+            <input id="rp-qty" type="text" inputmode="numeric" value="1" aria-label="購買包數" autocomplete="off">
+            <button type="button" id="rp-plus" aria-label="增加一包">＋</button>
+          </div>
+          <span class="rp-unit" id="rp-pcs">包（共 3 個）</span>
+        </div>
+        <dl class="rp-sum" aria-live="polite">
+          <div><dt>商品小計</dt><dd id="rp-sub">NT$240</dd></div>
+          <div><dt>運費</dt><dd id="rp-ship">NT$40</dd></div>
+          <div class="rp-sum__total"><dt>應付總額</dt><dd id="rp-total">NT$280</dd></div>
+        </dl>
+        <p class="rp-hint" id="rp-hint">再買 1 包就免運</p>
+      </fieldset>
+      <fieldset class="ct-sec">
+        <legend class="ct-sec__head"><span class="ct-sec__no">02</span><span class="ct-sec__t">收件資料<small>Delivery</small></span></legend>
+        <div class="ct-row">
+          <div class="ct-field"><label for="rp-name">收件人姓名 <i>*</i></label><input id="rp-name" type="text" autocomplete="name" maxlength="40"><p class="ct-err" id="rp-name-e"></p></div>
+          <div class="ct-field"><label for="rp-phone">手機 <i>*</i></label><input id="rp-phone" type="tel" autocomplete="tel" placeholder="0912345678" maxlength="16"><p class="ct-err" id="rp-phone-e"></p></div>
+        </div>
+        <div class="ct-field"><label for="rp-email">Email <i>*</i>（匯款帳號會寄到這裡）</label><input id="rp-email" type="email" autocomplete="email" placeholder="name@example.com" maxlength="100"><p class="ct-err" id="rp-email-e"></p></div>
+        <div class="ct-field"><label for="rp-addr">收件地址 <i>*</i></label><input id="rp-addr" type="text" autocomplete="street-address" placeholder="郵遞區號、縣市、區、路名、門牌、樓層" maxlength="150"><p class="ct-err" id="rp-addr-e"></p></div>
+        <div class="ct-field"><label for="rp-last5">匯款帳號末五碼 <i>*</i></label><input id="rp-last5" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="12345" aria-describedby="rp-last5-h"><p class="rp-help" id="rp-last5-h">填你要用來匯款的帳戶，匯款後就不用再通知我。</p><p class="ct-err" id="rp-last5-e"></p></div>
+        <div class="ct-field"><label for="rp-note">備註</label><input id="rp-note" type="text" maxlength="200"></div>
+      </fieldset>
+      <input type="checkbox" id="rp-bot" class="ct-bot" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="ct-submit">
+        <button class="jade-primary-button" type="submit"><span>送出預購</span><span class="jade-primary-button__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>
+        <p class="ct-submit__note">送出後才會收到匯款帳號。資料只用於這次的訂單與寄送。</p>
+        <p class="ct-status-msg" id="rp-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div class="ct-form rp-done" id="rp-done" tabindex="-1" hidden>
+      <h2 class="ct-form__title">Thank you<small>收到你的預購了</small></h2>
+      <p class="rp-demo" id="rp-demo" hidden>預覽模式：這筆訂單沒有真的送出，也不會寄信。</p>
+      <dl class="rp-sum">
+        <div><dt>訂單編號</dt><dd id="d-id"></dd></div>
+        <div><dt>數量</dt><dd id="d-qty"></dd></div>
+        <div class="rp-sum__total"><dt>應付總額</dt><dd id="d-total"></dd></div>
+        <div><dt>匯款期限</dt><dd id="d-due"></dd></div>
+      </dl>
+      <p class="rp-text" id="d-mail"></p>
+      <p class="rp-text" id="d-pay"></p>
+    </div>
+  </div>
+
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wave wave--flip" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0 40 C 240 0, 480 0, 720 28 S 1200 64, 1440 20 V64 H0 Z" fill="currentColor"/></svg></div>
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <a class="foot__name" href="./">Hello</a>
+      <p class="foot__desc">品牌平面設計 × 整合設計 × UI/UX，以十年經驗打造被記住的品牌視覺。</p>
+    </div>
+    <nav class="foot__col" aria-label="頁尾導覽">
+      <p class="foot__head">Explore</p>
+      <a href="works.html">Works</a><a href="about.html">About</a><a href="playground.html">Side Projects</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="foot__col">
+      <p class="foot__head">Contact</p>
+      <a href="mailto:hello@jadeshihdesign.com">hello@jadeshihdesign.com</a>
+      <div class="foot__line" data-line-add><img class="line-qr foot__qr" src="public/line/line-qr.png" width="96" height="96" alt="LINE 加好友 QR code" loading="lazy"><a class="foot__line-link" href="https://line.me/R/ti/p/@887cjzcn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5.2 0-9.4 3.4-9.4 7.6 0 3.8 3.3 6.9 7.8 7.5.3.1.7.2.8.5.1.2.1.6 0 .9l-.1.8c0 .2-.2.9.8.5s5.4-3.2 7.4-5.5c1.4-1.5 2-3 2-4.7 0-4.2-4.2-7.6-9.3-7.6Z" fill="currentColor"/></svg><span>LINE 加好友</span></a></div>
+      <a class="foot__social" href="https://www.threads.com/@jadeshihdesign" target="_blank" rel="noopener me" data-threads-add><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.6 12v1.4c0 1.6 1 2.6 2.4 2.6s2.4-1.2 2.4-3.6V12a8.4 8.4 0 1 0-3.4 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Threads</span><span class="foot__arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="wrap foot__base"><span>© 2026 Jade Shih</span><span>Graphic × UI/UX × AI</span></div>
+</footer>
+
+<div class="ycur" id="ycur" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 3 L34 18 L20 21 L13 34 Z"/></svg><span class="ycur__tag">YOU</span></div>
+
+<script src="site.js?v=202612261800"></script>
+<script>
+/* 紅包袋預購：訂單送到 Google 試算表（程式在 tools/redpacket-order.gs）
+   ENDPOINT 留空＝預覽模式，不會送出任何資料。正式開賣前要填 Apps Script 的網頁應用程式網址。
+   價格、運費、截單日在試算表程式那邊也有一份，要改兩邊一起改；實際金額以試算表程式算的為準 */
+(function(){
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbxnYupMxJUSOLPk8BtX-dIQ27wqFM6PCEXnewfpQyOBeKG1j5apjNy1osM-lNW6aoD0vw/exec';
+  var PRICE=240,PCS=3,SHIP=40,FREE_FROM=2,MAX=20,CLOSE=new Date('2027-01-17T23:59:59+08:00');
+  var $=function(id){return document.getElementById(id)},nt=function(n){return 'NT$'+n.toLocaleString('en-US')};
+  var left=100,closed=false,token=newToken(),f=$('rp-form'),q=$('rp-qty');
+  function newToken(){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
+  function cap(){return Math.max(1,Math.min(MAX,left))}
+  function qty(){var n=parseInt(q.value,10);return Math.min(cap(),Math.max(1,n||1))}
+  function draw(){
+    var n=qty(),free=n>=FREE_FROM;
+    $('rp-pcs').textContent='包（共 '+n*PCS+' 個）';
+    $('rp-sub').textContent=nt(n*PRICE);$('rp-ship').textContent=free?'免運':nt(SHIP);
+    $('rp-total').textContent=nt(n*PRICE+(free?0:SHIP));
+    $('rp-hint').textContent=free?'已享免運':'再買 '+(FREE_FROM-n)+' 包就免運';
+    $('rp-minus').disabled=n<=1;$('rp-plus').disabled=n>=cap();
+  }
+  function set(n){q.value=n;q.value=qty();draw()}
+  $('rp-minus').onclick=function(){set(qty()-1)};$('rp-plus').onclick=function(){set(qty()+1)};
+  q.addEventListener('input',draw);q.addEventListener('change',function(){set(qty())});
+  function n0(msg){return msg.indexOf('售完')>-1?'完售':'截止'}
+  function badge(a,b,c){var t=$('rp-stock').querySelector('.rp-burst__t').children;t[0].textContent=a;t[1].textContent=b;t[2].textContent=c;$('rp-stock').classList.toggle('is-word',!c)}
+  function stop(msg){closed=true;badge('預購',n0(msg),'');f.querySelector('[type=submit]').disabled=true;say($('rp-status'),msg,'is-error')}
+  function say(el,msg,c){el.className='ct-status-msg'+(c?' '+c:'');el.textContent=msg}
+  function stock(n){left=n;if(n<=0)stop('已售完，謝謝大家');else{if(n<=20)badge('還剩',n,'包');set(qty())}}
+
+  var mail=function(v){return !v?'請填寫 Email':/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'':'Email 格式不正確，請再確認'};
+  var orderRules=[['rp-name',function(v){return v?'':'請填寫收件人姓名'}],
+    ['rp-phone',function(v){return /^09\d{8}$/.test(v.replace(/[\s-]/g,''))?'':'請填寫 09 開頭的 10 碼手機號碼'}],
+    ['rp-email',mail],['rp-addr',function(v){return v.length>=8?'':'請填寫完整的收件地址'}],
+    ['rp-last5',function(v){return /^\d{5}$/.test(v)?'':'請填寫匯款帳號的末五碼，共 5 位數字'}]];
+  function check(r){var el=$(r[0]),m=r[1](el.value.trim());$(r[0]+'-e').textContent=m;el.classList.toggle('is-invalid',!!m);el.setAttribute('aria-invalid',!!m);el.setAttribute('aria-describedby',r[0]+'-e');return !m}
+  orderRules.forEach(function(r){$(r[0]).addEventListener('input',function(){if(this.classList.contains('is-invalid'))check(r)})});
+  function valid(rules){var bad=rules.filter(function(r){return !check(r)});if(bad.length)$(bad[0][0]).focus();return !bad.length}
+  function val(id){return $(id).value.trim()}
+  /* 用 text/plain 送出，瀏覽器才不會先發 Apps Script 不支援的預檢請求 */
+  function send(data){return fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(function(r){return r.json()})}
+  function busy(form,on,text){var b=form.querySelector('[type=submit]');b.disabled=on;b.querySelector('span').textContent=on?'送出中…':text}
+  function due(){var d=new Date(Math.min(Date.now()+3*864e5,new Date('2027-01-19T23:59:59+08:00')));return (d.getMonth()+1)+'/'+d.getDate()+' 23:59 前'}
+
+  f.addEventListener('submit',function(e){
+    e.preventDefault();if(closed||$('rp-bot').checked)return;
+    set(qty());if(!valid(orderRules))return;
+    var n=qty(),data={action:'order',token:token,qty:n,name:val('rp-name'),phone:val('rp-phone').replace(/[\s-]/g,''),email:val('rp-email'),address:val('rp-addr'),last5:val('rp-last5'),note:val('rp-note')};
+    if(!ENDPOINT){done({id:'RP-7K4QM',qty:n,total:n*PRICE+(n>=FREE_FROM?0:SHIP),due:due(),mailed:true},data.email,true);return}
+    busy(f,true);say($('rp-status'),'');
+    send(data).then(function(r){
+      busy(f,false,'送出預購');
+      if(!r.ok){if(typeof r.left==='number')stock(r.left);say($('rp-status'),r.error||'送出失敗，請稍後再試。','is-error');return}
+      window.jadeTrack('redpacket_order',{quantity:r.qty,value:r.total,currency:'TWD'});done(r,data.email,false);
+    }).catch(function(){busy(f,false,'送出預購');say($('rp-status'),'連線不穩，沒有收到結果。請直接再按一次送出，不會重複下單。','is-error')});
+  });
+  function done(r,email,demo){
+    $('d-id').textContent=r.id;$('d-qty').textContent=r.qty+' 包（'+r.qty*PCS+' 個）';$('d-total').textContent=nt(r.total);$('d-due').textContent=r.due;
+    $('d-mail').textContent=r.mailed?'匯款帳號已寄到 '+email+'。沒看到信的話，請先找一下垃圾郵件匣。':'訂單已收到，但確認信沒有寄成功。請來信 hello@jadeshihdesign.com 並附上訂單編號，我會把匯款帳號寄給你。';
+    $('rp-demo').hidden=!demo;$('d-pay').textContent='匯款完成後，不需要另外通知我唷！我會依帳號末五碼 '+val('rp-last5')+' 進行對帳，確認款項後就會安排出貨。若使用其他帳戶匯款，再直接回覆訂單確認信告訴我新的末五碼即可，謝謝你！';
+    f.hidden=true;$('rp-done').hidden=false;$('rp-done').focus({preventScroll:true});$('order').scrollIntoView();
+  }
+
+  draw();
+  if(new Date()>CLOSE)stop('預購已截止，謝謝大家');
+  else if(ENDPOINT)fetch(ENDPOINT).then(function(r){return r.json()}).then(function(r){if(r.closed)stop('預購已截止，謝謝大家');else if(typeof r.left==='number')stock(r.left)}).catch(function(){});
+})();
+</script>
+<script>
+/* 商品圖庫：點小圖、按左右鍵、手機左右滑都能換大圖 */
+(function(){
+  var g=document.getElementById('rp-gallery'),big=document.getElementById('rp-big'),count=document.getElementById('rp-count'),stage=g.querySelector('.rp-stage');
+  var tabs=[].slice.call(g.querySelectorAll('.rp-thumbs button')),now=0,x=null,y=0;
+  function show(i){
+    now=(i+tabs.length)%tabs.length;var t=tabs[now].querySelector('img');
+    big.src=t.getAttribute('src');big.alt=t.getAttribute('data-alt');
+    count.textContent=(now+1)+' / '+tabs.length;count.setAttribute('aria-label','第 '+(now+1)+' 張，共 '+tabs.length+' 張');
+    craft();
+    tabs.forEach(function(b,k){if(k===now)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+  }
+  /* 加工特色：位置用原圖像素記，再換算成畫面上的位置。c＝圓 [x,y,半徑]，r＝方框 [左,上,右,下]，at＝圓點位置 */
+  var TEXT={seal:['圓章燙霧金','「五」「羊」「吉」三枚小圓章'],bloom:['BLOOM 打凹燙霧金','字樣壓進紙面，光澤柔和'],flap:['花瓣形信舌','燙霧金邊，小羊頭打凸燙霧金'],emboss:['羊身打凸','摸得到圓滾滾的輪廓']};
+  var ORDER=['seal','bloom','flap','emboss'];
+  var MAP=[ // 照圖片順序；只有第一張（正反面）有加工說明，其他張不寫就沒有
+    {w:1122,h:1402,seal:{at:[628,958],c:[[917,621,42],[566,936,42],[758,1101,42]]},bloom:{at:[700,1170],r:[[468,1003,668,1130]]},flap:{at:[180,350],r:[[97,300,458,437],[230,235,458,300]]},emboss:{at:[725,470],c:[[725,520,112],[895,480,88],[785,700,110],[620,782,115],[775,963,100]]}}
+  ];
+  var dots=document.getElementById('rp-dots'),note=document.getElementById('rp-craftnote'),tip=stage.querySelector('.rp-tip'),cur=document.getElementById('ycur'),tag=cur&&cur.querySelector('.ycur__tag'),on=null;
+  function fit(){var m=MAP[now],W=stage.clientWidth,H=stage.clientHeight,k=Math.max(W/m.w,H/m.h);return {m:m,k:k,x:(W-m.w*k)/2,y:(H-m.h*k)/2}}
+  function fill(el,f){el.textContent='';var b=document.createElement('b');b.textContent=TEXT[f][0];el.appendChild(b);el.appendChild(document.createTextNode(TEXT[f][1]))}
+  function cursor(f){ // f＝null 就變回 YOU
+    if(f===on)return;on=f;
+    if(tag){cur.classList.toggle('is-craft',!!f);if(f)fill(tag,f);else tag.textContent='YOU'}
+    [].forEach.call(dots.children,function(d){d.classList.toggle('is-on',d.getAttribute('data-f')===f)});
+  }
+  function say(f){note.hidden=!f;var top=!!f&&MAP[now][f].at[1]>MAP[now].h*.55;note.classList.toggle('is-top',top);tip.hidden=count.hidden=!!f&&!top;if(f)fill(note,f);[].forEach.call(dots.children,function(d){d.classList.toggle('is-on',d.getAttribute('data-f')===f)})}
+  function hit(px,py){
+    if(!MAP[now])return null;
+    var t=fit(),X=(px-t.x)/t.k,Y=(py-t.y)/t.k;
+    return ORDER.filter(function(f){var a=t.m[f];return a&&((a.c||[]).some(function(c){return Math.hypot(X-c[0],Y-c[1])<=c[2]})||(a.r||[]).some(function(r){return X>=r[0]&&X<=r[2]&&Y>=r[1]&&Y<=r[3]}))})[0]||null;
+  }
+  function place(){if(!MAP[now])return;var t=fit();[].forEach.call(dots.children,function(d){var a=t.m[d.getAttribute('data-f')].at;d.style.left=t.x+a[0]*t.k+'px';d.style.top=t.y+a[1]*t.k+'px'})}
+  function custom(){return document.documentElement.classList.contains('has-ycur')&&innerWidth>900}
+  function craft(){
+    cursor(null);say(null);dots.textContent='';tip.hidden=!MAP[now];if(!MAP[now])return;
+    ORDER.forEach(function(f){
+      if(!MAP[now][f])return;var d=document.createElement('button');d.type='button';d.className='rp-dot';d.setAttribute('data-f',f);d.setAttribute('aria-label','加工特色：'+TEXT[f][0]);
+      d.addEventListener('click',function(e){if(custom()&&e.detail)return;say(!note.hidden&&note.getAttribute('data-f')===f?null:f);note.setAttribute('data-f',f)});
+      dots.appendChild(d);
+    });
+    place();
+  }
+  stage.addEventListener('pointermove',function(e){
+    if(e.pointerType!=='mouse'||!custom())return;
+    var b=stage.getBoundingClientRect();cursor(e.target.closest('.rp-nav')?null:hit(e.clientX-b.left,e.clientY-b.top));
+  });
+  stage.addEventListener('pointerleave',function(){cursor(null)});
+  window.addEventListener('resize',place);
+  if('ResizeObserver' in window)new ResizeObserver(place).observe(stage);
+  craft();
+  tabs.forEach(function(b,i){b.addEventListener('click',function(){show(i)})});
+  g.querySelector('.rp-nav--prev').addEventListener('click',function(){show(now-1)});
+  g.querySelector('.rp-nav--next').addEventListener('click',function(){show(now+1)});
+  g.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();show(now-1)}else if(e.key==='ArrowRight'){e.preventDefault();show(now+1)}});
+  stage.addEventListener('touchstart',function(e){x=e.touches.length===1?e.touches[0].clientX:null;y=e.touches[0].clientY},{passive:true});
+  stage.addEventListener('touchend',function(e){if(x===null)return;var t=e.changedTouches[0],dx=t.clientX-x,dy=t.clientY-y;x=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))show(now+(dx<0?1:-1))});
+})();
+</script>
+</body>
+</html>
