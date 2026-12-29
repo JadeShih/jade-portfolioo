@@ -48,11 +48,11 @@
 /* 限量爆炸貼紙：貼在大圖右上角，一部分超出圖片 */
 .rp-photos{position:relative}
 .rp-burst{position:absolute;z-index:3;right:-80px;top:8px;width:136px;height:136px;margin:0;transform:rotate(10deg);pointer-events:none;color:var(--jade-sys-color-on-secondary)}
-.rp-burst svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 8px rgba(22,20,58,.28))}
+.rp-burst svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 7px rgba(22,20,58,.3));will-change:transform;animation:rp-spin 12s linear infinite}
 /* 只有外框轉，字不動才讀得到；系統設定「減少動態效果」時不轉 */
-.rp-burst__spin{transform-origin:100px 100px;animation:rp-spin 12s linear infinite}
+/* 整張 svg 一起轉（不是轉裡面的圖形），瀏覽器不用每一格重畫陰影，手機播影片才順 */
 @keyframes rp-spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.rp-burst__spin{animation:none}}
+@media (prefers-reduced-motion:reduce){.rp-burst svg{animation:none}}
 .rp-burst polygon{fill:var(--jade-sys-color-secondary);stroke:var(--jade-sys-color-outline);stroke-width:4;stroke-linejoin:round}
 .rp-burst .cut{fill:#fff;stroke:#fff;stroke-width:16}
 .rp-burst__t{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 15px/1.2 "Noto Sans TC",sans-serif}
@@ -175,7 +175,7 @@ html.has-ycur .rp-tip__m{display:inline}
     <div class="rp-photos" id="rp-gallery" role="group" aria-label="商品圖片">
       <div class="rp-stage">
         <img id="rp-big" src="public/redpacket/bloom-film-poster.webp" width="1080" height="1350" alt="" fetchpriority="high" draggable="false">
-        <video class="rp-film" id="rp-film" src="public/redpacket/bloom-film.mp4?v=2" width="1080" height="1350" preload="none" muted loop playsinline hidden aria-label="BLOOM 羊年紅包袋影片：紅包轉動展示正面與背面，再拉近看綿羊的打凸質感"></video>
+        <video class="rp-film" id="rp-film" data-src="public/redpacket/bloom-film.mp4?v=2" data-src-m="public/redpacket/bloom-film-m.mp4" width="1080" height="1350" preload="none" muted loop playsinline hidden aria-label="BLOOM 羊年紅包袋影片：紅包轉動展示正面與背面，再拉近看綿羊的打凸質感"></video>
         <button class="rp-nav rp-nav--prev" type="button" aria-label="上一張圖片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
         <button class="rp-nav rp-nav--next" type="button" aria-label="下一張圖片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
         <div class="rp-ctl" id="rp-ctl" hidden><button type="button" id="rp-play">暫停</button><button type="button" id="rp-sound">開聲音</button></div>
@@ -378,6 +378,8 @@ html.has-ycur .rp-tip__m{display:inline}
   }
   /* 影片：第一張，捲到看得見時自動靜音循環播放；捲出畫面或切到別張就暫停。系統設定「減少動態效果」時不自動播 */
   var v=document.getElementById('rp-film'),ctl=document.getElementById('rp-ctl'),pb=document.getElementById('rp-play'),sb=document.getElementById('rp-sound'),want=false,seen=!('IntersectionObserver' in window);
+  /* 手機用輕量版（720×900），電腦和平板用 1080×1350；一進頁面就先載入，捲到時才不會等 */
+  v.src=v.getAttribute(matchMedia('(max-width:600px)').matches?'data-src-m':'data-src');v.preload='auto';
   function play(){want=true;var p=v.play();if(p)p.catch(function(){if(v.paused)want=false;label()})}
   function label(){pb.textContent=v.paused?'播放':'暫停';sb.textContent=v.muted?'開聲音':'關聲音'}
   function film(on){
@@ -389,7 +391,7 @@ html.has-ycur .rp-tip__m{display:inline}
   pb.addEventListener('click',toggle);v.addEventListener('click',toggle);
   sb.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted&&v.paused)play();label()});
   ['play','pause','volumechange'].forEach(function(e){v.addEventListener(e,label)});
-  if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(v.hidden)return;if(!seen)v.pause();else if(want&&v.paused)play()},{threshold:.2}).observe(stage);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(v.hidden)return;if(!seen)v.pause();else if(want&&v.paused)play()},{rootMargin:'200px 0px'}).observe(stage);
   /* 加工特色：位置用原圖像素記，再換算成畫面上的位置。c＝圓 [x,y,半徑]，r＝方框 [左,上,右,下]，at＝圓點位置 */
   var TEXT={seal:['圓章燙霧金','「五」「羊」「吉」三枚小圓章'],bloom:['BLOOM 打凹燙霧金','字樣壓進紙面，光澤柔和'],flap:['花瓣形信舌','燙霧金邊，小羊頭打凸燙霧金'],emboss:['羊身打凸','摸得到圓滾滾的輪廓']};
   var ORDER=['seal','bloom','flap','emboss'];
